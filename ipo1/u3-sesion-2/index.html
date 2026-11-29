@@ -345,6 +345,237 @@ a.xip{text-decoration:none}
 a.xip:hover{background:var(--fons2)}
 .tapa.gran:has(.tim).vist .q{display:none}
 
+/* ───────── dibuixos que expliquen (29-11-2026): escala · matriu · línia · roda · balança · embut ───────── */
+.nv1{--nvc:#1c9a57;--nvf:rgba(28,154,87,.26)}
+.nv2{--nvc:#6fae2e;--nvf:rgba(111,174,46,.30)}
+.nv3{--nvc:#e0a800;--nvf:rgba(240,190,30,.34)}
+.nv4{--nvc:#f07828;--nvf:rgba(240,120,40,.40)}
+.nv5{--nvc:#d83a2b;--nvf:rgba(216,58,43,.48)}
+.tapa[class*=" nv"]{border-left:.5em solid var(--nvc)}
+.tapa[class*=" nv"].vist{border-color:var(--nvc);background:var(--nvf)}
+.tapa[class*=" nv"].vist .r{color:inherit}
+.visual.amb-dibuix{justify-content:center}
+
+/* escala: una xifra decideix */
+.esc{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr);gap:1.4em;align-items:center;margin:.4em 0 0}
+.esc.apila{grid-template-columns:minmax(0,1fr);gap:.8em}
+.esc-ctl{display:flex;flex-direction:column;gap:.45em;min-width:0}
+.esc-cap{display:flex;align-items:baseline;gap:.35em;flex-wrap:wrap}
+.esc-t{flex-basis:100%;font-weight:800;font-size:.76em;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.esc-v{font-size:4.2em;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--acc)}
+.to-paper .esc-v{color:var(--vermell)}
+.esc-u{font-weight:800;font-size:1.15em}
+.esc-in{font:inherit;width:100%;height:2em;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent}
+.esc-in:focus{outline:none}
+.esc-in::-webkit-slider-runnable-track{height:.6em;border-radius:99em;background:var(--vora)}
+.esc-in::-webkit-slider-thumb{-webkit-appearance:none;width:1.8em;height:1.8em;margin-top:-.6em;border-radius:50%;background:var(--acc);border:.28em solid var(--paper);box-shadow:0 .15em .5em rgba(0,0,0,.4)}
+.esc-in::-moz-range-track{height:.6em;border-radius:99em;background:var(--vora)}
+.esc-in::-moz-range-thumb{width:1.3em;height:1.3em;border-radius:50%;background:var(--acc);border:.28em solid var(--paper)}
+.to-paper .esc-in::-webkit-slider-thumb{background:var(--vermell);border-color:var(--blanc)}
+.esc-tk{position:relative;height:1.3em;margin:-.15em .9em 0;font-size:.74em;font-weight:800;color:var(--tenue)}
+.esc-tk span{position:absolute;top:.15em;transform:translateX(-50%);white-space:nowrap}
+.esc-tk span::before{content:"";position:absolute;left:50%;top:-.55em;width:.13em;height:.45em;background:currentColor}
+.esc-cond{align-self:flex-start;display:inline-flex;align-items:center;gap:.45em;border:.14em solid var(--vora);background:var(--fons2);border-radius:99em;padding:.25em .35em .25em .65em;cursor:pointer;font-weight:700;font-size:.92em}
+.esc-cond .ic{width:1.3em;height:1.3em;color:var(--vermell)}
+.esc-cond .ic svg{width:100%;height:100%}
+.esc-cond b{padding:.08em .6em;border-radius:99em;opacity:.4}
+.esc-cond:not(.on) b:nth-of-type(1){opacity:1;background:var(--verd);color:#fff}
+.esc-cond.on b:nth-of-type(2){opacity:1;background:var(--vermell);color:#fff}
+.esc-cond.on{border-color:var(--vermell)}
+.esc-pr{display:flex;flex-wrap:wrap;align-items:center;gap:.35em .45em;margin-top:.15em}
+.esc-pr>span{font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.esc-p{border:.14em solid var(--acc);background:transparent;border-radius:99em;padding:.18em .8em;font-weight:800;font-size:.9em;cursor:pointer}
+.to-paper .esc-p{border-color:var(--vermell)}
+.esc-p.triat{background:var(--acc);color:var(--paper)}
+.to-nit .esc-p.triat{color:var(--nit)}
+.to-paper .esc-p.triat{background:var(--vermell);color:#fff}
+.esc-out{display:flex;flex-direction:column;gap:.6em;min-width:0}
+.portes{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.5em}
+.porta{position:relative;display:flex;flex-direction:column;gap:.15em;border:.16em solid var(--vora);background:var(--fons2);border-radius:.7em;padding:.5em .6em .55em;min-height:7em;transition:opacity .35s,background .35s,border-color .35s,box-shadow .35s}
+.porta .ic{width:1.8em;height:1.8em;color:var(--acc)}
+.to-paper .porta .ic{color:var(--vermell)}
+.porta .ic svg{width:100%;height:100%}
+.porta b{font-size:.95em;line-height:1.15}
+.porta small{font-size:.72em;color:var(--tenue);line-height:1.25}
+.porta em{margin-top:auto;align-self:flex-start;font-style:normal;font-weight:900;font-size:.85em;padding:.12em .5em;border-radius:.35em;line-height:1.2}
+.esc:not(.obert) .porta em{visibility:hidden}
+.esc.obert .porta.e-si{border-color:var(--verd);background:rgba(28,154,87,.18)}
+.esc.obert .porta.e-si em{background:var(--verd);color:#fff}
+.esc.obert .porta.e-si em::before{content:"✔ "}
+.esc.obert .porta.e-obl{border-color:var(--groc);background:rgba(255,194,26,.26);box-shadow:0 0 0 .22em rgba(255,194,26,.45)}
+.esc.obert .porta.e-obl em{background:var(--groc);color:var(--tinta)}
+.esc.obert .porta.e-obl em::before{content:"★ "}
+.esc.obert .porta.e-no{opacity:.45}
+.esc.obert .porta.e-no em{color:var(--vermell);padding-left:0}
+.to-nit .esc.obert .porta.e-no em{color:#ff8a7f}
+.esc.obert .porta.e-no em::before{content:"✘ "}
+.esc.obert .porta.e-neutre{opacity:.6}
+.esc.obert .porta.e-neutre em{color:var(--tenue);padding-left:0}
+.esc.obert .porta.e-neutre em::before{content:"– "}
+.figs{display:flex;flex-direction:column;gap:.4em}
+.figs:empty{display:none}
+.esc:not(.obert) .figs{visibility:hidden}
+.fg{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:center;gap:.6em}
+.fg-t{font-weight:800;font-size:.9em;line-height:1.15}
+.fg-p{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.2em;min-height:2.5em}
+.pf svg{display:block;width:1.75em;height:2.35em;fill:currentColor;animation:salta .4s ease-out both}
+.pf:nth-child(2) svg{animation-delay:.06s}.pf:nth-child(3) svg{animation-delay:.12s}.pf:nth-child(4) svg{animation-delay:.18s}
+@keyframes salta{from{transform:translateY(.5em);opacity:0}to{transform:none;opacity:1}}
+.pf.c-groc{color:var(--groc)}.to-paper .pf.c-groc,.to-groc .pf.c-groc{color:#d99a00}
+.pf.c-blau{color:#79a9ff}.to-paper .pf.c-blau{color:var(--blau)}
+.pf.c-verd{color:#5fd696}.to-paper .pf.c-verd{color:var(--verd)}
+.pf.c-gris{color:var(--tenue)}
+.pf-mes,.pf-cap{font-weight:800;color:var(--tenue)}
+.esc-r{position:relative;border-left:.3em solid var(--acc);padding:.1em 0 .1em .8em;min-height:3em}
+.to-paper .esc-r{border-color:var(--vermell)}
+.esc-r b{display:block;font-size:1.3em;line-height:1.15}
+.esc-r span{display:block;font-size:.88em;color:var(--tenue);line-height:1.3;margin-top:.15em}
+.esc:not(.obert) .esc-r b,.esc:not(.obert) .esc-r span{visibility:hidden}
+.esc:not(.obert) .esc-r::after{content:"?";position:absolute;left:.55em;top:-.05em;font-size:2.2em;font-weight:900;color:var(--acc)}
+
+/* matriu: dues entrades, el nivell a la casella; es destapa en diagonal o seguint un exemple */
+.mx{display:flex;flex-direction:column;gap:.45em;margin:.3em 0 0}
+.mx-ex{margin:0 0 -.1em 9.5em;font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.mx-cos{display:flex;gap:.45em;align-items:stretch}
+.mx-ey{margin:2.6em 0 0;writing-mode:vertical-rl;transform:rotate(180deg);font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue);text-align:right}
+.mx-g{flex:1;min-width:0;display:grid;grid-template-columns:8em repeat(var(--nc),minmax(0,1fr));gap:.4em}
+.mx-0{display:block}
+.mx-h{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-weight:800;font-size:.86em;line-height:1.15;padding:.35em .45em;border-radius:.5em;background:var(--fons2);border:.14em solid transparent;transition:background .3s,color .3s,border-color .3s}
+.mx-h small{font-weight:500;font-size:.78em;color:var(--tenue)}
+.mx-h.fila{align-items:flex-start;text-align:left}
+.mx-h.on{background:var(--acc);border-color:var(--acc);color:var(--paper)}
+.to-nit .mx-h.on{color:var(--nit)}
+.to-paper .mx-h.on{background:var(--tinta);border-color:var(--tinta)}
+.mx-h.on small{color:inherit;opacity:.8}
+.mx-cel{position:relative;min-height:2.9em;border:.14em dashed var(--vora);background:transparent;border-radius:.55em;font-weight:800;font-size:1.05em;cursor:pointer;transition:background .4s,border-color .4s,opacity .3s,transform .3s,box-shadow .3s}
+.mx-cel b{opacity:0;transition:opacity .35s}
+.mx-cel.vist{border-style:solid;border-color:var(--nvc);background:var(--nvf)}
+.mx-cel.vist b{opacity:1}
+.mx.amb-creu .mx-cel:not(.en-fila):not(.en-col){opacity:.28}
+.mx-cel.creu{opacity:1;transform:scale(1.07);z-index:1;box-shadow:0 0 0 .22em var(--acc),0 .5em 1.2em rgba(0,0,0,.35)}
+.to-paper .mx-cel.creu{box-shadow:0 0 0 .22em var(--tinta),0 .5em 1.2em rgba(0,0,0,.25)}
+.mx-ll{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:.4em}
+.mx-nv{border-top:.35em solid var(--nvc);background:var(--nvf);border-radius:.3em;padding:.22em .5em .3em;font-size:.84em;line-height:1.2}
+.mx-nv b{display:block}
+.mx-nv small{display:block;font-size:.86em;opacity:.9}
+.mx-cami{list-style:none;margin:.15em 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45em;counter-reset:c}
+.mx-pas{counter-increment:c;display:flex;align-items:center;gap:.45em;border:.14em solid var(--acc);border-radius:99em;padding:.18em .9em .18em .3em;font-weight:700;font-size:.92em}
+.mx-pas::before{content:counter(c);width:1.5em;height:1.5em;border-radius:50%;background:var(--acc);color:var(--paper);display:grid;place-items:center;font-weight:800;font-size:.85em;flex:none}
+.to-nit .mx-pas::before{color:var(--nit)}
+.mx-out{display:flex;visibility:hidden;align-items:center;flex-wrap:wrap;gap:.25em .5em;min-height:1.9em;margin:.1em 0 0;font-weight:800;font-size:1.05em}
+.mx-out.on{visibility:visible}
+.mx-out i{font-style:normal;color:var(--acc);font-size:1.2em}
+.mx-out b{padding:.12em .7em;border-radius:.4em;background:var(--nvc);color:#fff}
+.mx-out em{flex-basis:100%;font-style:normal;font-weight:600;font-size:.86em;color:var(--tenue)}
+
+/* línia: moments a la vista, què passa a cada un, tapat */
+.lnw{margin:.6em 0 0}
+.ln{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 .9em}
+.ln-i{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.45em}
+.ln-q{height:2.6em;display:flex;align-items:flex-end;justify-content:center;font-weight:800;line-height:1.2}
+.ln-dot{position:relative;z-index:1;flex:none;width:3.3em;height:3.3em;border-radius:50%;background:var(--acc);color:var(--paper);display:grid;place-items:center;font-weight:900;font-size:1em}
+.to-nit .ln-dot{color:var(--nit)}
+.to-paper .ln-dot{background:var(--tinta)}
+.ln-dot i{font-style:normal;font-size:1.3em}
+.ln-dot .ic{width:1.9em;height:1.9em}.ln-dot .ic svg{width:100%;height:100%}
+.ln-i.c-verd .ln-dot{background:var(--verd);color:#fff}
+.ln-i.c-vermell .ln-dot{background:var(--vermell);color:#fff}
+.ln-i.c-groc .ln-dot{background:var(--groc);color:var(--tinta)}
+.ln-i:not(:last-child)::before{content:"";position:absolute;left:50%;width:calc(100% + .9em);top:4.5em;height:.32em;margin-top:-.16em;background:var(--vora);border-radius:99em}
+.ln-i:not(:last-child)::after{content:"";position:absolute;left:calc(150% + .9em - 1.65em - .95em);top:4.5em;margin-top:-.5em;border:.5em solid transparent;border-left:.8em solid var(--vora);border-right:0}
+.ln-r{width:100%;display:flex;flex-direction:column;gap:.15em;border-top:.28em solid var(--acc);background:var(--fons2);border-radius:.5em;padding:.45em .6em .5em;line-height:1.25}
+.to-paper .ln-r{border-top-color:var(--vermell)}
+.ln-r b{font-size:1.02em;line-height:1.2}
+.ln-r span{font-size:.84em;color:var(--tenue)}
+.ln-torna{display:flex;align-items:center;gap:.5em;width:max-content;max-width:100%;margin:.8em auto 0;border:.14em dashed var(--acc);border-radius:99em;padding:.22em 1em;font-weight:700}
+.to-paper .ln-torna{border-color:var(--vermell)}
+.ln-torna i{font-style:normal;font-size:1.4em;line-height:1;color:var(--acc)}
+.to-paper .ln-torna i{color:var(--vermell)}
+
+/* roda: el cas al mig, les preguntes a banda i banda, amb una línia cap al centre que s'encén en destapar */
+.roda{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 21% minmax(0,1fr);column-gap:3.2em;align-items:center;margin:.3em 0 0}
+.roda-l{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.roda-l line{stroke:var(--vora);stroke-width:3;stroke-dasharray:7 6;transition:stroke .4s}
+.roda-l line.on{stroke:var(--verd);stroke-dasharray:none;stroke-width:4}
+.roda-e,.roda-d{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:.8em}
+.roda-c{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:.2em;text-align:center;background:var(--acc);color:var(--paper);border-radius:1em;padding:.8em .8em;box-shadow:0 .4em 1.2em rgba(0,0,0,.3)}
+.to-nit .roda-c{color:var(--nit)}
+.to-paper .roda-c{background:var(--tinta);color:#fff}
+.roda-c .ic{width:2.2em;height:2.2em}.roda-c .ic svg{width:100%;height:100%}
+.roda-c b{font-size:1.08em;line-height:1.15}
+.roda-c span{font-size:.8em;line-height:1.25;opacity:.9}
+.roda .roda-s{min-height:0;padding:.5em .8em .55em 2.9em;gap:.1em}
+.roda .roda-s .ic{position:absolute;left:.6em;top:.65em;width:1.7em;height:1.7em}
+.roda .roda-s .r{font-size:1.1em}
+.roda .roda-s .x{font-size:.82em}
+.to-nit .roda .roda-s{background:#172338}
+.to-nit .roda .roda-s.vist{background:#123430}
+.to-paper .roda .roda-s{background:var(--blanc)}
+.to-paper .roda .roda-s.vist{background:#e9f6ee}
+
+/* balança: el que es veu contra el que pesa */
+.bal{position:relative;width:100%;max-width:46em;height:17.5em;margin:.3em auto 0;--a:0deg}
+.bal-pal{position:absolute;left:50%;top:2.2em;bottom:1em;width:.55em;margin-left:-.275em;background:var(--tenue);border-radius:.3em}
+.bal-base{position:absolute;left:50%;bottom:0;width:9em;margin-left:-4.5em;height:1.1em;border-radius:.6em .6em .2em .2em;background:var(--tenue)}
+.bal-biga{position:absolute;left:20%;right:20%;top:2.2em;height:.6em;margin-top:-.3em;border-radius:.3em;background:var(--acc);transform:rotate(var(--a));transition:transform .9s cubic-bezier(.3,1.5,.5,1);z-index:1}
+.to-paper .bal-biga{background:var(--tinta)}
+.bal-biga::before{content:"";position:absolute;left:50%;top:50%;width:1.5em;height:1.5em;margin:-.75em 0 0 -.75em;border-radius:50%;background:inherit}
+.bal-plat{position:absolute;top:50%;width:0;height:0;transform:rotate(calc(-1 * var(--a)));transition:transform .9s cubic-bezier(.3,1.5,.5,1)}
+.bal-plat.bp-e{left:0}.bal-plat.bp-d{left:100%}
+.bal-fil{position:absolute;left:-.08em;top:0;width:.16em;height:1.6em;background:var(--tenue)}
+.bal-cub{position:absolute;top:1.6em;left:0;transform:translateX(-50%);width:17.5em;background:var(--fons2);border:.16em solid var(--vora);border-top:.45em solid var(--verd);border-radius:.3em .3em 1.4em 1.4em;padding:.5em .85em .75em;box-shadow:0 .35em 1em rgba(0,0,0,.18)}
+.to-paper .bal-cub{background:var(--blanc)}
+.bal-plat.bp-d .bal-cub{border-top-color:var(--vermell)}
+.bal-cub b{display:block;margin:0 0 .3em;font-size:.78em;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.bal-cub ul{margin:0;padding:0;list-style:none;display:grid;gap:.3em}
+.bal-cub li{position:relative;padding-left:1em;font-size:.92em;font-weight:700;line-height:1.25}
+.bal-cub li::before{content:"";position:absolute;left:0;top:.42em;width:.5em;height:.5em;border-radius:50%;background:currentColor;opacity:.55}
+
+/* embut: de molt a poc */
+.emb{list-style:none;margin:.4em 0 0;padding:0;display:flex;flex-direction:column;align-items:center;gap:.35em}
+.emb-n{width:calc(100% - var(--k) * 12%);display:flex;align-items:center;gap:.9em;padding:.4em 1.1em;border-radius:.6em;background:var(--fons2);border:.14em solid var(--vora);border-left:.5em solid var(--acc)}
+.to-paper .emb-n{border-left-color:var(--vermell)}
+.emb-n b{flex:none;min-width:2.3em;text-align:right;font-size:2.2em;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--acc)}
+.to-paper .emb-n b{color:var(--vermell)}
+.emb-n strong{display:block;font-size:1.05em;line-height:1.2}
+.emb-n small{display:block;font-size:.84em;color:var(--tenue);line-height:1.25}
+.emb-n:last-child{background:var(--acc);border-color:var(--acc);color:var(--paper)}
+.to-nit .emb-n:last-child{color:var(--nit)}
+.to-paper .emb-n:last-child{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.emb-n:last-child b,.emb-n:last-child small{color:inherit}
+
+/* els dibuixos, en mode lectura (mòbil i casa) */
+body.lectura .roda{display:flex;flex-direction:column;gap:.7em}
+body.lectura .roda-l{display:none}
+body.lectura .roda-c{order:-1}
+body.lectura .bal{height:auto;max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:.8em}
+body.lectura .bal-pal,body.lectura .bal-base,body.lectura .bal-fil{display:none}
+body.lectura .bal-biga{display:contents}
+body.lectura .bal-plat,body.lectura .bal-cub{position:static;transform:none;width:auto;height:auto}
+body.lectura .mx-ex{margin-left:0}
+@media (max-width:720px){
+  body.lectura .esc,body.lectura .bal{grid-template-columns:1fr}
+  body.lectura .portes{grid-template-columns:1fr 1fr}
+  body.lectura .ln{grid-template-columns:1fr;gap:.7em}
+  body.lectura .ln-i{display:grid;grid-template-columns:3.3em 1fr;text-align:left;align-items:start;gap:.2em .7em}
+  body.lectura .ln-i::before,body.lectura .ln-i::after{display:none}
+  body.lectura .ln-q{height:auto;justify-content:flex-start;grid-column:2}
+  body.lectura .ln-dot{grid-row:1 / span 2;grid-column:1}
+  body.lectura .ln-r{grid-column:2}
+  body.lectura .mx-g{grid-template-columns:5.5em repeat(var(--nc),minmax(0,1fr));font-size:.8em}
+  body.lectura .emb-n{width:100%}
+}
+@media print{.bal-biga,.bal-plat{transition:none}}
+/* escala apilada: la xifra a l'esquerra i el control a la dreta, perquè hi càpiguen les portes */
+.esc.apila .esc-ctl{display:grid;grid-template-columns:minmax(8.5em,auto) minmax(0,1fr);column-gap:1.6em;row-gap:.35em;align-items:center}
+.esc.apila .esc-cap{grid-column:1;grid-row:1 / span 4;align-self:center}
+.esc.apila .esc-ctl>*:not(.esc-cap){grid-column:2}
+body.lectura .esc.apila .esc-ctl{display:flex}
+.esc-cond small{font-size:.78em;font-weight:500;color:var(--tenue)}
+.esc-cond span{text-align:left;line-height:1.2}
+.esc.apila .porta{min-height:5.6em}
+.esc.apila .esc-cond{justify-self:start}
+
 
 .llegeix ol{padding-left:1.3em;margin:.4em 0}.llegeix li{margin:.3em 0}
 .llegeix .ley,.llegeix .ref{display:inline-block;font-size:.82em;font-weight:700;border:1.5px solid currentColor;border-radius:99em;padding:.05em .7em;margin:.4em .3em 0 0}
@@ -427,31 +658,17 @@ a.taula:hover{background:rgba(42,102,209,.18)}
 <section class="d to-vermell t-portada" id="d1" data-sec="Inicio"><div class="cap"><span class="sec">Inicio</span></div><div class="cos"><div class="txt"><p class="kicker">IPO I · Unidad 3 · Sesión 2 · lunes 30, después del patio</p><h2>Evaluar el riesgo</h2><p class="lead">Ya sabes quién se encarga de la prevención. Ahora, su trabajo principal: medir los riesgos que quedan y decidir qué se hace con ellos.</p><ol class="agenda"><li><span>Dos preguntas para entrar <small></small></span></li><li><span>Tres documentos, el plan y cuándo se evalúa <small>págs. 62-63</small></span></li><li><span>El método del INSST y un caso <small>págs. 64-65</small></span></li><li><span>Qué se hace en cada nivel <small>pág. 66</small></span></li><li><span>Para leer: quién evalúa y los accidentes <small>págs. 63 y 67</small></span></li></ol><p class="nota">Entra en el examen, de hoy: los tres documentos y qué parte del plan dice qué hacer en una emergencia, cuándo se evalúa, el método del INSST y qué se hace en cada nivel. Para leer, no entra: quién puede evaluar y la notificación de accidentes. Hoy no cuenta nada.</p></div></div></section>
 <section class="d to-nit t-idea" id="d2" data-sec="1 · Para entrar" data-min="4"><div class="cap"><span class="sec">1 · Para entrar</span></div><div class="cos"><div class="txt"><p class="kicker">Sin mirar · una de antes del patio y otra del lunes 9</p><h2>Dos preguntas, sin mirar</h2><div class="tapes" style="--cols:2"><div class="tapa gran" data-pas data-etq="Una academia de idiomas tiene 20 profesores, todos en un solo local, y la dueña da clase allí. ¿Puede asumir ella la prevención? (Caso inventado) → Sí, si se forma" tabindex="0"><span class="n">1</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M5 21v-3a7 7 0 0114 0v3"/></svg></span><span class="q">Una academia de idiomas tiene 20 profesores, todos en un solo local, y la dueña da clase allí. <b>¿Puede asumir ella la prevención?</b> <small>(Caso inventado)</small></span><span class="r">Sí, si se forma</span><span class="x">Hasta 25 personas con un único centro, sin actividades peligrosas y trabajando allí. Nunca los reconocimientos médicos. · Libro, pág. 58</span></div><div class="tapa gran" data-pas data-etq="En un taller de pintura de coches, ¿qué va primero: repartir mascarillas o cambiar la pintura por una que no sea tóxica? (Caso inventado) → Cambiar la pintura" tabindex="0"><span class="n">2</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span><span class="q">En un taller de pintura de coches, <b>¿qué va primero: repartir mascarillas o cambiar la pintura por una que no sea tóxica?</b> <small>(Caso inventado)</small></span><span class="r">Cambiar la pintura</span><span class="x">Primero, quitar el peligro en el origen; el equipo de protección individual, la última barrera. · Libro, pág. 39, figura 2.11</span></div></div></div></div></section>
 <section class="d to-nit t-obre" id="d3" data-sec="2 · Documentos" data-tema="3.4 · Documentos · &lt;b&gt;Libro, págs. 62-63&lt;/b&gt;" data-min="13"><div class="cap"><span class="sec">2 · Documentos</span><span>3.4 · Documentos · <b>Libro, págs. 62-63</b></span></div><div class="cos"><div class="txt"><p class="num">2</p><p class="kicker">De qué hablamos</p><h2>¿Qué es evaluar un riesgo?</h2><ul class="llista"><li>¿Qué se mide?</li><li>¿Quién lo hace y dónde queda escrito?</li></ul></div></div></section>
-<section class="d to-paper t-idea" id="d4" data-sec="2 · Documentos" data-tema="3.4 · Documentos · &lt;b&gt;Libro, págs. 62 y 66&lt;/b&gt;"><span class="cinta">★ Entra en el examen</span><div class="cap"><span class="sec">2 · Documentos</span><span>3.4 · Documentos · <b>Libro, págs. 62 y 66</b></span></div><div class="cos"><div class="txt"><p class="kicker">Págs. 62 y 66 · tres papeles, una pregunta para cada uno</p><h2>Los tres documentos de la prevención</h2><div class="tapes" style="--cols:3"><div class="tapa" data-pas data-etq="Plan de prevención → Cómo se organiza la prevención" tabindex="0"><span class="n">1</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M9 7h6"/></svg></span><span class="t">Plan de prevención</span><span class="q">¿Qué dice?</span><span class="r">Cómo se organiza la prevención</span><span class="x">quién, con qué medios y con qué política. Lo conoce toda la plantilla.</span></div><div class="tapa" data-pas data-etq="Evaluación de riesgos → Qué riesgos quedan y cuánto pesan" tabindex="0"><span class="n">2</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><span class="t">Evaluación de riesgos</span><span class="q">¿Qué dice?</span><span class="r">Qué riesgos quedan y cuánto pesan</span><span class="x">los que no se han podido evitar, puesto a puesto</span></div><div class="tapa" data-pas data-etq="Planificación → Qué se hace, quién, cuándo y con qué" tabindex="0"><span class="n">3</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="t">Planificación</span><span class="q">¿Qué dice?</span><span class="r">Qué se hace, quién, cuándo y con qué</span><span class="x">cada medida, con su plazo, su responsable y sus recursos</span></div></div><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · págs. 62 y 66 · 3.4.1, 3.4.2 y 3.4.4</span><span class="xip llei">LPRL · art. 16</span></div></div></div></section>
+<section class="d to-paper t-idea" id="d4" data-sec="2 · Documentos" data-tema="3.4 · Documentos · &lt;b&gt;Libro, págs. 62 y 66&lt;/b&gt;"><span class="cinta">★ Entra en el examen</span><div class="cap"><span class="sec">2 · Documentos</span><span>3.4 · Documentos · <b>Libro, págs. 62 y 66</b></span></div><div class="cos"><div class="txt"><p class="kicker">Págs. 62 y 66 · tres papeles que van en orden: arriba, cuál es; ¿qué dice cada uno?</p><h2>Los tres documentos de la prevención</h2><div class="lnw"><ol class="ln" style="--n:3"><li class="ln-i"><span class="ln-q">Plan de prevención</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M9 7h6"/></svg></span></span><div class="ln-r pas" data-pas data-etq="Plan de prevención → Cómo se organiza la prevención"><b>Cómo se organiza la prevención</b><span>quién, con qué medios y con qué política; lo conoce toda la plantilla</span></div></li><li class="ln-i"><span class="ln-q">Evaluación de riesgos</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span></span><div class="ln-r pas" data-pas data-etq="Evaluación de riesgos → Qué riesgos quedan y cuánto pesan"><b>Qué riesgos quedan y cuánto pesan</b><span>los que no se han podido evitar, puesto a puesto</span></div></li><li class="ln-i c-verd"><span class="ln-q">Planificación</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></span><div class="ln-r pas" data-pas data-etq="Planificación → Qué se hace, quién, cuándo y con qué"><b>Qué se hace, quién, cuándo y con qué</b><span>cada medida, con su plazo, su responsable y sus recursos</span></div></li></ol><p class="ln-torna pas" data-pas data-etq="La planificación sale de la evaluación: sin evaluar, no se sabe qué hacer"><i>↺</i>La planificación sale de la evaluación: sin evaluar, no se sabe qué hacer</p></div><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · págs. 62 y 66 · 3.4.1, 3.4.2 y 3.4.4</span><span class="xip llei">LPRL · art. 16</span></div></div></div></section>
 <section class="d to-paper t-idea" id="d5" data-sec="2 · Documentos" data-tema="3.4.1 · Plan · &lt;b&gt;Libro, pág. 62&lt;/b&gt;"><span class="cinta">★ Entra en el examen</span><div class="cap"><span class="sec">2 · Documentos</span><span>3.4.1 · Plan · <b>Libro, pág. 62</b></span></div><div class="cos"><div class="txt"><p class="kicker"><a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#f-3-4" target="_blank" rel="noopener">Figura 3.4</a> · criterio g · dos preguntas</p><h2>El plan, por dentro</h2><div class="tapes" style="--cols:2"><div class="tapa" data-pas data-etq="Hay un incendio → Las medidas de emergencia" tabindex="0"><span class="n">1</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v5M12 17.5v.5"/></svg></span><span class="t">Hay un incendio</span><span class="q">¿Qué parte del plan te dice qué hacer?</span><span class="r">Las medidas de emergencia</span><span class="x">el punto 20 de los 22 del libro: quién avisa, quién apaga, cómo se evacua (LPRL, art. 20). Entero, en la unidad 4</span></div><div class="tapa" data-pas data-etq="Plan y evaluación → Para organizarlo todo" tabindex="0"><span class="n">2</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M9 7h6"/></svg></span><span class="t">Plan y evaluación</span><span class="q">Si ya se ha evaluado, ¿para qué un plan?</span><span class="r">Para organizarlo todo</span><span class="x">la evaluación dice qué riesgos hay; el plan, quién hace qué, con qué medios y en qué orden, también en una emergencia (LPRL, art. 16.1)</span></div></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#f-3-4" target="_blank" rel="noopener">Libro · pág. 62 · figura 3.4 ↗</a><span class="xip llei">LPRL · arts. 16.1 y 20</span></div></div></div></section>
 <section class="d to-nit t-vot" id="d6" data-sec="2 · Documentos" data-tema="3.4.2 · Evaluación · &lt;b&gt;Libro, págs. 62-63&lt;/b&gt;"><div class="cap"><span class="sec">2 · Documentos</span><span>3.4.2 · Evaluación · <b>Libro, págs. 62-63</b></span></div><div class="cos"><div class="txt"><p class="kicker">Libro, pág. 77 · actividad final 3.9 · si se hizo antes del patio, sáltala (↓)</p><h2>¿Basta con evaluar una vez?</h2><p class="lead cas">Una oficina cambia todo el mobiliario y crea dos puestos nuevos.</p><div class="ops"><button type="button" class="op"><i>A</i><span>No: la evaluación se hizo al abrir y vale para siempre</span><small>La evaluación se repite cuando algo cambia</small></button><button type="button" class="op"><i>B</i><span>Sí, pero cuando alguien se haga daño en los puestos nuevos</span><small>No hay que esperar a un daño: basta con el cambio</small></button><button type="button" class="op ok"><i>C</i><span>Sí, los puestos que cambian, antes de usarlos</span><small>Cambia el lugar de trabajo: se actualiza la evaluación de esos puestos</small></button><button type="button" class="op"><i>D</i><span>Sí, pero la tiene que hacer la Inspección de Trabajo</span><small>La evalúa la empresa; la Inspección vigila</small></button></div><div class="sol" data-pas data-etq="Respuesta: C · Sí, los puestos que cambian, antes de usarlos"></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-3" target="_blank" rel="noopener">Libro · pág. 63 · tabla 3.3 ↗</a><span class="xip llei">RD 39/1997 · art. 4.2</span></div></div></div></section>
-<section class="d to-paper t-idea" id="d7" data-sec="2 · Documentos" data-tema="3.4.2 · Evaluación · &lt;b&gt;Libro, pág. 63&lt;/b&gt;"><span class="cinta">★ Entra en el examen</span><div class="cap"><span class="sec">2 · Documentos</span><span>3.4.2 · Evaluación · <b>Libro, pág. 63</b></span></div><div class="cos"><div class="txt"><p class="kicker"><a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-3" target="_blank" rel="noopener">Tabla 3.3</a> · tres momentos</p><h2>¿Cuándo se evalúa?</h2><ol class="passos"><li class="pas" data-pas data-etq="Al empezar"><b>Al empezar</b><span>antes de que empiece la actividad: todos los puestos con riesgos que no se han podido evitar</span></li><li class="pas" data-pas data-etq="Cuando algo cambia"><b>Cuando algo cambia</b><span>otros equipos o productos, una tecnología nueva, el lugar, las condiciones, o llega alguien especialmente sensible</span></li><li class="pas" data-pas data-etq="Cuando hay un daño"><b>Cuando hay un daño</b><span>o se ve que las medidas no bastan: se revisa</span></li></ol><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-3" target="_blank" rel="noopener">Libro · pág. 63 · tabla 3.3 ↗</a><span class="xip llei">RD 39/1997 · arts. 4 y 6</span></div></div></div></section>
+<section class="d to-paper t-idea" id="d7" data-sec="2 · Documentos" data-tema="3.4.2 · Evaluación · &lt;b&gt;Libro, pág. 63&lt;/b&gt;"><span class="cinta">★ Entra en el examen</span><div class="cap"><span class="sec">2 · Documentos</span><span>3.4.2 · Evaluación · <b>Libro, pág. 63</b></span></div><div class="cos"><div class="txt"><p class="kicker"><a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-3" target="_blank" rel="noopener">Tabla 3.3</a> · tres momentos en la vida de una empresa</p><h2>¿Cuándo se evalúa?</h2><div class="lnw"><ol class="ln" style="--n:3"><li class="ln-i"><span class="ln-q"></span><span class="ln-dot"><i>1</i></span><div class="ln-r pas" data-pas data-etq="→ Al empezar"><b>Al empezar</b><span>antes de que empiece la actividad: todos los puestos con riesgos que no se han podido evitar</span></div></li><li class="ln-i"><span class="ln-q"></span><span class="ln-dot"><i>2</i></span><div class="ln-r pas" data-pas data-etq="→ Cuando algo cambia"><b>Cuando algo cambia</b><span>otros equipos o productos, una tecnología nueva, el lugar, las condiciones, o llega alguien especialmente sensible</span></div></li><li class="ln-i"><span class="ln-q"></span><span class="ln-dot"><i>3</i></span><div class="ln-r pas" data-pas data-etq="→ Cuando hay un daño"><b>Cuando hay un daño</b><span>o se ve que las medidas no bastan: se revisa</span></div></li></ol><p class="ln-torna pas" data-pas data-etq="Nunca está acabada: cada cambio, otra vuelta"><i>↺</i>Nunca está acabada: cada cambio, otra vuelta</p></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-3" target="_blank" rel="noopener">Libro · pág. 63 · tabla 3.3 ↗</a><span class="xip llei">RD 39/1997 · arts. 4 y 6</span></div></div></div></section>
 <section class="d to-nit t-vot" id="d8" data-sec="2 · Documentos" data-tema="3.4.2 · Evaluación · &lt;b&gt;Libro, pág. 63&lt;/b&gt;" data-min="3"><div class="cap"><span class="sec">2 · Documentos</span><span>3.4.2 · Evaluación · <b>Libro, pág. 63</b></span></div><div class="cos"><div class="txt"><p class="kicker">La ley del teletrabajo · vuestro sector · a la de tres</p><h2>¿Y si trabajas desde casa?</h2><p class="lead cas">Una empresa de software deja a una programadora teletrabajar tres días de cada cinco. ¿Evalúa su puesto en casa? <small>(Caso inventado; la ley es real)</small></p><div class="ops"><button type="button" class="op"><i>A</i><span>No: en su casa, la prevención es cosa suya</span><small>Confunde dónde trabaja con quién tiene el deber: la empresa protege también a distancia</small></button><button type="button" class="op ok"><i>B</i><span>Sí, solo la zona donde trabaja; para ir a verla, con su permiso</span><small>Cambia el lugar de trabajo: se evalúa, solo la zona donde trabaja; su casa, con su permiso</small></button><button type="button" class="op"><i>C</i><span>Sí, toda la casa, y el técnico puede ir cuando quiera</span><small>La evaluación no pasa de la zona de trabajo, y la casa es suya</small></button><button type="button" class="op"><i>D</i><span>Solo si se hace daño trabajando en casa</span><small>Confunde evaluar antes con reaccionar después de un daño (tabla 3.3)</small></button></div><div class="sol" data-pas data-etq="Respuesta: B · Sí, solo la zona donde trabaja; para ir a verla, con su permiso"></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-3" target="_blank" rel="noopener">Libro · pág. 63 · tabla 3.3 ↗</a><span class="xip llei">Ley 10/2021 · arts. 1 y 16</span><span class="xip llei">LPRL · art. 14</span><a class="font" href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-11472" target="_blank" rel="noopener">Ley 10/2021, de trabajo a distancia (BOE) ↗</a></div><div class="llegeix"><p>La <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-11472" target="_blank" rel="noopener">Ley 10/2021, de trabajo a distancia</a>, se aplica cuando se trabaja a distancia de forma regular: al menos el 30 % de la jornada en un periodo de tres meses (art. 1). Tres días de cada cinco lo son. Su artículo 16 dice que la evaluación de riesgos tiene que tener en cuenta los riesgos propios de trabajar a distancia: los ergonómicos (la pantalla, la silla, la postura), los psicosociales y los de organización (cómo se reparte la jornada, el tiempo de estar disponible, los descansos y la desconexión). Y pone un límite: la evaluación solo alcanza la zona de la casa habilitada para trabajar, no el resto. Si para evaluar hace falta que vaya alguien de prevención, la empresa tiene que justificarlo por escrito y, si es su casa, necesita su permiso; si no lo da, la empresa evalúa con la información que le da la propia persona. Es la <a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-3" target="_blank" rel="noopener">tabla 3.3</a> aplicada: cambia el lugar de trabajo, y se evalúa.</p></div></div></div></section>
 <section class="d to-nit t-obre" id="d9" data-sec="3 · Método INSST" data-tema="3.4.3 · Método INSST · &lt;b&gt;Libro, págs. 64-66&lt;/b&gt;" data-min="17"><div class="cap"><span class="sec">3 · Método INSST</span><span>3.4.3 · Método INSST · <b>Libro, págs. 64-66</b></span></div><div class="cos"><div class="txt"><p class="num">3</p><p class="kicker">De qué hablamos</p><h2>¿Cómo se mide cuánto pesa un riesgo?</h2><ul class="llista"><li>¿Qué dos cosas hay que mirar?</li><li>¿Pesa igual un golpe que pasa una vez al año que uno de cada día?</li></ul></div></div></section>
-<section class="d to-nit t-idea" id="d10" data-sec="3 · Método INSST" data-tema="3.4.3 · Método INSST · &lt;b&gt;Libro, pág. 65&lt;/b&gt;"><span class="cinta">★ Entra en el examen</span><div class="cap"><span class="sec">3 · Método INSST</span><span>3.4.3 · Método INSST · <b>Libro, pág. 65</b></span></div><div class="cos"><div class="txt"><p class="kicker"><a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-5" target="_blank" rel="noopener">Tablas 3.5</a> a <a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-7" target="_blank" rel="noopener">3.7</a> · el método del INSST, el organismo público de prevención</p><h2>Cuánto daño haría × cada cuánto pasaría</h2><div class="matriu">
-<div class="mh"></div><div class="mh">Ligeramente dañino<br><small>un rasguño, una molestia</small></div><div class="mh">Dañino<br><small>una quemadura, una fractura menor, una sordera</small></div><div class="mh">Extremadamente dañino<br><small>una amputación, un cáncer, la muerte</small></div>
-<div class="mh fila">Baja<br><small>raras veces</small></div>
-<div class="tapa v-t" data-pas data-etq="Baja × ligeramente dañino → Trivial" tabindex="0"><span class="q">¿?</span><span class="r">Trivial</span></div>
-<div class="tapa v-to" data-pas data-etq="Baja × dañino → Tolerable" tabindex="0"><span class="q">¿?</span><span class="r">Tolerable</span></div>
-<div class="tapa v-m" data-pas data-etq="Baja × extremadamente dañino → Moderado" tabindex="0"><span class="q">¿?</span><span class="r">Moderado</span></div>
-<div class="mh fila">Media<br><small>en algunas ocasiones</small></div>
-<div class="tapa v-to" data-pas data-etq="Media × ligeramente dañino → Tolerable" tabindex="0"><span class="q">¿?</span><span class="r">Tolerable</span></div>
-<div class="tapa v-m" data-pas data-etq="Media × dañino → Moderado" tabindex="0"><span class="q">¿?</span><span class="r">Moderado</span></div>
-<div class="tapa v-i" data-pas data-etq="Media × extremadamente dañino → Importante" tabindex="0"><span class="q">¿?</span><span class="r">Importante</span></div>
-<div class="mh fila">Alta<br><small>siempre o casi</small></div>
-<div class="tapa v-m" data-pas data-etq="Alta × ligeramente dañino → Moderado" tabindex="0"><span class="q">¿?</span><span class="r">Moderado</span></div>
-<div class="tapa v-i" data-pas data-etq="Alta × dañino → Importante" tabindex="0"><span class="q">¿?</span><span class="r">Importante</span></div>
-<div class="tapa v-in" data-pas data-etq="Alta × extremadamente dañino → Intolerable" tabindex="0"><span class="q">¿?</span><span class="r">Intolerable</span></div>
-</div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-7" target="_blank" rel="noopener">Libro · pág. 65 · tabla 3.7 ↗</a><a class="font" href="https://www.insst.es/documents/94886/96076/Evaluacion_riesgos.pdf" target="_blank" rel="noopener">El método, en el INSST ↗</a></div></div></div></section>
+<section class="d to-nit t-idea" id="d10" data-sec="3 · Método INSST" data-tema="3.4.3 · Método INSST · &lt;b&gt;Libro, pág. 65&lt;/b&gt;"><span class="cinta">★ Entra en el examen</span><div class="cap"><span class="sec">3 · Método INSST</span><span>3.4.3 · Método INSST · <b>Libro, pág. 65</b></span></div><div class="cos"><div class="txt"><p class="kicker"><a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-5" target="_blank" rel="noopener">Tablas 3.5</a> a <a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-7" target="_blank" rel="noopener">3.7</a> · el método del INSST, el organismo público de prevención</p><h2>Cuánto daño haría × cada cuánto pasaría</h2><div class="mx" data-viu="matriu"><p class="mx-ex">Cuánto daño haría →</p><div class="mx-cos"><p class="mx-ey">Cada cuánto pasaría →</p><div class="mx-g" style="--nc:3"><span class="mx-0"></span><span class="mx-h col" data-c="0" data-t="Ligeramente dañino">Ligeramente dañino<small>un rasguño, una molestia</small></span><span class="mx-h col" data-c="1" data-t="Dañino">Dañino<small>una quemadura, una fractura menor, una sordera</small></span><span class="mx-h col" data-c="2" data-t="Extremadamente dañino">Extremadamente dañino<small>una amputación, un cáncer, la muerte</small></span><span class="mx-h fila" data-f="0" data-t="Baja">Baja<small>raras veces</small></span><button type="button" class="mx-cel nv1" data-f="0" data-c="0" data-nv="T" data-a=""><b>Trivial</b></button><button type="button" class="mx-cel nv2" data-f="0" data-c="1" data-nv="TO" data-a=""><b>Tolerable</b></button><button type="button" class="mx-cel nv3" data-f="0" data-c="2" data-nv="M" data-a=""><b>Moderado</b></button><span class="mx-h fila" data-f="1" data-t="Media">Media<small>en algunas ocasiones</small></span><button type="button" class="mx-cel nv2" data-f="1" data-c="0" data-nv="TO" data-a=""><b>Tolerable</b></button><button type="button" class="mx-cel nv3" data-f="1" data-c="1" data-nv="M" data-a=""><b>Moderado</b></button><button type="button" class="mx-cel nv4" data-f="1" data-c="2" data-nv="I" data-a=""><b>Importante</b></button><span class="mx-h fila" data-f="2" data-t="Alta">Alta<small>siempre o casi</small></span><button type="button" class="mx-cel nv3" data-f="2" data-c="0" data-nv="M" data-a=""><b>Moderado</b></button><button type="button" class="mx-cel nv4" data-f="2" data-c="1" data-nv="I" data-a=""><b>Importante</b></button><button type="button" class="mx-cel nv5" data-f="2" data-c="2" data-nv="IN" data-a=""><b>Intolerable</b></button></div></div><div class="mx-ll"><span class="mx-nv nv1 pas" data-pas data-nv="T" data-etq="Trivial"><b>Trivial</b></span><span class="mx-nv nv2 pas" data-pas data-nv="TO" data-etq="Tolerable"><b>Tolerable</b></span><span class="mx-nv nv3 pas" data-pas data-nv="M" data-etq="Moderado"><b>Moderado</b></span><span class="mx-nv nv4 pas" data-pas data-nv="I" data-etq="Importante"><b>Importante</b></span><span class="mx-nv nv5 pas" data-pas data-nv="IN" data-etq="Intolerable"><b>Intolerable</b></span></div><p class="mx-out"></p></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-7" target="_blank" rel="noopener">Libro · pág. 65 · tabla 3.7 ↗</a><a class="font" href="https://www.insst.es/documents/94886/96076/Evaluacion_riesgos.pdf" target="_blank" rel="noopener">El método, en el INSST ↗</a></div></div></div></section>
 <section class="d to-nit t-vot" id="d11" data-sec="3 · Método INSST" data-tema="3.4.3 · Método INSST · &lt;b&gt;Libro, pág. 66&lt;/b&gt;"><div class="cap"><span class="sec">3 · Método INSST</span><span>3.4.3 · Método INSST · <b>Libro, pág. 66</b></span></div><div class="cos"><div class="txt"><p class="kicker">Libro, pág. 66 · caso práctico resuelto 3.3 · antes de mirar la solución</p><h2>¿Qué nivel tiene el riesgo de Laura?</h2><p class="lead cas">Muy pocas veces, Laura tiene que manejar piezas pequeñas con filo. ¿Qué nivel tiene el riesgo de cortarse?</p><div class="ops"><button type="button" class="op ok"><i>A</i><span>Trivial</span><small>Un corte pequeño (ligeramente dañino) × raras veces (baja)</small></button><button type="button" class="op"><i>B</i><span>Tolerable</span><small>Sube un escalón «por si acaso»: la matriz no lo hace</small></button><button type="button" class="op"><i>C</i><span>Moderado</span><small>Un corte pequeño no es «dañino»</small></button><button type="button" class="op"><i>D</i><span>Importante</span><small>Confunde «afilado» con un daño grave</small></button></div><div class="sol" data-pas data-etq="Respuesta: A · Trivial"></div><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · pág. 66 · caso práctico resuelto 3.3</span></div></div></div></section>
 <section class="d to-groc t-feina" id="d12" data-sec="3 · Método INSST" data-tema="3.4.3 · Método INSST · &lt;b&gt;Libro, págs. 65 y 77&lt;/b&gt;" data-min="5"><div class="cap"><span class="sec">3 · Método INSST</span><span>3.4.3 · Método INSST · <b>Libro, págs. 65 y 77</b></span></div><div class="cos"><div class="txt"><p class="kicker">Cada uno solo · cinco minutos · con la matriz</p><h2>Un caso con la matriz</h2><div class="fitxes"><div><b>El técnico de soporte</b><span>Saca y mete servidores pesados del armario a mano; casi todos los días acaba con dolor de espalda, un trastorno musculoesquelético. <small>(Caso inventado)</small></span></div></div><div class="feina-g"><ol class="passos"><li><b>Severidad, probabilidad y nivel</b>, con la matriz.</li><li><b>Qué hay que hacer</b>, según el nivel.</li></ol><div class="crono" title="Clic o tecla T: empieza la cuenta atrás"><div><b>5:00</b><span>minutos</span></div></div></div><p class="nota">En la libreta o en el móvil. Hoy no cuenta.</p><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-7" target="_blank" rel="noopener">Libro · pág. 65 · tabla 3.7 ↗</a></div></div></div></section>
-<section class="d to-nit t-idea" id="d13" data-sec="3 · Método INSST" data-tema="3.4.3 · Método INSST · &lt;b&gt;Libro, pág. 65&lt;/b&gt;"><div class="cap"><span class="sec">3 · Método INSST</span><span>3.4.3 · Método INSST · <b>Libro, pág. 65</b></span></div><div class="cos"><div class="txt"><p class="kicker">Corrección</p><h2>El caso</h2><div class="tapes" style="--cols:1"><div class="tapa" data-pas data-etq="El técnico de soporte → Dañino × alta = importante" tabindex="0"><span class="n">1</span><span class="t">El técnico de soporte</span><span class="q">¿Severidad, probabilidad, nivel?</span><span class="r">Dañino × alta = importante</span><span class="x">un trastorno musculoesquelético, casi todos los días: hay que reducirlo ya (un carro elevador, dos personas)</span></div></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-7" target="_blank" rel="noopener">Libro · pág. 65 · tabla 3.7 ↗</a></div></div></div></section>
-<section class="d to-paper t-idea" id="d14" data-sec="4 · Qué se hace" data-tema="3.4.3 · Método INSST · &lt;b&gt;Libro, pág. 66&lt;/b&gt;" data-min="4"><span class="cinta">★ Entra en el examen</span><div class="cap"><span class="sec">4 · Qué se hace</span><span>3.4.3 · Método INSST · <b>Libro, pág. 66</b></span></div><div class="cos"><div class="txt"><p class="kicker"><a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-8" target="_blank" rel="noopener">Tabla 3.8</a> · cinco niveles, cinco respuestas</p><h2>Y con lo que sale, ¿qué se hace?</h2><div class="tapes" style="--cols:5"><div class="tapa" data-pas data-etq="Trivial → Nada específico" tabindex="0"><span class="n">1</span><span class="t">Trivial</span><span class="q">¿Qué se hace?</span><span class="r">Nada específico</span></div><div class="tapa" data-pas data-etq="Tolerable → Comprobar de vez en cuando" tabindex="0"><span class="n">2</span><span class="t">Tolerable</span><span class="q">¿Qué se hace?</span><span class="r">Comprobar de vez en cuando</span></div><div class="tapa" data-pas data-etq="Moderado → Reducirlo, en un plazo" tabindex="0"><span class="n">3</span><span class="t">Moderado</span><span class="q">¿Qué se hace?</span><span class="r">Reducirlo, en un plazo</span></div><div class="tapa" data-pas data-etq="Importante → No, hasta reducirlo" tabindex="0"><span class="n">4</span><span class="t">Importante</span><span class="q">¿Se puede empezar?</span><span class="r">No, hasta reducirlo</span></div><div class="tapa" data-pas data-etq="Intolerable → Ni empezar ni seguir" tabindex="0"><span class="n">5</span><span class="t">Intolerable</span><span class="q">¿Se puede empezar?</span><span class="r">Ni empezar ni seguir</span><span class="x">si no se puede reducir, se prohíbe</span></div></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-8" target="_blank" rel="noopener">Libro · pág. 66 · tabla 3.8 ↗</a><a class="font" href="https://www.insst.es/documents/94886/96076/Evaluacion_riesgos.pdf" target="_blank" rel="noopener">El método, en el INSST ↗</a></div></div></div></section>
+<section class="d to-nit t-idea" id="d13" data-sec="3 · Método INSST" data-tema="3.4.3 · Método INSST · &lt;b&gt;Libro, pág. 65&lt;/b&gt;"><div class="cap"><span class="sec">3 · Método INSST</span><span>3.4.3 · Método INSST · <b>Libro, pág. 65</b></span></div><div class="cos"><div class="txt"><p class="kicker">Corrección</p><h2>El caso</h2><p class="lead cas"><b>El técnico de soporte</b>: servidores pesados a mano; casi todos los días, dolor de espalda (un trastorno musculoesquelético).</p><div class="mx" data-viu="matriu"><div class="mx-cos"><div class="mx-g" style="--nc:3"><span class="mx-0"></span><span class="mx-h col" data-c="0" data-t="Ligeramente dañino">Ligeramente dañino<small>un rasguño, una molestia</small></span><span class="mx-h col" data-c="1" data-t="Dañino">Dañino<small>una quemadura, una fractura menor, una sordera</small></span><span class="mx-h col" data-c="2" data-t="Extremadamente dañino">Extremadamente dañino<small>una amputación, un cáncer, la muerte</small></span><span class="mx-h fila" data-f="0" data-t="Baja">Baja<small>raras veces</small></span><button type="button" class="mx-cel nv1 vist" data-f="0" data-c="0" data-nv="T" data-a=""><b>Trivial</b></button><button type="button" class="mx-cel nv2 vist" data-f="0" data-c="1" data-nv="TO" data-a=""><b>Tolerable</b></button><button type="button" class="mx-cel nv3 vist" data-f="0" data-c="2" data-nv="M" data-a=""><b>Moderado</b></button><span class="mx-h fila" data-f="1" data-t="Media">Media<small>en algunas ocasiones</small></span><button type="button" class="mx-cel nv2 vist" data-f="1" data-c="0" data-nv="TO" data-a=""><b>Tolerable</b></button><button type="button" class="mx-cel nv3 vist" data-f="1" data-c="1" data-nv="M" data-a=""><b>Moderado</b></button><button type="button" class="mx-cel nv4 vist" data-f="1" data-c="2" data-nv="I" data-a=""><b>Importante</b></button><span class="mx-h fila" data-f="2" data-t="Alta">Alta<small>siempre o casi</small></span><button type="button" class="mx-cel nv3 vist" data-f="2" data-c="0" data-nv="M" data-a=""><b>Moderado</b></button><button type="button" class="mx-cel nv4 vist" data-f="2" data-c="1" data-nv="I" data-a=""><b>Importante</b></button><button type="button" class="mx-cel nv5 vist" data-f="2" data-c="2" data-nv="IN" data-a=""><b>Intolerable</b></button></div></div><ol class="mx-cami"><li class="mx-pas pas" data-pas data-c="1" data-etq="Un TME: dañino">Un TME: dañino</li><li class="mx-pas pas" data-pas data-f="2" data-etq="Casi todos los días: alta">Casi todos los días: alta</li><li class="mx-pas pas" data-pas data-f="2" data-c="1" data-etq="Se cruzan: importante · hay que reducirlo ya">Se cruzan: importante · hay que reducirlo ya</li></ol></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-7" target="_blank" rel="noopener">Libro · pág. 65 · tabla 3.7 ↗</a></div></div></div></section>
+<section class="d to-paper t-idea" id="d14" data-sec="4 · Qué se hace" data-tema="3.4.3 · Método INSST · &lt;b&gt;Libro, pág. 66&lt;/b&gt;" data-min="4"><span class="cinta">★ Entra en el examen</span><div class="cap"><span class="sec">4 · Qué se hace</span><span>3.4.3 · Método INSST · <b>Libro, pág. 66</b></span></div><div class="cos"><div class="txt"><p class="kicker"><a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-8" target="_blank" rel="noopener">Tabla 3.8</a> · cinco niveles, cinco respuestas</p><h2>Y con lo que sale, ¿qué se hace?</h2><div class="tapes" style="--cols:5"><div class="tapa nv1" data-pas data-etq="Trivial → Nada específico" tabindex="0"><span class="n">1</span><span class="t">Trivial</span><span class="q">¿Qué se hace?</span><span class="r">Nada específico</span></div><div class="tapa nv2" data-pas data-etq="Tolerable → Comprobar de vez en cuando" tabindex="0"><span class="n">2</span><span class="t">Tolerable</span><span class="q">¿Qué se hace?</span><span class="r">Comprobar de vez en cuando</span></div><div class="tapa nv3" data-pas data-etq="Moderado → Reducirlo, en un plazo" tabindex="0"><span class="n">3</span><span class="t">Moderado</span><span class="q">¿Qué se hace?</span><span class="r">Reducirlo, en un plazo</span></div><div class="tapa nv4" data-pas data-etq="Importante → No, hasta reducirlo" tabindex="0"><span class="n">4</span><span class="t">Importante</span><span class="q">¿Se puede empezar?</span><span class="r">No, hasta reducirlo</span></div><div class="tapa nv5" data-pas data-etq="Intolerable → Ni empezar ni seguir" tabindex="0"><span class="n">5</span><span class="t">Intolerable</span><span class="q">¿Se puede empezar?</span><span class="r">Ni empezar ni seguir</span><span class="x">si no se puede reducir, se prohíbe</span></div></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-8" target="_blank" rel="noopener">Libro · pág. 66 · tabla 3.8 ↗</a><a class="font" href="https://www.insst.es/documents/94886/96076/Evaluacion_riesgos.pdf" target="_blank" rel="noopener">El método, en el INSST ↗</a></div></div></div></section>
 <section class="d to-paper t-idea" id="d15" data-sec="✂ 5 · Para leer" data-tema="3.4.5 y 3.4.6 · &lt;b&gt;Libro, págs. 63 y 67&lt;/b&gt;" data-min="2"><div class="cap"><span class="sec">✂ 5 · Para leer</span><span>3.4.5 y 3.4.6 · <b>Libro, págs. 63 y 67</b></span></div><div class="cos"><div class="txt"><p class="kicker">Para leer, no entra en el examen</p><h2>Dos cosas para leer</h2><div class="fitxes"><div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M5 21v-3a7 7 0 0114 0v3"/></svg></span><b>¿Quién puede evaluar? (<a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#f-3-6" target="_blank" rel="noopener">figura 3.6</a>)</b><span>Alguien con formación en prevención: nivel básico (un curso de 30 horas, o 50 si la actividad es peligrosa), intermedio o superior.</span></div><div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v5M12 17.5v.5"/></svg></span><b>¿Y si hay un accidente? (pág. 67)</b><span>La empresa lo registra y lo comunica por los sistemas oficiales, como Delt@; los graves, enseguida.</span></div></div><div class="on"><span class="xip llei">RD 39/1997 · arts. 35-37</span></div></div></div></section>
 <section class="d to-vermell t-tanca" id="d16" data-sec="Salida"><div class="cap"><span class="sec">Salida</span></div><div class="cos"><div class="txt"><p class="kicker">Para salir</p><h2>El viernes: que te consulten y que te formen</h2><p class="lead">Hoy, cómo se mide un riesgo y qué se hace con lo que sale. El viernes 4 (15.05), quién te tiene que consultar, quién te representa en prevención y qué formación te toca (págs. 68-71).</p><div class="progres"><p class="pc">Unidad 3 · lo que llevamos del temario</p><div class="pb"><i style="width:60%"></i></div><p class="pt"><b>60 %</b> · Falta: consulta y participación, información y formación, vigilancia de la salud y responsabilidades. Al 100 %, el examen de la unidad.</p></div></div></div></section>
 <section class="d to-nit t-vot" id="d17" data-sec="➕ Consulta" data-tema="3.5 · Consulta · &lt;b&gt;Libro, pág. 68&lt;/b&gt;" data-extra><span class="cinta">➕ Si sobra tiempo · el comienzo del viernes</span><div class="cap"><span class="sec">➕ Consulta</span><span>3.5 · Consulta · <b>Libro, pág. 68</b></span></div><div class="cos"><div class="txt"><p class="kicker">Libro, pág. 77 · actividad final 3.14 · a la de tres</p><h2>¿Te tienen que preguntar?</h2><p class="lead cas">La empresa va a cambiar los guantes de protección. ¿Tiene que consultar a la plantilla?</p><div class="ops"><button type="button" class="op"><i>A</i><span>No: los equipos de protección los decide la empresa</span><small>También se consulta: afecta a la seguridad</small></button><button type="button" class="op ok"><i>B</i><span>Sí, antes de decidir, aunque no tiene que hacer lo que digan</span><small>Obligatoria y antes de decidir, pero no obliga a hacer lo que se diga</small></button><button type="button" class="op"><i>C</i><span>Sí, y tiene que hacer lo que diga la mayoría</span><small>Consultar no es votar: la empresa decide</small></button><button type="button" class="op"><i>D</i><span>Basta con avisar cuando ya los ha cambiado</span><small>Eso es informar, no consultar</small></button></div><div class="sol" data-pas data-etq="Respuesta: B · Sí, antes de decidir, aunque no tiene que hacer lo que digan"></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#f-3-10" target="_blank" rel="noopener">Libro · pág. 68 · 3.5 y figura 3.10 ↗</a><span class="xip llei">LPRL · art. 33</span></div></div></div></section>
@@ -489,8 +706,76 @@ function sync(d){
   d.classList.toggle('resolt',!!$('.sol.vist',d));
   d.classList.toggle('tot',!!$('[data-tot].vist',d));
   if(mode==='lectura'&&d.classList.contains('resolt'))passos(d).forEach(function(p){p.classList.add('vist')});
-  pinta();envia();
+  vida(d);pinta();envia();
 }
+
+/* ───── dibuixos que es toquen (29-11-2026): escala, matriu, balança, roda ───── */
+var VIU={};
+function vida(d){$$('[data-viu]',d).forEach(function(c){var f=VIU[c.getAttribute('data-viu')];if(f)try{f(c)}catch(e){if(window.console)console.error(e)}})}
+function persones(n,cl){var s='',k;for(k=0;k<Math.min(n,12);k++)s+='<i class="pf '+cl+'"><svg viewBox="0 0 24 32"><circle cx="12" cy="7" r="5.5"/><path d="M2 31v-7a10 10 0 0120 0v7z"/></svg></i>';return s+(n>12?'<span class="pf-mes">× '+n+'</span>':'')}
+VIU.escala=function(c){
+  var S=c._s;
+  if(!S){
+    S=c._s=JSON.parse($('script',c).textContent);S.v=S.val;S.cond=S.cond0;S.toc=false;S.ult=null;
+    var inp=$('.esc-in',c),K=S.nusos,n=K.length-1;
+    S.dePos=function(p){if(S.lineal)return Math.round(K[0]+p/1000*(K[n]-K[0]));var x=p/1000*n,s=Math.min(Math.floor(x),n-1);return Math.round(K[s]+(x-s)*(K[s+1]-K[s]))};
+    S.aPos=function(v){if(S.lineal)return (v-K[0])/(K[n]-K[0])*1000;for(var s=0;s<n;s++)if(v<=K[s+1])return (s+(v-K[s])/((K[s+1]-K[s])||1))/n*1000;return 1000};
+    inp.value=S.aPos(S.v);
+    inp.addEventListener('input',function(){S.v=S.dePos(+inp.value);S.toc=true;pintaEsc(c)});
+    inp.addEventListener('change',function(){inp.blur()});
+    var b=$('.esc-cond',c);if(b)b.addEventListener('click',function(e){e.stopPropagation();S.cond=!S.cond;S.toc=true;pintaEsc(c);b.blur()});
+    $$('.esc-p',c).forEach(function(p){p.addEventListener('click',function(e){if(!p.classList.contains('vist'))return;e.stopPropagation();posa(p)})});
+  }
+  function posa(p){S.v=+p.getAttribute('data-v');var pc=p.getAttribute('data-cond');if(pc!==null)S.cond=pc==='1';S.toc=true;$('.esc-in',c).value=S.aPos(S.v);$$('.esc-p',c).forEach(function(x){x.classList.toggle('triat',x===p)})}
+  var vs=$$('.esc-p.vist',c),ult=vs[vs.length-1]||null;
+  if(mode==='lectura')ult=null;
+  if(ult&&ult!==S.ult)posa(ult);
+  else if(!ult&&S.ult){S.v=S.val;S.cond=S.cond0;S.toc=false;$('.esc-in',c).value=S.aPos(S.v);$$('.esc-p',c).forEach(function(x){x.classList.remove('triat')})}
+  S.ult=ult;pintaEsc(c);
+};
+function pintaEsc(c){
+  var S=c._s,v=S.v,t=null;
+  S.trams.forEach(function(x){if(!t&&v<=x.fins&&(x.cond===undefined||x.cond===S.cond))t=x});
+  $('.esc-v',c).textContent=v;$('.esc-u',c).textContent=v===1?S.u1:S.u;
+  var b=$('.esc-cond',c);if(b){b.setAttribute('aria-pressed',S.cond?'true':'false');b.classList.toggle('on',S.cond)}
+  c.classList.toggle('obert',!c.classList.contains('tapat')||S.toc||mode==='lectura');
+  var r=$('.esc-r',c);$('b',r).innerHTML=t?(t.r||''):'';$('span',r).innerHTML=t?(t.x||''):'';
+  $$('.porta',c).forEach(function(p,k){var e=t&&t.estat?String(t.estat[k]||''):'',cl=e.split(':')[0],et=e.indexOf(':')>=0?e.slice(e.indexOf(':')+1):(S.et[cl]||'');
+    p.className='porta'+(cl?' e-'+cl:'');$('em',p).textContent=et});
+  var f=$('.figs',c),fh=t&&t.figures?t.figures.map(function(g){return '<div class="fg"><span class="fg-t">'+g.t+'</span><span class="fg-p">'+(g.n?persones(g.n,'c-'+(g.c||'groc')):'<span class="pf-cap">—</span>')+'</span></div>'}).join(''):'';
+  if(f._h!==fh){f._h=fh;f.innerHTML=fh}
+}
+VIU.matriu=function(c){
+  if(!c._ini){c._ini=1;$$('.mx-cel',c).forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var f=+b.getAttribute('data-f'),k=+b.getAttribute('data-c');c._tria=(c._tria&&c._tria.f===f&&c._tria.c===k)?null:{f:f,c:k};b.classList.add('obert');VIU.matriu(c)})})}
+  $$('.mx-nv',c).forEach(function(l){var on=l.classList.contains('vist');$$('.mx-cel[data-nv="'+l.getAttribute('data-nv')+'"]',c).forEach(function(b){b.classList.toggle('vist',on||b.classList.contains('obert'))})});
+  var f=-1,k=-1,cel=false;
+  $$('.mx-pas.vist',c).forEach(function(p){var pf=p.getAttribute('data-f'),pc=p.getAttribute('data-c');if(pf!==null)f=+pf;if(pc!==null)k=+pc;cel=pf!==null&&pc!==null});
+  if(c._tria){f=c._tria.f;k=c._tria.c;cel=true}
+  c.classList.toggle('amb-creu',f>=0||k>=0);
+  $$('.mx-h.fila',c).forEach(function(h){h.classList.toggle('on',+h.getAttribute('data-f')===f)});
+  $$('.mx-h.col',c).forEach(function(h){h.classList.toggle('on',+h.getAttribute('data-c')===k)});
+  $$('.mx-cel',c).forEach(function(b){var bf=+b.getAttribute('data-f'),bc=+b.getAttribute('data-c');
+    b.classList.toggle('en-fila',bf===f);b.classList.toggle('en-col',bc===k);b.classList.toggle('creu',cel&&bf===f&&bc===k);if(cel&&bf===f&&bc===k)b.classList.add('vist')});
+  var o=$('.mx-out',c);if(!o)return;
+  if(cel){var b=$('.mx-cel[data-f="'+f+'"][data-c="'+k+'"]',c),hc=$('.mx-h.col[data-c="'+k+'"]',c),hf=$('.mx-h.fila[data-f="'+f+'"]',c),a=c.classList.contains('amb-accio')?b.getAttribute('data-a'):'';
+    o.innerHTML='<span>'+hc.getAttribute('data-t')+'</span><i>×</i><span>'+hf.getAttribute('data-t')+'</span><i>=</i><b class="'+b.className.replace(/mx-cel|vist|en-fila|en-col|creu|obert/g,'')+'">'+$('b',b).textContent+'</b>'+(a?'<em>'+a+'</em>':'');o.classList.add('on')}
+  else{o.innerHTML='';o.classList.remove('on')}
+};
+VIU.balanca=function(c){
+  var pes=function(costat){return $$('.bal-plat.'+costat+' li',c).filter(function(l){return !l.classList.contains('pas')||l.classList.contains('vist')}).reduce(function(s,l){return s+(+l.getAttribute('data-p')||1)},0)};
+  var mx=+c.getAttribute('data-max')||13,u=+c.getAttribute('data-pes')||4.5,a=Math.max(-mx,Math.min(mx,(pes('bp-d')-pes('bp-e'))*u));
+  c.style.setProperty('--a',a.toFixed(1)+'deg');
+};
+/* roda: les línies van del centre a la vora de cada targeta; es dibuixen quan la pantalla es veu (abans no té mida) */
+VIU.roda=function(c){
+  var sv=$('.roda-l',c),R=c.getBoundingClientRect(),h=$('.roda-c',c).getBoundingClientRect();
+  if(!R.width||!h.width)return;
+  var cx=h.left+h.width/2-R.left,cy=h.top+h.height/2-R.top,out='';
+  $$('.roda-s',c).forEach(function(s){var r=s.getBoundingClientRect(),esq=r.left<h.left,x1=esq?h.left-R.left:h.right-R.left,x2=esq?r.right-R.left:r.left-R.left,y2=r.top+r.height/2-R.top;
+    out+='<line x1="'+x1.toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'"'+(s.classList.contains('vist')?' class="on"':'')+'/>'});
+  sv.setAttribute('viewBox','0 0 '+R.width.toFixed(1)+' '+R.height.toFixed(1));sv.innerHTML=out;
+};
+window.addEventListener('resize',function(){if(D[i])vida(D[i])});
 function destapa(p){
   if(!p||p.classList.contains('vist'))return;
   p.classList.add('vist','ara');setTimeout(function(){p.classList.remove('ara')},700);
@@ -503,13 +788,13 @@ function tapa(p){
 }
 function seg(){var p=passos(D[i]).filter(function(e){return !e.classList.contains('vist')})[0];if(p)destapa(p);else ves(i+1)}
 function ant(){var v=passos(D[i]).filter(function(e){return e.classList.contains('vist')});if(v.length)tapa(v[v.length-1]);else ves(i-1)}
-function reinicia(){var d=D[i];$$('.vist,.provat',d).forEach(function(e){e.classList.remove('vist','provat')});sync(d)}
+function reinicia(){var d=D[i];$$('.vist,.provat,.obert',d).forEach(function(e){e.classList.remove('vist','provat','obert')});$$('[data-viu]',d).forEach(function(c){c._tria=null;if(c._s){c._s.ult='x'}});sync(d)}
 function totes(d){passos(d).forEach(function(p){p.classList.add('vist')});$$('.it',d).forEach(function(e){e.classList.add('vist')});sync(d)}
 function ves(n){
   if(n<0||n>=D.length)return;
   D[i].classList.remove('actual');i=n;D[i].classList.add('actual');
   try{history.replaceState(null,'','#d'+(i+1))}catch(e){}
-  pinta();envia();
+  vida(D[i]);pinta();envia();
 }
 function toca(el){
   var d=el.closest('.d');
@@ -647,6 +932,7 @@ document.addEventListener('keydown',function(e){
 });
 if(mode==='escena'){fesCrom();var m=/^#d(\d+)$/.exec(h);i=m?Math.min(D.length,Math.max(1,+m[1]))-1:0;D[i].classList.add('actual');pinta()}
 else modeLectura();
+D.forEach(vida);
 pintaTemps();
 })();
 

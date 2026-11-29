@@ -345,6 +345,237 @@ a.xip{text-decoration:none}
 a.xip:hover{background:var(--fons2)}
 .tapa.gran:has(.tim).vist .q{display:none}
 
+/* ───────── dibuixos que expliquen (29-11-2026): escala · matriu · línia · roda · balança · embut ───────── */
+.nv1{--nvc:#1c9a57;--nvf:rgba(28,154,87,.26)}
+.nv2{--nvc:#6fae2e;--nvf:rgba(111,174,46,.30)}
+.nv3{--nvc:#e0a800;--nvf:rgba(240,190,30,.34)}
+.nv4{--nvc:#f07828;--nvf:rgba(240,120,40,.40)}
+.nv5{--nvc:#d83a2b;--nvf:rgba(216,58,43,.48)}
+.tapa[class*=" nv"]{border-left:.5em solid var(--nvc)}
+.tapa[class*=" nv"].vist{border-color:var(--nvc);background:var(--nvf)}
+.tapa[class*=" nv"].vist .r{color:inherit}
+.visual.amb-dibuix{justify-content:center}
+
+/* escala: una xifra decideix */
+.esc{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr);gap:1.4em;align-items:center;margin:.4em 0 0}
+.esc.apila{grid-template-columns:minmax(0,1fr);gap:.8em}
+.esc-ctl{display:flex;flex-direction:column;gap:.45em;min-width:0}
+.esc-cap{display:flex;align-items:baseline;gap:.35em;flex-wrap:wrap}
+.esc-t{flex-basis:100%;font-weight:800;font-size:.76em;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.esc-v{font-size:4.2em;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--acc)}
+.to-paper .esc-v{color:var(--vermell)}
+.esc-u{font-weight:800;font-size:1.15em}
+.esc-in{font:inherit;width:100%;height:2em;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent}
+.esc-in:focus{outline:none}
+.esc-in::-webkit-slider-runnable-track{height:.6em;border-radius:99em;background:var(--vora)}
+.esc-in::-webkit-slider-thumb{-webkit-appearance:none;width:1.8em;height:1.8em;margin-top:-.6em;border-radius:50%;background:var(--acc);border:.28em solid var(--paper);box-shadow:0 .15em .5em rgba(0,0,0,.4)}
+.esc-in::-moz-range-track{height:.6em;border-radius:99em;background:var(--vora)}
+.esc-in::-moz-range-thumb{width:1.3em;height:1.3em;border-radius:50%;background:var(--acc);border:.28em solid var(--paper)}
+.to-paper .esc-in::-webkit-slider-thumb{background:var(--vermell);border-color:var(--blanc)}
+.esc-tk{position:relative;height:1.3em;margin:-.15em .9em 0;font-size:.74em;font-weight:800;color:var(--tenue)}
+.esc-tk span{position:absolute;top:.15em;transform:translateX(-50%);white-space:nowrap}
+.esc-tk span::before{content:"";position:absolute;left:50%;top:-.55em;width:.13em;height:.45em;background:currentColor}
+.esc-cond{align-self:flex-start;display:inline-flex;align-items:center;gap:.45em;border:.14em solid var(--vora);background:var(--fons2);border-radius:99em;padding:.25em .35em .25em .65em;cursor:pointer;font-weight:700;font-size:.92em}
+.esc-cond .ic{width:1.3em;height:1.3em;color:var(--vermell)}
+.esc-cond .ic svg{width:100%;height:100%}
+.esc-cond b{padding:.08em .6em;border-radius:99em;opacity:.4}
+.esc-cond:not(.on) b:nth-of-type(1){opacity:1;background:var(--verd);color:#fff}
+.esc-cond.on b:nth-of-type(2){opacity:1;background:var(--vermell);color:#fff}
+.esc-cond.on{border-color:var(--vermell)}
+.esc-pr{display:flex;flex-wrap:wrap;align-items:center;gap:.35em .45em;margin-top:.15em}
+.esc-pr>span{font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.esc-p{border:.14em solid var(--acc);background:transparent;border-radius:99em;padding:.18em .8em;font-weight:800;font-size:.9em;cursor:pointer}
+.to-paper .esc-p{border-color:var(--vermell)}
+.esc-p.triat{background:var(--acc);color:var(--paper)}
+.to-nit .esc-p.triat{color:var(--nit)}
+.to-paper .esc-p.triat{background:var(--vermell);color:#fff}
+.esc-out{display:flex;flex-direction:column;gap:.6em;min-width:0}
+.portes{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.5em}
+.porta{position:relative;display:flex;flex-direction:column;gap:.15em;border:.16em solid var(--vora);background:var(--fons2);border-radius:.7em;padding:.5em .6em .55em;min-height:7em;transition:opacity .35s,background .35s,border-color .35s,box-shadow .35s}
+.porta .ic{width:1.8em;height:1.8em;color:var(--acc)}
+.to-paper .porta .ic{color:var(--vermell)}
+.porta .ic svg{width:100%;height:100%}
+.porta b{font-size:.95em;line-height:1.15}
+.porta small{font-size:.72em;color:var(--tenue);line-height:1.25}
+.porta em{margin-top:auto;align-self:flex-start;font-style:normal;font-weight:900;font-size:.85em;padding:.12em .5em;border-radius:.35em;line-height:1.2}
+.esc:not(.obert) .porta em{visibility:hidden}
+.esc.obert .porta.e-si{border-color:var(--verd);background:rgba(28,154,87,.18)}
+.esc.obert .porta.e-si em{background:var(--verd);color:#fff}
+.esc.obert .porta.e-si em::before{content:"✔ "}
+.esc.obert .porta.e-obl{border-color:var(--groc);background:rgba(255,194,26,.26);box-shadow:0 0 0 .22em rgba(255,194,26,.45)}
+.esc.obert .porta.e-obl em{background:var(--groc);color:var(--tinta)}
+.esc.obert .porta.e-obl em::before{content:"★ "}
+.esc.obert .porta.e-no{opacity:.45}
+.esc.obert .porta.e-no em{color:var(--vermell);padding-left:0}
+.to-nit .esc.obert .porta.e-no em{color:#ff8a7f}
+.esc.obert .porta.e-no em::before{content:"✘ "}
+.esc.obert .porta.e-neutre{opacity:.6}
+.esc.obert .porta.e-neutre em{color:var(--tenue);padding-left:0}
+.esc.obert .porta.e-neutre em::before{content:"– "}
+.figs{display:flex;flex-direction:column;gap:.4em}
+.figs:empty{display:none}
+.esc:not(.obert) .figs{visibility:hidden}
+.fg{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:center;gap:.6em}
+.fg-t{font-weight:800;font-size:.9em;line-height:1.15}
+.fg-p{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.2em;min-height:2.5em}
+.pf svg{display:block;width:1.75em;height:2.35em;fill:currentColor;animation:salta .4s ease-out both}
+.pf:nth-child(2) svg{animation-delay:.06s}.pf:nth-child(3) svg{animation-delay:.12s}.pf:nth-child(4) svg{animation-delay:.18s}
+@keyframes salta{from{transform:translateY(.5em);opacity:0}to{transform:none;opacity:1}}
+.pf.c-groc{color:var(--groc)}.to-paper .pf.c-groc,.to-groc .pf.c-groc{color:#d99a00}
+.pf.c-blau{color:#79a9ff}.to-paper .pf.c-blau{color:var(--blau)}
+.pf.c-verd{color:#5fd696}.to-paper .pf.c-verd{color:var(--verd)}
+.pf.c-gris{color:var(--tenue)}
+.pf-mes,.pf-cap{font-weight:800;color:var(--tenue)}
+.esc-r{position:relative;border-left:.3em solid var(--acc);padding:.1em 0 .1em .8em;min-height:3em}
+.to-paper .esc-r{border-color:var(--vermell)}
+.esc-r b{display:block;font-size:1.3em;line-height:1.15}
+.esc-r span{display:block;font-size:.88em;color:var(--tenue);line-height:1.3;margin-top:.15em}
+.esc:not(.obert) .esc-r b,.esc:not(.obert) .esc-r span{visibility:hidden}
+.esc:not(.obert) .esc-r::after{content:"?";position:absolute;left:.55em;top:-.05em;font-size:2.2em;font-weight:900;color:var(--acc)}
+
+/* matriu: dues entrades, el nivell a la casella; es destapa en diagonal o seguint un exemple */
+.mx{display:flex;flex-direction:column;gap:.45em;margin:.3em 0 0}
+.mx-ex{margin:0 0 -.1em 9.5em;font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.mx-cos{display:flex;gap:.45em;align-items:stretch}
+.mx-ey{margin:2.6em 0 0;writing-mode:vertical-rl;transform:rotate(180deg);font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue);text-align:right}
+.mx-g{flex:1;min-width:0;display:grid;grid-template-columns:8em repeat(var(--nc),minmax(0,1fr));gap:.4em}
+.mx-0{display:block}
+.mx-h{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-weight:800;font-size:.86em;line-height:1.15;padding:.35em .45em;border-radius:.5em;background:var(--fons2);border:.14em solid transparent;transition:background .3s,color .3s,border-color .3s}
+.mx-h small{font-weight:500;font-size:.78em;color:var(--tenue)}
+.mx-h.fila{align-items:flex-start;text-align:left}
+.mx-h.on{background:var(--acc);border-color:var(--acc);color:var(--paper)}
+.to-nit .mx-h.on{color:var(--nit)}
+.to-paper .mx-h.on{background:var(--tinta);border-color:var(--tinta)}
+.mx-h.on small{color:inherit;opacity:.8}
+.mx-cel{position:relative;min-height:2.9em;border:.14em dashed var(--vora);background:transparent;border-radius:.55em;font-weight:800;font-size:1.05em;cursor:pointer;transition:background .4s,border-color .4s,opacity .3s,transform .3s,box-shadow .3s}
+.mx-cel b{opacity:0;transition:opacity .35s}
+.mx-cel.vist{border-style:solid;border-color:var(--nvc);background:var(--nvf)}
+.mx-cel.vist b{opacity:1}
+.mx.amb-creu .mx-cel:not(.en-fila):not(.en-col){opacity:.28}
+.mx-cel.creu{opacity:1;transform:scale(1.07);z-index:1;box-shadow:0 0 0 .22em var(--acc),0 .5em 1.2em rgba(0,0,0,.35)}
+.to-paper .mx-cel.creu{box-shadow:0 0 0 .22em var(--tinta),0 .5em 1.2em rgba(0,0,0,.25)}
+.mx-ll{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:.4em}
+.mx-nv{border-top:.35em solid var(--nvc);background:var(--nvf);border-radius:.3em;padding:.22em .5em .3em;font-size:.84em;line-height:1.2}
+.mx-nv b{display:block}
+.mx-nv small{display:block;font-size:.86em;opacity:.9}
+.mx-cami{list-style:none;margin:.15em 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45em;counter-reset:c}
+.mx-pas{counter-increment:c;display:flex;align-items:center;gap:.45em;border:.14em solid var(--acc);border-radius:99em;padding:.18em .9em .18em .3em;font-weight:700;font-size:.92em}
+.mx-pas::before{content:counter(c);width:1.5em;height:1.5em;border-radius:50%;background:var(--acc);color:var(--paper);display:grid;place-items:center;font-weight:800;font-size:.85em;flex:none}
+.to-nit .mx-pas::before{color:var(--nit)}
+.mx-out{display:flex;visibility:hidden;align-items:center;flex-wrap:wrap;gap:.25em .5em;min-height:1.9em;margin:.1em 0 0;font-weight:800;font-size:1.05em}
+.mx-out.on{visibility:visible}
+.mx-out i{font-style:normal;color:var(--acc);font-size:1.2em}
+.mx-out b{padding:.12em .7em;border-radius:.4em;background:var(--nvc);color:#fff}
+.mx-out em{flex-basis:100%;font-style:normal;font-weight:600;font-size:.86em;color:var(--tenue)}
+
+/* línia: moments a la vista, què passa a cada un, tapat */
+.lnw{margin:.6em 0 0}
+.ln{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 .9em}
+.ln-i{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.45em}
+.ln-q{height:2.6em;display:flex;align-items:flex-end;justify-content:center;font-weight:800;line-height:1.2}
+.ln-dot{position:relative;z-index:1;flex:none;width:3.3em;height:3.3em;border-radius:50%;background:var(--acc);color:var(--paper);display:grid;place-items:center;font-weight:900;font-size:1em}
+.to-nit .ln-dot{color:var(--nit)}
+.to-paper .ln-dot{background:var(--tinta)}
+.ln-dot i{font-style:normal;font-size:1.3em}
+.ln-dot .ic{width:1.9em;height:1.9em}.ln-dot .ic svg{width:100%;height:100%}
+.ln-i.c-verd .ln-dot{background:var(--verd);color:#fff}
+.ln-i.c-vermell .ln-dot{background:var(--vermell);color:#fff}
+.ln-i.c-groc .ln-dot{background:var(--groc);color:var(--tinta)}
+.ln-i:not(:last-child)::before{content:"";position:absolute;left:50%;width:calc(100% + .9em);top:4.5em;height:.32em;margin-top:-.16em;background:var(--vora);border-radius:99em}
+.ln-i:not(:last-child)::after{content:"";position:absolute;left:calc(150% + .9em - 1.65em - .95em);top:4.5em;margin-top:-.5em;border:.5em solid transparent;border-left:.8em solid var(--vora);border-right:0}
+.ln-r{width:100%;display:flex;flex-direction:column;gap:.15em;border-top:.28em solid var(--acc);background:var(--fons2);border-radius:.5em;padding:.45em .6em .5em;line-height:1.25}
+.to-paper .ln-r{border-top-color:var(--vermell)}
+.ln-r b{font-size:1.02em;line-height:1.2}
+.ln-r span{font-size:.84em;color:var(--tenue)}
+.ln-torna{display:flex;align-items:center;gap:.5em;width:max-content;max-width:100%;margin:.8em auto 0;border:.14em dashed var(--acc);border-radius:99em;padding:.22em 1em;font-weight:700}
+.to-paper .ln-torna{border-color:var(--vermell)}
+.ln-torna i{font-style:normal;font-size:1.4em;line-height:1;color:var(--acc)}
+.to-paper .ln-torna i{color:var(--vermell)}
+
+/* roda: el cas al mig, les preguntes a banda i banda, amb una línia cap al centre que s'encén en destapar */
+.roda{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 21% minmax(0,1fr);column-gap:3.2em;align-items:center;margin:.3em 0 0}
+.roda-l{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.roda-l line{stroke:var(--vora);stroke-width:3;stroke-dasharray:7 6;transition:stroke .4s}
+.roda-l line.on{stroke:var(--verd);stroke-dasharray:none;stroke-width:4}
+.roda-e,.roda-d{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:.8em}
+.roda-c{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:.2em;text-align:center;background:var(--acc);color:var(--paper);border-radius:1em;padding:.8em .8em;box-shadow:0 .4em 1.2em rgba(0,0,0,.3)}
+.to-nit .roda-c{color:var(--nit)}
+.to-paper .roda-c{background:var(--tinta);color:#fff}
+.roda-c .ic{width:2.2em;height:2.2em}.roda-c .ic svg{width:100%;height:100%}
+.roda-c b{font-size:1.08em;line-height:1.15}
+.roda-c span{font-size:.8em;line-height:1.25;opacity:.9}
+.roda .roda-s{min-height:0;padding:.5em .8em .55em 2.9em;gap:.1em}
+.roda .roda-s .ic{position:absolute;left:.6em;top:.65em;width:1.7em;height:1.7em}
+.roda .roda-s .r{font-size:1.1em}
+.roda .roda-s .x{font-size:.82em}
+.to-nit .roda .roda-s{background:#172338}
+.to-nit .roda .roda-s.vist{background:#123430}
+.to-paper .roda .roda-s{background:var(--blanc)}
+.to-paper .roda .roda-s.vist{background:#e9f6ee}
+
+/* balança: el que es veu contra el que pesa */
+.bal{position:relative;width:100%;max-width:46em;height:17.5em;margin:.3em auto 0;--a:0deg}
+.bal-pal{position:absolute;left:50%;top:2.2em;bottom:1em;width:.55em;margin-left:-.275em;background:var(--tenue);border-radius:.3em}
+.bal-base{position:absolute;left:50%;bottom:0;width:9em;margin-left:-4.5em;height:1.1em;border-radius:.6em .6em .2em .2em;background:var(--tenue)}
+.bal-biga{position:absolute;left:20%;right:20%;top:2.2em;height:.6em;margin-top:-.3em;border-radius:.3em;background:var(--acc);transform:rotate(var(--a));transition:transform .9s cubic-bezier(.3,1.5,.5,1);z-index:1}
+.to-paper .bal-biga{background:var(--tinta)}
+.bal-biga::before{content:"";position:absolute;left:50%;top:50%;width:1.5em;height:1.5em;margin:-.75em 0 0 -.75em;border-radius:50%;background:inherit}
+.bal-plat{position:absolute;top:50%;width:0;height:0;transform:rotate(calc(-1 * var(--a)));transition:transform .9s cubic-bezier(.3,1.5,.5,1)}
+.bal-plat.bp-e{left:0}.bal-plat.bp-d{left:100%}
+.bal-fil{position:absolute;left:-.08em;top:0;width:.16em;height:1.6em;background:var(--tenue)}
+.bal-cub{position:absolute;top:1.6em;left:0;transform:translateX(-50%);width:17.5em;background:var(--fons2);border:.16em solid var(--vora);border-top:.45em solid var(--verd);border-radius:.3em .3em 1.4em 1.4em;padding:.5em .85em .75em;box-shadow:0 .35em 1em rgba(0,0,0,.18)}
+.to-paper .bal-cub{background:var(--blanc)}
+.bal-plat.bp-d .bal-cub{border-top-color:var(--vermell)}
+.bal-cub b{display:block;margin:0 0 .3em;font-size:.78em;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.bal-cub ul{margin:0;padding:0;list-style:none;display:grid;gap:.3em}
+.bal-cub li{position:relative;padding-left:1em;font-size:.92em;font-weight:700;line-height:1.25}
+.bal-cub li::before{content:"";position:absolute;left:0;top:.42em;width:.5em;height:.5em;border-radius:50%;background:currentColor;opacity:.55}
+
+/* embut: de molt a poc */
+.emb{list-style:none;margin:.4em 0 0;padding:0;display:flex;flex-direction:column;align-items:center;gap:.35em}
+.emb-n{width:calc(100% - var(--k) * 12%);display:flex;align-items:center;gap:.9em;padding:.4em 1.1em;border-radius:.6em;background:var(--fons2);border:.14em solid var(--vora);border-left:.5em solid var(--acc)}
+.to-paper .emb-n{border-left-color:var(--vermell)}
+.emb-n b{flex:none;min-width:2.3em;text-align:right;font-size:2.2em;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--acc)}
+.to-paper .emb-n b{color:var(--vermell)}
+.emb-n strong{display:block;font-size:1.05em;line-height:1.2}
+.emb-n small{display:block;font-size:.84em;color:var(--tenue);line-height:1.25}
+.emb-n:last-child{background:var(--acc);border-color:var(--acc);color:var(--paper)}
+.to-nit .emb-n:last-child{color:var(--nit)}
+.to-paper .emb-n:last-child{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.emb-n:last-child b,.emb-n:last-child small{color:inherit}
+
+/* els dibuixos, en mode lectura (mòbil i casa) */
+body.lectura .roda{display:flex;flex-direction:column;gap:.7em}
+body.lectura .roda-l{display:none}
+body.lectura .roda-c{order:-1}
+body.lectura .bal{height:auto;max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:.8em}
+body.lectura .bal-pal,body.lectura .bal-base,body.lectura .bal-fil{display:none}
+body.lectura .bal-biga{display:contents}
+body.lectura .bal-plat,body.lectura .bal-cub{position:static;transform:none;width:auto;height:auto}
+body.lectura .mx-ex{margin-left:0}
+@media (max-width:720px){
+  body.lectura .esc,body.lectura .bal{grid-template-columns:1fr}
+  body.lectura .portes{grid-template-columns:1fr 1fr}
+  body.lectura .ln{grid-template-columns:1fr;gap:.7em}
+  body.lectura .ln-i{display:grid;grid-template-columns:3.3em 1fr;text-align:left;align-items:start;gap:.2em .7em}
+  body.lectura .ln-i::before,body.lectura .ln-i::after{display:none}
+  body.lectura .ln-q{height:auto;justify-content:flex-start;grid-column:2}
+  body.lectura .ln-dot{grid-row:1 / span 2;grid-column:1}
+  body.lectura .ln-r{grid-column:2}
+  body.lectura .mx-g{grid-template-columns:5.5em repeat(var(--nc),minmax(0,1fr));font-size:.8em}
+  body.lectura .emb-n{width:100%}
+}
+@media print{.bal-biga,.bal-plat{transition:none}}
+/* escala apilada: la xifra a l'esquerra i el control a la dreta, perquè hi càpiguen les portes */
+.esc.apila .esc-ctl{display:grid;grid-template-columns:minmax(8.5em,auto) minmax(0,1fr);column-gap:1.6em;row-gap:.35em;align-items:center}
+.esc.apila .esc-cap{grid-column:1;grid-row:1 / span 4;align-self:center}
+.esc.apila .esc-ctl>*:not(.esc-cap){grid-column:2}
+body.lectura .esc.apila .esc-ctl{display:flex}
+.esc-cond small{font-size:.78em;font-weight:500;color:var(--tenue)}
+.esc-cond span{text-align:left;line-height:1.2}
+.esc.apila .porta{min-height:5.6em}
+.esc.apila .esc-cond{justify-self:start}
+
 
 </style>
 </head>
@@ -354,17 +585,17 @@ a.xip:hover{background:var(--fons2)}
 <section class="d to-nit t-vot" id="d2" data-sec="1 · Record" data-tema="7.3.1 · Design thinking social · &lt;b&gt;Full d&#x27;estudi, pàg. 13&lt;/b&gt;" data-min="3"><div class="cap"><span class="sec">1 · Record</span><span>7.3.1 · Design thinking social · <b>Full d'estudi, pàg. 13</b></span></div><div class="cos"><div class="txt"><p class="kicker">Record de dijous · sense mirar · a la de tres, amb els dits</p><h2>Quina fase és aquesta?</h2><p class="lead cas">Uns alumnes d'FP volen una app perquè els companys nous trobin les aules el primer dia. Abans de programar res, dibuixen les pantalles en paper i en fan una versió senzilla que ja es pot tocar. <small>(Cas inventat)</small></p><div class="ops"><button type="button" class="op"><i>A</i><span>Validar</span><small>Confons fer la versió amb que els usuaris la provin i diguin si és útil</small></button><button type="button" class="op ok"><i>B</i><span>Prototipar</span><small>Una versió que es pot tocar, encara que sigui senzilla</small></button><button type="button" class="op"><i>C</i><span>Definir</span><small>Confons escriure el problema en una pregunta amb fer una versió de la solució</small></button></div><div class="sol" data-pas data-etq="Resposta: B · Prototipar"></div><div class="on"><span class="dl">On s'estudia</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo2/u7-sessio-1/recursos/full-estudi-U7.pdf#page=13" target="_blank" rel="noopener">Full d'estudi · pàg. 13 ↗</a></div></div></div></section>
 <section class="d to-nit t-vot" id="d3" data-sec="1 · Record" data-tema="7.2.1 · Innovació social · &lt;b&gt;Full d&#x27;estudi, pàg. 9&lt;/b&gt;" data-min="3"><div class="cap"><span class="sec">1 · Record</span><span>7.2.1 · Innovació social · <b>Full d'estudi, pàg. 9</b></span></div><div class="cos"><div class="txt"><p class="kicker">Record de fa dues setmanes · a la de tres, amb els dits</p><h2>Refugees Welcome: qui es troba amb qui?</h2><p class="lead cas">Des del 2014, també a Espanya, vol que les persones refugiades no visquin en camps, apartades. No construeix res: fa servir una cosa que molta gent té a casa.</p><p class="lead">Quina relació social nova crea?</p><div class="ops"><button type="button" class="op"><i>A</i><span>Refugiades amb altres refugiades, en un camp</span><small>Confons el que ja passava (els camps) amb una relació nova</small></button><button type="button" class="op"><i>B</i><span>Gent del país amb una constructora</span><small>Confons qui es troba: no construeix res, i hi falta qui té la necessitat</small></button><button type="button" class="op ok"><i>C</i><span>Refugiades amb gent del país que té una habitació lliure</span><small>Dues persones que abans no es trobaven ara comparteixen pis</small></button></div><div class="sol" data-pas data-etq="Resposta: C · Refugiades amb gent del país que té una habitació lliure"></div><div class="on"><span class="dl">On s'estudia</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo2/u7-sessio-1/recursos/full-estudi-U7.pdf#page=9" target="_blank" rel="noopener">Full d'estudi · pàg. 9 ↗</a><a class="font" href="https://www.refugees-welcome.net/" target="_blank" rel="noopener">Refugees Welcome International (en anglès) ↗</a></div><div class="llegeix"><p><a href="https://www.refugees-welcome.net/" target="_blank" rel="noopener">Refugees Welcome</a> funciona des del 2014 i té equips a diversos països, també a Espanya. Posa en contacte persones refugiades que busquen allotjament amb gent del país que té una habitació lliure al seu pis o a casa, com un company de pis més, en lloc de viure en un camp. Segons la mateixa organització, viure amb gent del país els ajuda a aprendre la llengua i a fer amics. Amb les tres preguntes de la innovació social: la necessitat és de les persones refugiades (una casa i gent del país); la relació nova és entre elles i qui té l'habitació lliure.</p></div></div></div></section>
 <section class="d to-nit t-obre" id="d4" data-sec="2 · Canvas ecosocial" data-tema="7.3.2 · Canvas ecosocial · &lt;b&gt;Full d&#x27;estudi, pàg. 15&lt;/b&gt;" data-min="2"><div class="cap"><span class="sec">2 · Canvas ecosocial</span><span>7.3.2 · Canvas ecosocial · <b>Full d'estudi, pàg. 15</b></span></div><div class="cos"><div class="txt"><p class="num">2</p><p class="kicker">De què parlem</p><h2>El teu Canvas, amb ulls socials</h2><ul class="llista"><li>El Canvas de la unitat 6 mira la clientela. Qui més hi guanya o hi perd quan un negoci funciona?</li><li>Un taller que repara mòbils: a qui afecta, a més de qui hi porta el mòbil?</li></ul></div></div></section>
-<section class="d to-paper t-idea" id="d5" data-sec="2 · Canvas ecosocial" data-tema="7.3.2 · Canvas ecosocial · &lt;b&gt;Full d&#x27;estudi, pàg. 15&lt;/b&gt;" data-min="4"><div class="cap"><span class="sec">2 · Canvas ecosocial</span><span>7.3.2 · Canvas ecosocial · <b>Full d'estudi, pàg. 15</b></span></div><div class="cos"><div class="txt"><p class="kicker">Un taller que repara mòbils · la pregunta, a la vista; la resposta, tapada</p><h2>Cinc caselles noves</h2><div class="tapes" style="--cols:3"><div class="tapa" data-pas data-etq="Grups d&#x27;interès, també els de demà → El barri, i qui vindrà després i trobarà menys residus" tabindex="0"><span class="n">1</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M5 21v-3a7 7 0 0114 0v3"/></svg></span><span class="t">Grups d'interès, també els de demà</span><span class="q">A qui afecta, a més de la clientela?</span><span class="r">El barri, i qui vindrà després i trobarà menys residus</span></div><div class="tapa" data-pas data-etq="Benestar social i ambiental → Mòbils que duren més i costen menys" tabindex="0"><span class="n">2</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/><path d="M4 12h4l1.5-3 2 6 1.5-3h7"/></svg></span><span class="t">Benestar social i ambiental</span><span class="q">Què millores, de la gent o del planeta?</span><span class="r">Mòbils que duren més i costen menys</span></div><div class="tapa" data-pas data-etq="Una xarxa d&#x27;aliances més diversa → Una associació de veïns, un centre d&#x27;FP" tabindex="0"><span class="n">3</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 00-5 5L4 17l3 3 5.500-5.5a4 4 0 005-5L15 12l-3-3z"/></svg></span><span class="t">Una xarxa d'aliances més diversa</span><span class="q">Amb qui més t'alies?</span><span class="r">Una associació de veïns, un centre d'FP</span></div><div class="tapa" data-pas data-etq="Impactes negatius, evitats → Bateries velles a reciclar; dades dels clients, esborrades" tabindex="0"><span class="n">4</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="t">Impactes negatius, evitats</span><span class="q">Quin mal pot fer, i com l'evites?</span><span class="r">Bateries velles a reciclar; dades dels clients, esborrades</span></div><div class="tapa" data-pas data-etq="Regenerar → Mòbils reparats per a famílies que no en tenen" tabindex="0"><span class="n">5</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.500 10.900c.5.4.5 1 .5 1.600h6c0-.6 0-1.200.5-1.600A6 6 0 0012 3z"/></svg></span><span class="t">Regenerar</span><span class="q">Com tornes més del que prens?</span><span class="r">Mòbils reparats per a famílies que no en tenen</span></div></div><div class="on"><span class="dl">On s'estudia</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo2/u7-sessio-1/recursos/full-estudi-U7.pdf#page=15" target="_blank" rel="noopener">Full d'estudi · taula 7.7, pàg. 15 ↗</a></div><div class="llegeix"><p>El Canvas de la unitat 6 explica com un negoci crea, captura i entrega valor a la clientela. Un model de negoci ecosocial fa servir el mateix llenç, però hi mira també la gent i el planeta: a qui afecta el negoci, què hi guanyen i què hi poden perdre. Hi afegeixes cinc coses (taula 7.7, pàg. 15), amb l'exemple d'un taller que repara mòbils: els grups d'interès, també els de demà (el barri, i qui vindrà després i trobarà menys residus electrònics); el benestar social i ambiental (mòbils que duren més i costen menys); una xarxa d'aliances més diversa (una associació de veïns, un centre d'FP); els impactes negatius, evitats o reduïts (les bateries velles van a un punt de recollida; les dades dels clients s'esborren de manera segura); i regenerar, tornar més del que prens (mòbils reparats per a famílies que no en tenen).</p></div></div></div></section>
+<section class="d to-paper t-idea" id="d5" data-sec="2 · Canvas ecosocial" data-tema="7.3.2 · Canvas ecosocial · &lt;b&gt;Full d&#x27;estudi, pàg. 15&lt;/b&gt;" data-min="4"><div class="cap"><span class="sec">2 · Canvas ecosocial</span><span>7.3.2 · Canvas ecosocial · <b>Full d'estudi, pàg. 15</b></span></div><div class="cos"><div class="txt"><p class="kicker">Un taller que repara mòbils · la pregunta, a la vista; la resposta, tapada</p><h2>Cinc caselles noves</h2><div class="roda" data-viu="roda" style="--n:5"><svg class="roda-l" aria-hidden="true"></svg><div class="roda-e"><div class="tapa roda-s" data-pas data-etq="Grups d&#x27;interès, també els de demà → El barri, i qui vindrà després i trobarà menys residus" tabindex="0"><span class="n">1</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M5 21v-3a7 7 0 0114 0v3"/></svg></span><span class="t">Grups d'interès, també els de demà</span><span class="q">A qui afecta, a més de la clientela?</span><span class="r">El barri, i qui vindrà després i trobarà menys residus</span></div><div class="tapa roda-s" data-pas data-etq="Benestar social i ambiental → Mòbils que duren més i costen menys" tabindex="0"><span class="n">2</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/><path d="M4 12h4l1.5-3 2 6 1.5-3h7"/></svg></span><span class="t">Benestar social i ambiental</span><span class="q">Què millores, de la gent o del planeta?</span><span class="r">Mòbils que duren més i costen menys</span></div><div class="tapa roda-s" data-pas data-etq="Una xarxa d&#x27;aliances més diversa → Una associació de veïns, un centre d&#x27;FP" tabindex="0"><span class="n">3</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg></span><span class="t">Una xarxa d'aliances més diversa</span><span class="q">Amb qui més t'alies?</span><span class="r">Una associació de veïns, un centre d'FP</span></div></div><div class="roda-c"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 00-5 5L4 17l3 3 5.500-5.5a4 4 0 005-5L15 12l-3-3z"/></svg></span><b>Un taller que repara mòbils</b><span>el Canvas de sempre, i cinc preguntes més</span></div><div class="roda-d"><div class="tapa roda-s" data-pas data-etq="Impactes negatius, evitats → Bateries velles a reciclar; dades dels clients, esborrades" tabindex="0"><span class="n">4</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="t">Impactes negatius, evitats</span><span class="q">Quin mal pot fer, i com l'evites?</span><span class="r">Bateries velles a reciclar; dades dels clients, esborrades</span></div><div class="tapa roda-s" data-pas data-etq="Regenerar → Mòbils reparats per a famílies que no en tenen" tabindex="0"><span class="n">5</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.500 10.900c.5.4.5 1 .5 1.600h6c0-.6 0-1.200.5-1.600A6 6 0 0012 3z"/></svg></span><span class="t">Regenerar</span><span class="q">Com tornes més del que prens?</span><span class="r">Mòbils reparats per a famílies que no en tenen</span></div></div></div><div class="on"><span class="dl">On s'estudia</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo2/u7-sessio-1/recursos/full-estudi-U7.pdf#page=15" target="_blank" rel="noopener">Full d'estudi · taula 7.7, pàg. 15 ↗</a></div><div class="llegeix"><p>El Canvas de la unitat 6 explica com un negoci crea, captura i entrega valor a la clientela. Un model de negoci ecosocial fa servir el mateix llenç, però hi mira també la gent i el planeta: a qui afecta el negoci, què hi guanyen i què hi poden perdre. Hi afegeixes cinc coses (taula 7.7, pàg. 15), amb l'exemple d'un taller que repara mòbils: els grups d'interès, també els de demà (el barri, i qui vindrà després i trobarà menys residus electrònics); el benestar social i ambiental (mòbils que duren més i costen menys); una xarxa d'aliances més diversa (una associació de veïns, un centre d'FP); els impactes negatius, evitats o reduïts (les bateries velles van a un punt de recollida; les dades dels clients s'esborren de manera segura); i regenerar, tornar més del que prens (mòbils reparats per a famílies que no en tenen).</p></div></div></div></section>
 <section class="d to-nit t-vot" id="d6" data-sec="2 · Canvas ecosocial" data-tema="7.3.2 · Canvas ecosocial · &lt;b&gt;Full d&#x27;estudi, pàg. 15&lt;/b&gt;" data-min="3"><div class="cap"><span class="sec">2 · Canvas ecosocial</span><span>7.3.2 · Canvas ecosocial · <b>Full d'estudi, pàg. 15</b></span></div><div class="cos"><div class="txt"><p class="kicker">Un cas real · Fairphone · a la de tres, amb els dits</p><h2>Fairphone: a quina casella?</h2><p class="lead cas">Fairphone fa mòbils pensats per durar, que es reparen amb peces que ven ella mateixa. A més, per cada mòbil que ven, reutilitza o recicla el mateix pes en residus electrònics.</p><p class="lead">Recollir tant de residu com ven: al seu Canvas ecosocial, a quina casella va?</p><div class="ops"><button type="button" class="op ok"><i>A</i><span>Els impactes negatius, evitats o reduïts</span><small>El mòbil acabarà sent un residu: en recull el mateix pes perquè el negoci no en deixi més</small></button><button type="button" class="op"><i>B</i><span>Regenerar</span><small>Confons no deixar més residu del que fas amb tornar més del que prens</small></button><button type="button" class="op"><i>C</i><span>Els grups d'interès de demà</span><small>Confons el que fa l'empresa amb a qui afecta</small></button></div><div class="sol" data-pas data-etq="Resposta: A · Els impactes negatius, evitats o reduïts"></div><div class="on"><span class="dl">On s'estudia</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo2/u7-sessio-1/recursos/full-estudi-U7.pdf#page=15" target="_blank" rel="noopener">Full d'estudi · taula 7.7, pàg. 15 ↗</a><a class="font" href="https://www.fairphone.com/hub/en/impact/circularity/" target="_blank" rel="noopener">Fairphone, «Circularity» (en anglès) ↗</a></div><div class="llegeix"><p><a href="https://www.fairphone.com/hub/en/impact/circularity/" target="_blank" rel="noopener">Fairphone</a> fa mòbils pensats per durar: es reparen fàcilment i les peces de recanvi es compren a la seva botiga. Diu que tots els seus mòbils i auriculars són «neutres en residus electrònics»: per cada producte que ven (i les peces de recanvi), reutilitza o recicla el mateix pes en residus electrònics. Ho fa amb un programa de recollida a Europa i, als països on els residus electrònics es processen sense control i fan mal a la salut, amb socis d'allà, perquè aquesta feina sigui més segura. Al seu Canvas ecosocial, el mòbil que acabarà sent un residu és un impacte negatiu, i recollir-ne el mateix pes és com el redueix. Si en recollís més del que ven, seria regenerar. Fairphone també surt al full d'estudi, pàg. 5 i 16.</p></div></div></div></section>
 <section class="d to-nit t-vot" id="d7" data-sec="2 · Canvas ecosocial" data-tema="7.3.2 · Canvas ecosocial · &lt;b&gt;Full d&#x27;estudi, pàg. 15&lt;/b&gt;" data-min="2"><div class="cap"><span class="sec">2 · Canvas ecosocial</span><span>7.3.2 · Canvas ecosocial · <b>Full d'estudi, pàg. 15</b></span></div><div class="cos"><div class="txt"><p class="kicker">Fairphone, una altra casella · a la de tres, amb els dits</p><h2>I els socis locals?</h2><p class="lead cas">Als països on els residus electrònics es processen sense control, Fairphone treballa amb socis d'allà per recollir-los.</p><p class="lead">Aquests socis, a quina casella del Canvas ecosocial de Fairphone van?</p><div class="ops"><button type="button" class="op"><i>A</i><span>Els impactes negatius, evitats o reduïts</span><small>Confons amb qui ho fas amb el mal que evites</small></button><button type="button" class="op"><i>B</i><span>El benestar social i ambiental</span><small>Confons amb qui ho fas amb el que millores</small></button><button type="button" class="op ok"><i>C</i><span>Una xarxa d'aliances més diversa</span><small>Són amb qui s'alia, a més dels socis de sempre</small></button></div><div class="sol" data-pas data-etq="Resposta: C · Una xarxa d&#x27;aliances més diversa"></div><div class="on"><span class="dl">On s'estudia</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo2/u7-sessio-1/recursos/full-estudi-U7.pdf#page=15" target="_blank" rel="noopener">Full d'estudi · taula 7.7, pàg. 15 ↗</a><a class="font" href="https://www.fairphone.com/hub/en/impact/circularity/" target="_blank" rel="noopener">Fairphone, «Circularity» (en anglès) ↗</a></div></div></div></section>
 <section class="d to-paper t-idea" id="d8" data-sec="2 · Canvas ecosocial" data-tema="7.3.2 · Canvas ecosocial · &lt;b&gt;Full d&#x27;estudi, pàg. 15&lt;/b&gt;"><span class="cinta">★ Entra a la prova</span><div class="cap"><span class="sec">2 · Canvas ecosocial</span><span>7.3.2 · Canvas ecosocial · <b>Full d'estudi, pàg. 15</b></span></div><div class="cos"><div class="txt"><p class="kicker">El que t'has d'endur</p><h2>El Canvas ecosocial, en tres passos</h2><ol class="passos"><li class="pas" data-pas data-etq="Què és"><b>Què és</b><span>El mateix Canvas de la unitat 6, però hi mires també la gent i el planeta: a qui afecta el negoci, què hi guanyen i què hi poden perdre.</span></li><li class="pas" data-pas data-etq="Les cinc caselles noves"><b>Les cinc caselles noves</b><span>Grups d'interès, també els de demà · benestar social i ambiental · aliances més diverses · impactes negatius evitats · regenerar.</span></li><li class="pas" data-pas data-etq="Com hi poses un fet"><b>Com hi poses un fet</b><span>Fes-li la pregunta de cada casella: a qui afecta? · què millora? · amb qui ho fa? · quin mal evita? · què torna de més?</span></li></ol><div class="on"><span class="dl">On s'estudia</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo2/u7-sessio-1/recursos/full-estudi-U7.pdf#page=15" target="_blank" rel="noopener">Full d'estudi · taula 7.7, pàg. 15 ↗</a></div></div></div></section>
 <section class="d to-nit t-idea" id="d9" data-sec="3 · Greenwashing" data-tema="7.3.2 · Greenwashing · &lt;b&gt;Full d&#x27;estudi, pàg. 16&lt;/b&gt;" data-min="4"><div class="cap"><span class="sec">3 · Greenwashing</span><span>7.3.2 · Greenwashing · <b>Full d'estudi, pàg. 16</b></span></div><div class="cos"><div class="txt"><p class="kicker">Un cas real · Apple · 2023-2025</p><h2>L'Apple Watch, «neutre en carboni»?</h2><p class="lead cas">El 2023, Apple va presentar l'Apple Watch Series 9 com el seu primer producte neutre en carboni.</p><div class="tapes" style="--cols:3"><div class="tapa" data-pas data-etq="Com ho feia → Reduïa emissions i «compensava» la resta amb eucaliptus (absorbeixen CO₂) en terrenys llogats" tabindex="0"><span class="n">1</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 00-5 5L4 17l3 3 5.500-5.5a4 4 0 005-5L15 12l-3-3z"/></svg></span><span class="t">Com ho feia</span><span class="q">Com pot ser «neutre» un rellotge que es fabrica?</span><span class="r">Reduïa emissions i «compensava» la resta amb eucaliptus (absorbeixen CO₂) en terrenys llogats</span></div><div class="tapa" data-pas data-etq="Un jutjat de Frankfurt · 2025 → Que enganyava: els terrenys només estan llogats fins al 2029" tabindex="0"><span class="n">2</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 20h12M5 8h14M5 8l-2.500 6a2.500 2.500 0 005 0zM19 8l-2.500 6a2.500 2.500 0 005 0z"/></svg></span><span class="t">Un jutjat de Frankfurt · 2025</span><span class="q">Què va dir?</span><span class="r">Que enganyava: els terrenys només estan llogats fins al 2029</span></div><div class="tapa" data-pas data-etq="Apple · tardor del 2025 → Els rellotges nous ja no diuen «neutre», ni a la web ni a la caixa" tabindex="0"><span class="n">3</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><span class="t">Apple · tardor del 2025</span><span class="q">Què ha canviat?</span><span class="r">Els rellotges nous ja no diuen «neutre», ni a la web ni a la caixa</span></div></div><div class="idea pas" data-pas data-etq="La UE, des del 27-9-2026: prohibeix dir que un producte és «neutre» en emissions perquè se&#x27;n compensen"><b>La UE, des del 27-9-2026</b><span>prohibeix dir que un producte és «neutre» en emissions perquè se'n compensen</span></div><div class="on"><span class="dl">On s'estudia</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo2/u7-sessio-1/recursos/full-estudi-U7.pdf#page=16" target="_blank" rel="noopener">Full d'estudi · pàg. 16 ↗</a><a class="font" href="https://www.duh.de/presse/pressemitteilungen/pressemitteilung/erfolgreiche-klimaklage-der-deutschen-umwelthilfe-apple-darf-seine-apple-watch-nicht-mehr-wie-bishe/" target="_blank" rel="noopener">Deutsche Umwelthilfe, 26-8-2025 (en alemany) ↗</a></div><div class="llegeix"><p>El 2023, Apple va presentar l'Apple Watch Series 9 com el seu primer producte neutre en carboni: el fabricava amb un 30 % de material reciclat o renovable i amb electricitat renovable, i les emissions que quedaven les «compensava»: pagava plantacions d'eucaliptus, uns arbres que absorbeixen CO₂, en terrenys llogats al Paraguai (<a href="https://appleinsider.com/articles/25/10/02/apple-watch-mac-mini-no-longer-listed-as-carbon-neutral-after-greenwashing-concerns" target="_blank" rel="noopener">AppleInsider, 2-10-2025, en anglès</a>). Una associació ecologista alemanya, la Deutsche Umwelthilfe, ho va portar al jutjat, i el 26 d'agost del 2025 un jutjat de Frankfurt va dir que Apple no el podia anunciar així a Alemanya, perquè enganyava: els terrenys només estan llogats fins al 2029, i després no se sap què hi passarà (<a href="https://www.duh.de/presse/pressemitteilungen/pressemitteilung/erfolgreiche-klimaklage-der-deutschen-umwelthilfe-apple-darf-seine-apple-watch-nicht-mehr-wie-bishe/" target="_blank" rel="noopener">DUH, 26-8-2025, en alemany</a>). Els rellotges que Apple va presentar la tardor del 2025 ja no diuen «neutre en carboni», ni a la web ni a la caixa. I una norma europea, la <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32024L0825" target="_blank" rel="noopener">Directiva 2024/825</a>, obliga els països de la UE a prohibir, des del 27 de setembre del 2026, que es digui que un producte té un impacte «neutre» en emissions perquè se'n compensen. És greenwashing: presentar-se com a més sostenible del que s'és (full d'estudi, pàg. 16).</p></div></div></div></section>
 <section class="d to-nit t-vot" id="d10" data-sec="3 · Greenwashing" data-tema="7.3.2 · Greenwashing · &lt;b&gt;Full d&#x27;estudi, pàg. 16&lt;/b&gt;" data-min="3"><div class="cap"><span class="sec">3 · Greenwashing</span><span>7.3.2 · Greenwashing · <b>Full d'estudi, pàg. 16</b></span></div><div class="cos"><div class="txt"><p class="kicker">Un altre cas · a la de tres, amb els dits</p><h2>Això és greenwashing?</h2><p class="lead cas">Una botiga d'electrònica posa a l'aparador «La botiga més verda de la ciutat» perquè dona les bosses de paper. Cada setmana ven mòbils nous i no en recull cap de vell. <small>(Cas inventat)</small></p><div class="ops"><button type="button" class="op"><i>A</i><span>No: les bosses de paper són millors que les de plàstic</span><small>Confons fer una cosa bé amb ser sostenible</small></button><button type="button" class="op ok"><i>B</i><span>Sí: diu «la més verda» per una cosa petita i calla la resta</span><small>Es presenta com a més sostenible del que és</small></button><button type="button" class="op"><i>C</i><span>No: si el que diu de les bosses és cert, no enganya</span><small>Confons no mentir amb no enganyar: callar la resta també enganya</small></button></div><div class="sol" data-pas data-etq="Resposta: B · Sí: diu «la més verda» per una cosa petita i calla la resta"></div><div class="on"><span class="dl">On s'estudia</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo2/u7-sessio-1/recursos/full-estudi-U7.pdf#page=16" target="_blank" rel="noopener">Full d'estudi · pàg. 16 ↗</a></div></div></div></section>
-<section class="d to-paper t-idea" id="d11" data-sec="3 · Greenwashing" data-tema="7.3.2 · Greenwashing · &lt;b&gt;Full d&#x27;estudi, pàg. 16&lt;/b&gt;"><span class="cinta">★ Entra a la prova</span><div class="cap"><span class="sec">3 · Greenwashing</span><span>7.3.2 · Greenwashing · <b>Full d'estudi, pàg. 16</b></span></div><div class="cos"><div class="txt"><p class="kicker">El que t'has d'endur</p><h2>El greenwashing, en tres passos</h2><ol class="passos"><li class="pas" data-pas data-etq="Què és"><b>Què és</b><span>Rentat d'imatge verd: presentar-se com a més sostenible del que s'és. S'anuncia el poc que es fa bé i es calla la resta.</span></li><li class="pas" data-pas data-etq="Com el reconeixes"><b>Com el reconeixes</b><span>Compara el que anuncia amb tot el que fa: què calla? Desconfia de les paraules generals («verd», «sostenible», «neutre») que no es poden demostrar.</span></li><li class="pas" data-pas data-etq="Com l&#x27;evita un model ecosocial"><b>Com l'evita un model ecosocial</b><span>És un impacte negatiu: al Canvas ecosocial hi poses també el mal que fas i com el redueixes, i ho expliques amb dades, encara que no surtin bé.</span></li></ol><div class="on"><span class="dl">On s'estudia</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo2/u7-sessio-1/recursos/full-estudi-U7.pdf#page=16" target="_blank" rel="noopener">Full d'estudi · pàg. 16 ↗</a></div></div></div></section>
+<section class="d to-paper t-idea" id="d11" data-sec="3 · Greenwashing" data-tema="7.3.2 · Greenwashing · &lt;b&gt;Full d&#x27;estudi, pàg. 16&lt;/b&gt;"><span class="cinta">★ Entra a la prova</span><div class="cap"><span class="sec">3 · Greenwashing</span><span>7.3.2 · Greenwashing · <b>Full d'estudi, pàg. 16</b></span></div><div class="cos"><div class="txt"><p class="kicker">El que t'has d'endur</p><h2>El greenwashing, en una balança</h2><div class="bal" data-viu="balanca" data-max="6" data-pes="4.5" style="height:14.5em"><div class="bal-biga"><div class="bal-plat bp-e"><i class="bal-fil"></i><div class="bal-cub"><b>El que anuncia</b><ul><li data-p="1">La botiga: «la més verda»</li><li data-p="1">L'Apple Watch: «neutre en carboni»</li></ul></div></div><div class="bal-plat bp-d"><i class="bal-fil"></i><div class="bal-cub"><b>El que calla</b><ul><li class="pas" data-pas data-etq="Mòbils nous cada setmana; cap recollida" data-p="2">Mòbils nous cada setmana; cap recollida</li><li class="pas" data-pas data-etq="Que els eucaliptus són en terrenys llogats només fins al 2029" data-p="2">Que els eucaliptus són en terrenys llogats només fins al 2029</li></ul></div></div></div><i class="bal-pal"></i><i class="bal-base"></i></div><div class="tapes" style="--cols:3"><div class="tapa" data-pas data-etq="Què és → Presentar-se com a més sostenible del que s&#x27;és" tabindex="0"><span class="n">1</span><span class="t">Què és</span><span class="q">Com el definiries?</span><span class="r">Presentar-se com a més sostenible del que s'és</span><span class="x">s'anuncia el poc que es fa bé i es calla la resta</span></div><div class="tapa" data-pas data-etq="Com el reconeixes → El que anuncia amb tot el que fa: què calla?" tabindex="0"><span class="n">2</span><span class="t">Com el reconeixes</span><span class="q">Què has de comparar?</span><span class="r">El que anuncia amb tot el que fa: què calla?</span><span class="x">compte amb «verd», «sostenible», «neutre» sense dades</span></div><div class="tapa" data-pas data-etq="Com l&#x27;evita un model ecosocial → Al Canvas, com a impacte negatiu, amb dades" tabindex="0"><span class="n">3</span><span class="t">Com l'evita un model ecosocial</span><span class="q">On hi poses el mal que fas?</span><span class="r">Al Canvas, com a impacte negatiu, amb dades</span><span class="x">encara que no surtin bé</span></div></div><div class="on"><span class="dl">On s'estudia</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo2/u7-sessio-1/recursos/full-estudi-U7.pdf#page=16" target="_blank" rel="noopener">Full d'estudi · pàg. 16 ↗</a></div></div></div></section>
 <section class="d to-nit t-obre" id="d12" data-sec="4 · ODS" data-tema="7.3.2 · ODS · &lt;b&gt;Full d&#x27;estudi, pàg. 16&lt;/b&gt;" data-min="2"><div class="cap"><span class="sec">4 · ODS</span><span>7.3.2 · ODS · <b>Full d'estudi, pàg. 16</b></span></div><div class="cos"><div class="txt"><p class="num">4</p><p class="kicker">De què parlem · els ODS, de la unitat 5 al teu model</p><h2>«Complim els ODS»: com ho comprovaries?</h2><ul class="llista"><li>Recordes quants ODS hi ha, i de qui són? (unitat 5)</li><li>Una empresa diu «complim els ODS». Què li demanaries per creure-la?</li></ul><div class="fil"><span>Un objectiu · n'hi ha 17</span><i class="pas" data-pas data-etq="Una meta · n&#x27;hi ha 169">→</i><span class="pas segueix">Una meta · n'hi ha 169</span><i class="pas" data-pas data-etq="Una dada que ho demostra">→</i><span class="pas segueix">Una dada que ho demostra</span></div></div></div></section>
 <section class="d to-paper t-idea" id="d13" data-sec="4 · ODS" data-tema="7.3.2 · ODS · &lt;b&gt;Full d&#x27;estudi, pàg. 16&lt;/b&gt;" data-min="3"><div class="cap"><span class="sec">4 · ODS</span><span>7.3.2 · ODS · <b>Full d'estudi, pàg. 16</b></span></div><div class="cos"><div class="txt"><p class="kicker">Quatre metes que surten sovint · d'aquí al 2030 · què demana, tapat</p><h2>Què demana cada meta?</h2><div class="tapes" style="--cols:2"><div class="tapa" data-pas data-etq="6.1 · Aigua → Que tothom tingui aigua potable, segura i assequible" tabindex="0"><span class="n">1</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17a4 4 0 010-8 5 5 0 019.6-1.2A4.5 4.5 0 0117 17z"/><path d="M9 20v1M12 20v1M15 20v1"/></svg></span><span class="t">6.1 · Aigua</span><span class="q">Què demana?</span><span class="r">Que tothom tingui aigua potable, segura i assequible</span></div><div class="tapa" data-pas data-etq="8.5 · Feina digna → Feina plena i treball digne per a tothom, també per als joves" tabindex="0"><span class="n">2</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M5 21v-3a7 7 0 0114 0v3"/></svg></span><span class="t">8.5 · Feina digna</span><span class="q">Què demana?</span><span class="r">Feina plena i treball digne per a tothom, també per als joves</span></div><div class="tapa" data-pas data-etq="12.3 · Menjar → Reduir a la meitat el menjar que es llença a les botigues i a les cases" tabindex="0"><span class="n">3</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/><path d="M4 12h4l1.5-3 2 6 1.5-3h7"/></svg></span><span class="t">12.3 · Menjar</span><span class="q">Què demana?</span><span class="r">Reduir a la meitat el menjar que es llença a les botigues i a les cases</span></div><div class="tapa" data-pas data-etq="12.5 · Residus → Reduir molt els residus: prevenir, reduir, reciclar i reutilitzar" tabindex="0"><span class="n">4</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 00-5 5L4 17l3 3 5.500-5.5a4 4 0 005-5L15 12l-3-3z"/></svg></span><span class="t">12.5 · Residus</span><span class="q">Què demana?</span><span class="r">Reduir molt els residus: prevenir, reduir, reciclar i reutilitzar</span></div></div><div class="on"><span class="dl">On s'estudia</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo2/u7-sessio-1/recursos/full-estudi-U7.pdf#page=16" target="_blank" rel="noopener">Full d'estudi · pàg. 16 ↗</a></div><div class="llegeix"><p>Els objectius de desenvolupament sostenible són els 17 de l'Agenda 2030 de les Nacions Unides (2015). Cada objectiu es concreta en metes, 169 en total. Alinear-hi el teu model vol dir explicar quina meta concreta ajudes a complir i amb quina dada ho demostraràs. «Som sostenibles» no és alinear-se; «reduïm els residus electrònics, com demana la meta 12.5, i ho mesurem amb els mòbils reparats en lloc de llençats» sí que ho és. Quatre metes que surten sovint, totes d'aquí al 2030 (full d'estudi, pàg. 16): 6.1, que tothom tingui accés a l'aigua potable, segura i assequible; 8.5, feina plena i productiva i treball digne per a totes les dones i tots els homes, també per als joves; 12.3, reduir a la meitat el menjar que es llença per persona a les botigues i a les cases; 12.5, reduir molt els residus amb la prevenció, la reducció, el reciclatge i la reutilització.</p></div></div></div></section>
 <section class="d to-nit t-vot" id="d14" data-sec="4 · ODS" data-tema="7.3.2 · ODS · &lt;b&gt;Full d&#x27;estudi, pàg. 16&lt;/b&gt;" data-min="3"><div class="cap"><span class="sec">4 · ODS</span><span>7.3.2 · ODS · <b>Full d'estudi, pàg. 16</b></span></div><div class="cos"><div class="txt"><p class="kicker">Una meta, una dada · a la de tres, amb els dits</p><h2>Quina dada ho demostra?</h2><p class="lead cas">Un taller que repara portàtils vol demostrar que ajuda a complir la meta 12.5: reduir molt els residus amb la prevenció, la reducció, el reciclatge i la reutilització. <small>(Cas inventat)</small></p><p class="lead">Amb quina dada ho demostraria?</p><div class="ops"><button type="button" class="op ok"><i>A</i><span>Quants portàtils repara cada mes en lloc que es llencin</span><small>Es compta, i diu si els residus es redueixen</small></button><button type="button" class="op"><i>B</i><span>Quants clients nous té cada mes</span><small>Confons tenir més clients amb fer menys residus</small></button><button type="button" class="op"><i>C</i><span>Quants seguidors té a les xarxes</span><small>Confons ser conegut amb complir la meta</small></button></div><div class="sol" data-pas data-etq="Resposta: A · Quants portàtils repara cada mes en lloc que es llencin"></div><div class="on"><span class="dl">On s'estudia</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo2/u7-sessio-1/recursos/full-estudi-U7.pdf#page=16" target="_blank" rel="noopener">Full d'estudi · pàg. 16 ↗</a></div></div></div></section>
-<section class="d to-paper t-idea" id="d15" data-sec="4 · ODS" data-tema="7.3.2 · ODS · &lt;b&gt;Full d&#x27;estudi, pàg. 16&lt;/b&gt;"><span class="cinta">★ Entra a la prova</span><div class="cap"><span class="sec">4 · ODS</span><span>7.3.2 · ODS · <b>Full d'estudi, pàg. 16</b></span></div><div class="cos"><div class="txt"><p class="kicker">El que t'has d'endur</p><h2>Els ODS, en tres passos</h2><ol class="passos"><li class="pas" data-pas data-etq="Què són"><b>Què són</b><span>Els 17 objectius de l'Agenda 2030 de les Nacions Unides (2015). Cada objectiu es concreta en metes: 169 en total.</span></li><li class="pas" data-pas data-etq="Alinear-s&#x27;hi"><b>Alinear-s'hi</b><span>Dir quina meta concreta ajudes a complir i amb quina dada ho demostraràs: una cosa que es compta i diu si avances.</span></li><li class="pas" data-pas data-etq="Què no ho és"><b>Què no ho és</b><span>Dir «som sostenibles» o «complim els ODS», sense meta ni dada. Això s'acosta al greenwashing.</span></li></ol><div class="on"><span class="dl">On s'estudia</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo2/u7-sessio-1/recursos/full-estudi-U7.pdf#page=16" target="_blank" rel="noopener">Full d'estudi · pàg. 16 ↗</a></div></div></div></section>
+<section class="d to-paper t-idea" id="d15" data-sec="4 · ODS" data-tema="7.3.2 · ODS · &lt;b&gt;Full d&#x27;estudi, pàg. 16&lt;/b&gt;"><span class="cinta">★ Entra a la prova</span><div class="cap"><span class="sec">4 · ODS</span><span>7.3.2 · ODS · <b>Full d'estudi, pàg. 16</b></span></div><div class="cos"><div class="txt"><p class="kicker">El que t'has d'endur</p><h2>Els ODS, de 17 objectius a una dada</h2><ol class="emb" style="--n:4"><li class="emb-n" style="--k:0"><b>17</b><span><strong>objectius</strong><small>l'Agenda 2030 de les Nacions Unides (2015)</small></span></li><li class="emb-n pas" data-pas data-etq="169 metes" style="--k:1"><b>169</b><span><strong>metes</strong><small>cada objectiu es concreta en metes</small></span></li><li class="emb-n pas" data-pas data-etq="1 la meta que ajudes a complir" style="--k:2"><b>1</b><span><strong>la meta que ajudes a complir</strong><small>per exemple, la 12.5: reduir molt els residus</small></span></li><li class="emb-n pas" data-pas data-etq="1 la dada que ho demostra" style="--k:3"><b>1</b><span><strong>la dada que ho demostra</strong><small>una cosa que es compta i diu si avances: portàtils reparats cada mes en lloc de llençats</small></span></li></ol><div class="idea pas" data-pas data-etq="Què no ho és: dir «som sostenibles» o «complim els ODS», sense meta ni dada: això s&#x27;acosta al greenwashing."><b>Què no ho és</b><span>dir «som sostenibles» o «complim els ODS», sense meta ni dada: això s'acosta al greenwashing.</span></div><div class="on"><span class="dl">On s'estudia</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo2/u7-sessio-1/recursos/full-estudi-U7.pdf#page=16" target="_blank" rel="noopener">Full d'estudi · pàg. 16 ↗</a></div></div></div></section>
 <section class="d to-vermell t-tanca" id="d16" data-sec="Tancament"><div class="cap"><span class="sec">Tancament</span></div><div class="cos"><div class="txt"><p class="kicker">Per acabar · 16.45</p><h2>Dijous 3, la prova de la unitat 7</h2><p class="lead"><b>Dijous 3, a les 15.10:</b> la prova, 25 minuts, sobre un cas nou.<br><b>Entra</b> el que hem fet a classe: innovació social, líder ètic, 4.0 i 5.0, les cinc fases, el Canvas ecosocial, el greenwashing i els ODS (full d'estudi, pàg. 9-16, menys la taula 7.6).<br><b>No entra:</b> els cinc models de la taula 7.6 ni l'economia circular (7.1).</p><div style="display:flex;gap:.25em;margin:.7em 0 .2em;max-width:32em"><span style="flex:1;height:.6em;border-radius:.3em;background:#fff"></span><span style="flex:1;height:.6em;border-radius:.3em;background:#fff"></span><span style="flex:1;height:.6em;border-radius:.3em;background:#fff"></span><span style="flex:1;height:.6em;border-radius:.3em;background:#fff"></span><span style="flex:1;height:.6em;border-radius:.3em;background:#fff"></span><span style="flex:1;height:.6em;border-radius:.3em;background:rgba(255,255,255,.25)"></span></div><p class="nota">Unitat 7: 5 de 6. Ja hem fet tot el que entra a la prova. Per repassar, si vols: el «Comprova» 12, 15 i 16 (pàg. 17).</p></div></div></section>
 <section class="d to-nit t-obre" id="d17" data-sec="➕ Economia circular" data-tema="7.1 · Economia circular · &lt;b&gt;Full d&#x27;estudi, pàg. 3&lt;/b&gt;" data-extra><span class="cinta">➕ Si sobra temps</span><div class="cap"><span class="sec">➕ Economia circular</span><span>7.1 · Economia circular · <b>Full d'estudi, pàg. 3</b></span></div><div class="cos"><div class="txt"><p class="kicker">El començament de dijous, després de la prova · de què parlem</p><h2>On acaba la bici que ja no fas servir?</h2><ul class="llista"><li>Tens a casa alguna cosa que ja no fas servir: una bici, un mòbil, una pala? On acabarà?</li><li>Comprar, fer servir i llençar: per a qui és un problema?</li></ul></div></div></section>
 <section class="d to-nit t-vot" id="d18" data-sec="➕ Economia circular" data-tema="7.1.1 · Les 9R · &lt;b&gt;Full d&#x27;estudi, pàg. 3-4&lt;/b&gt;" data-min="2" data-extra><span class="cinta">➕ Si sobra temps</span><div class="cap"><span class="sec">➕ Economia circular</span><span>7.1.1 · Les 9R · <b>Full d'estudi, pàg. 3-4</b></span></div><div class="cos"><div class="txt"><p class="kicker">Un cas real · Decathlon · a la de tres, amb els dits</p><h2>La teva bici vella, a Decathlon: quina R?</h2><p class="lead cas">A Decathlon pots portar la bici que ja no fas servir. Un equip la valora i te la paga. Al taller la revisen, la netegen i la posen a punt, i la tornen a vendre.</p><div class="ops"><button type="button" class="op"><i>A</i><span>Reciclar</span><small>Confons fer-la servir de nou amb desfer-la per fer material nou</small></button><button type="button" class="op ok"><i>B</i><span>Reutilitzar</span><small>La bici torna a fer de bici, per a una altra persona</small></button><button type="button" class="op"><i>C</i><span>Recuperar</span><small>Confons tornar-la a fer servir amb cremar-la per fer energia</small></button></div><div class="sol" data-pas data-etq="Resposta: B · Reutilitzar"></div><div class="on"><span class="dl">On s'estudia</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo2/u7-sessio-1/recursos/full-estudi-U7.pdf#page=3" target="_blank" rel="noopener">Full d'estudi · taula 7.1, pàg. 3-4 ↗</a><a class="font" href="https://saladeprensa.decathlon.es/wp-content/uploads/2025/10/NdP_El-material-deportivo-puede-tener-una-segunda-vida-con-la-Recompra-de-Decathlon.pdf" target="_blank" rel="noopener">Decathlon España, nota de premsa, 28-10-2025 ↗</a></div></div></div></section>
@@ -404,8 +635,76 @@ function sync(d){
   d.classList.toggle('resolt',!!$('.sol.vist',d));
   d.classList.toggle('tot',!!$('[data-tot].vist',d));
   if(mode==='lectura'&&d.classList.contains('resolt'))passos(d).forEach(function(p){p.classList.add('vist')});
-  pinta();envia();
+  vida(d);pinta();envia();
 }
+
+/* ───── dibuixos que es toquen (29-11-2026): escala, matriu, balança, roda ───── */
+var VIU={};
+function vida(d){$$('[data-viu]',d).forEach(function(c){var f=VIU[c.getAttribute('data-viu')];if(f)try{f(c)}catch(e){if(window.console)console.error(e)}})}
+function persones(n,cl){var s='',k;for(k=0;k<Math.min(n,12);k++)s+='<i class="pf '+cl+'"><svg viewBox="0 0 24 32"><circle cx="12" cy="7" r="5.5"/><path d="M2 31v-7a10 10 0 0120 0v7z"/></svg></i>';return s+(n>12?'<span class="pf-mes">× '+n+'</span>':'')}
+VIU.escala=function(c){
+  var S=c._s;
+  if(!S){
+    S=c._s=JSON.parse($('script',c).textContent);S.v=S.val;S.cond=S.cond0;S.toc=false;S.ult=null;
+    var inp=$('.esc-in',c),K=S.nusos,n=K.length-1;
+    S.dePos=function(p){if(S.lineal)return Math.round(K[0]+p/1000*(K[n]-K[0]));var x=p/1000*n,s=Math.min(Math.floor(x),n-1);return Math.round(K[s]+(x-s)*(K[s+1]-K[s]))};
+    S.aPos=function(v){if(S.lineal)return (v-K[0])/(K[n]-K[0])*1000;for(var s=0;s<n;s++)if(v<=K[s+1])return (s+(v-K[s])/((K[s+1]-K[s])||1))/n*1000;return 1000};
+    inp.value=S.aPos(S.v);
+    inp.addEventListener('input',function(){S.v=S.dePos(+inp.value);S.toc=true;pintaEsc(c)});
+    inp.addEventListener('change',function(){inp.blur()});
+    var b=$('.esc-cond',c);if(b)b.addEventListener('click',function(e){e.stopPropagation();S.cond=!S.cond;S.toc=true;pintaEsc(c);b.blur()});
+    $$('.esc-p',c).forEach(function(p){p.addEventListener('click',function(e){if(!p.classList.contains('vist'))return;e.stopPropagation();posa(p)})});
+  }
+  function posa(p){S.v=+p.getAttribute('data-v');var pc=p.getAttribute('data-cond');if(pc!==null)S.cond=pc==='1';S.toc=true;$('.esc-in',c).value=S.aPos(S.v);$$('.esc-p',c).forEach(function(x){x.classList.toggle('triat',x===p)})}
+  var vs=$$('.esc-p.vist',c),ult=vs[vs.length-1]||null;
+  if(mode==='lectura')ult=null;
+  if(ult&&ult!==S.ult)posa(ult);
+  else if(!ult&&S.ult){S.v=S.val;S.cond=S.cond0;S.toc=false;$('.esc-in',c).value=S.aPos(S.v);$$('.esc-p',c).forEach(function(x){x.classList.remove('triat')})}
+  S.ult=ult;pintaEsc(c);
+};
+function pintaEsc(c){
+  var S=c._s,v=S.v,t=null;
+  S.trams.forEach(function(x){if(!t&&v<=x.fins&&(x.cond===undefined||x.cond===S.cond))t=x});
+  $('.esc-v',c).textContent=v;$('.esc-u',c).textContent=v===1?S.u1:S.u;
+  var b=$('.esc-cond',c);if(b){b.setAttribute('aria-pressed',S.cond?'true':'false');b.classList.toggle('on',S.cond)}
+  c.classList.toggle('obert',!c.classList.contains('tapat')||S.toc||mode==='lectura');
+  var r=$('.esc-r',c);$('b',r).innerHTML=t?(t.r||''):'';$('span',r).innerHTML=t?(t.x||''):'';
+  $$('.porta',c).forEach(function(p,k){var e=t&&t.estat?String(t.estat[k]||''):'',cl=e.split(':')[0],et=e.indexOf(':')>=0?e.slice(e.indexOf(':')+1):(S.et[cl]||'');
+    p.className='porta'+(cl?' e-'+cl:'');$('em',p).textContent=et});
+  var f=$('.figs',c),fh=t&&t.figures?t.figures.map(function(g){return '<div class="fg"><span class="fg-t">'+g.t+'</span><span class="fg-p">'+(g.n?persones(g.n,'c-'+(g.c||'groc')):'<span class="pf-cap">—</span>')+'</span></div>'}).join(''):'';
+  if(f._h!==fh){f._h=fh;f.innerHTML=fh}
+}
+VIU.matriu=function(c){
+  if(!c._ini){c._ini=1;$$('.mx-cel',c).forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var f=+b.getAttribute('data-f'),k=+b.getAttribute('data-c');c._tria=(c._tria&&c._tria.f===f&&c._tria.c===k)?null:{f:f,c:k};b.classList.add('obert');VIU.matriu(c)})})}
+  $$('.mx-nv',c).forEach(function(l){var on=l.classList.contains('vist');$$('.mx-cel[data-nv="'+l.getAttribute('data-nv')+'"]',c).forEach(function(b){b.classList.toggle('vist',on||b.classList.contains('obert'))})});
+  var f=-1,k=-1,cel=false;
+  $$('.mx-pas.vist',c).forEach(function(p){var pf=p.getAttribute('data-f'),pc=p.getAttribute('data-c');if(pf!==null)f=+pf;if(pc!==null)k=+pc;cel=pf!==null&&pc!==null});
+  if(c._tria){f=c._tria.f;k=c._tria.c;cel=true}
+  c.classList.toggle('amb-creu',f>=0||k>=0);
+  $$('.mx-h.fila',c).forEach(function(h){h.classList.toggle('on',+h.getAttribute('data-f')===f)});
+  $$('.mx-h.col',c).forEach(function(h){h.classList.toggle('on',+h.getAttribute('data-c')===k)});
+  $$('.mx-cel',c).forEach(function(b){var bf=+b.getAttribute('data-f'),bc=+b.getAttribute('data-c');
+    b.classList.toggle('en-fila',bf===f);b.classList.toggle('en-col',bc===k);b.classList.toggle('creu',cel&&bf===f&&bc===k);if(cel&&bf===f&&bc===k)b.classList.add('vist')});
+  var o=$('.mx-out',c);if(!o)return;
+  if(cel){var b=$('.mx-cel[data-f="'+f+'"][data-c="'+k+'"]',c),hc=$('.mx-h.col[data-c="'+k+'"]',c),hf=$('.mx-h.fila[data-f="'+f+'"]',c),a=c.classList.contains('amb-accio')?b.getAttribute('data-a'):'';
+    o.innerHTML='<span>'+hc.getAttribute('data-t')+'</span><i>×</i><span>'+hf.getAttribute('data-t')+'</span><i>=</i><b class="'+b.className.replace(/mx-cel|vist|en-fila|en-col|creu|obert/g,'')+'">'+$('b',b).textContent+'</b>'+(a?'<em>'+a+'</em>':'');o.classList.add('on')}
+  else{o.innerHTML='';o.classList.remove('on')}
+};
+VIU.balanca=function(c){
+  var pes=function(costat){return $$('.bal-plat.'+costat+' li',c).filter(function(l){return !l.classList.contains('pas')||l.classList.contains('vist')}).reduce(function(s,l){return s+(+l.getAttribute('data-p')||1)},0)};
+  var mx=+c.getAttribute('data-max')||13,u=+c.getAttribute('data-pes')||4.5,a=Math.max(-mx,Math.min(mx,(pes('bp-d')-pes('bp-e'))*u));
+  c.style.setProperty('--a',a.toFixed(1)+'deg');
+};
+/* roda: les línies van del centre a la vora de cada targeta; es dibuixen quan la pantalla es veu (abans no té mida) */
+VIU.roda=function(c){
+  var sv=$('.roda-l',c),R=c.getBoundingClientRect(),h=$('.roda-c',c).getBoundingClientRect();
+  if(!R.width||!h.width)return;
+  var cx=h.left+h.width/2-R.left,cy=h.top+h.height/2-R.top,out='';
+  $$('.roda-s',c).forEach(function(s){var r=s.getBoundingClientRect(),esq=r.left<h.left,x1=esq?h.left-R.left:h.right-R.left,x2=esq?r.right-R.left:r.left-R.left,y2=r.top+r.height/2-R.top;
+    out+='<line x1="'+x1.toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'"'+(s.classList.contains('vist')?' class="on"':'')+'/>'});
+  sv.setAttribute('viewBox','0 0 '+R.width.toFixed(1)+' '+R.height.toFixed(1));sv.innerHTML=out;
+};
+window.addEventListener('resize',function(){if(D[i])vida(D[i])});
 function destapa(p){
   if(!p||p.classList.contains('vist'))return;
   p.classList.add('vist','ara');setTimeout(function(){p.classList.remove('ara')},700);
@@ -418,13 +717,13 @@ function tapa(p){
 }
 function seg(){var p=passos(D[i]).filter(function(e){return !e.classList.contains('vist')})[0];if(p)destapa(p);else ves(i+1)}
 function ant(){var v=passos(D[i]).filter(function(e){return e.classList.contains('vist')});if(v.length)tapa(v[v.length-1]);else ves(i-1)}
-function reinicia(){var d=D[i];$$('.vist,.provat',d).forEach(function(e){e.classList.remove('vist','provat')});sync(d)}
+function reinicia(){var d=D[i];$$('.vist,.provat,.obert',d).forEach(function(e){e.classList.remove('vist','provat','obert')});$$('[data-viu]',d).forEach(function(c){c._tria=null;if(c._s){c._s.ult='x'}});sync(d)}
 function totes(d){passos(d).forEach(function(p){p.classList.add('vist')});$$('.it',d).forEach(function(e){e.classList.add('vist')});sync(d)}
 function ves(n){
   if(n<0||n>=D.length)return;
   D[i].classList.remove('actual');i=n;D[i].classList.add('actual');
   try{history.replaceState(null,'','#d'+(i+1))}catch(e){}
-  pinta();envia();
+  vida(D[i]);pinta();envia();
 }
 function toca(el){
   var d=el.closest('.d');
@@ -562,6 +861,7 @@ document.addEventListener('keydown',function(e){
 });
 if(mode==='escena'){fesCrom();var m=/^#d(\d+)$/.exec(h);i=m?Math.min(D.length,Math.max(1,+m[1]))-1:0;D[i].classList.add('actual');pinta()}
 else modeLectura();
+D.forEach(vida);
 pintaTemps();
 })();
 
