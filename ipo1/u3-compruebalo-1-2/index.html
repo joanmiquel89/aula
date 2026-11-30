@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compruébalo: diez casos · Sesiones 1 y 2</title>
+<style>
+/* ESCENA · plantilla de presentacions d'aula (15-11-2026)
+   Tres idees: (1) el color diu què toca: NIT = pensar i respondre · PAPER = explicació · GROC = feina de l'alumnat ·
+   VERMELL = obrir i tancar; (2) la pregunta sempre a la vista i la resposta tapada fins que el docent la destapa;
+   (3) tot en «em» sobre una escena 16:9 que s'escala sola: el que cap a 1280×720 cap a qualsevol projector. */
+:root{
+  --nit:#0c1524; --nit2:#17243b; --paper:#f7f2e8; --blanc:#fffdf8; --tinta:#121925; --suau:#5a6474; --linia:#d9d1c1;
+  --groc:#ffc21a; --vermell:#e0392b; --verd:#1c9a57; --blau:#2a66d1;
+  --w:min(100vw,177.78vh); --h:min(56.25vw,100vh);
+  --f:"Segoe UI Variable Display","Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:#04070c;color:var(--tinta);font-family:var(--f);line-height:1.35;-webkit-font-smoothing:antialiased}
+b,strong{font-weight:800}
+a{color:inherit}
+svg{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+
+/* ───────── la diapositiva ───────── */
+.d{position:relative;display:flex;flex-direction:column;background:var(--paper);color:var(--tinta);--acc:var(--vermell);--fons2:var(--blanc);--vora:var(--linia);--tenue:var(--suau)}
+.d.to-nit{background:radial-gradient(120% 90% at 15% 0%,var(--nit2),var(--nit) 60%);color:#fff;--acc:var(--groc);--fons2:rgba(255,255,255,.07);--vora:rgba(255,255,255,.22);--tenue:#aab6c8}
+.d.to-groc{background:var(--groc);--acc:var(--tinta);--fons2:rgba(255,255,255,.55);--vora:rgba(18,25,37,.3);--tenue:#4a4326}
+.d.to-vermell{background:var(--vermell);color:#fff;--acc:#fff;--fons2:rgba(255,255,255,.14);--vora:rgba(255,255,255,.4);--tenue:#ffd9d3}
+.cap{display:flex;gap:.8em;align-items:center;font-size:.72em;font-weight:700;letter-spacing:.04em;color:var(--tenue);margin:0 0 .8em}
+.cap .sec{background:var(--acc);color:var(--paper);padding:.1em .7em;border-radius:99em}
+.to-nit .cap .sec,.to-vermell .cap .sec{color:var(--nit)}
+.cos{flex:1;min-height:0;display:flex;gap:2.2em;align-items:stretch}
+.txt{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.visual{flex:0 0 38%;min-width:0;margin:0;display:flex;flex-direction:column;justify-content:center;gap:.5em}
+.visual.ample{flex-basis:50%}
+.visual>svg,.visual>img{width:100%;height:auto;max-height:100%;object-fit:contain;border-radius:.6em}
+.visual figcaption{font-size:.62em;color:var(--tenue);line-height:1.3}
+.kicker{margin:0 0 .5em;font-size:.74em;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.to-groc .kicker{color:#7a1d12}
+h2{margin:0 0 .45em;font-size:2.35em;line-height:1.04;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
+.lead{margin:0 0 .7em;font-size:1.22em;line-height:1.38;max-width:34em}
+.lead.cas{border-left:.3em solid var(--acc);padding:.1em 0 .1em .8em}
+.nota{font-size:.82em;color:var(--tenue);margin:.5em 0 0}
+.cinta{position:absolute;top:0;right:3em;background:var(--tinta);color:var(--groc);font-size:.66em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:.45em 1em .4em;border-radius:0 0 .6em .6em;z-index:2}
+.to-nit .cinta{background:var(--groc);color:var(--tinta)}
+
+/* «Dónde lo estudias» i lleis: sempre al peu, en un requadre */
+.on{display:flex;flex-wrap:wrap;align-items:center;gap:.4em .6em;margin:.9em 0 0;font-size:.72em}
+.on .dl{font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.on .xip{border:.12em solid currentColor;border-radius:99em;padding:.12em .8em;font-weight:700}
+.on .xip.llei{border-style:dashed}
+a.font{display:inline-flex;align-items:center;gap:.3em;background:var(--blau);color:#fff;text-decoration:none;border-radius:99em;padding:.18em .9em;font-weight:800}
+a.font:hover{filter:brightness(1.15)}
+
+/* ───────── passos: tot el que es destapa ───────── */
+.pas{transition:opacity .35s,transform .35s}
+.escena .pas:not(.vist),.lectura .pas:not(.vist){opacity:0;transform:translateY(.5em);pointer-events:none}
+.lectura .pas:not(.vist){display:none}
+.ara{animation:flaix .7s ease-out}
+@keyframes flaix{0%{box-shadow:0 0 0 0 var(--groc)}40%{box-shadow:0 0 0 .5em rgba(255,194,26,.55)}100%{box-shadow:0 0 0 0 rgba(255,194,26,0)}}
+
+/* tapes: el títol i la pregunta a la vista; la resposta, sota la tapa */
+.tapes{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:.7em;margin:.2em 0 0}
+.tapa{position:relative;text-align:left;border:.14em dashed var(--vora);background:var(--fons2);border-radius:.8em;padding:.75em .9em .8em;cursor:pointer;display:flex;flex-direction:column;gap:.25em;min-height:6.4em;transition:border-color .3s,background .3s}
+.tapa:hover{border-color:var(--acc)}
+.tapa .n{position:absolute;top:-.55em;left:.7em;width:1.5em;height:1.5em;border-radius:50%;background:var(--acc);color:var(--paper);font-weight:800;font-size:.8em;display:grid;place-items:center}
+.to-nit .tapa .n{color:var(--nit)}
+.tapa .ic{width:2em;height:2em;color:var(--acc);flex:none}
+.tapa .ic svg{width:100%;height:100%}
+.tapa .t{font-weight:800;font-size:1.08em;line-height:1.15}
+.tapa .q{color:var(--tenue);font-size:.92em;line-height:1.3}
+.tapa .q::before{content:"? ";font-weight:800;color:var(--acc)}
+.tapa .r{display:none;font-weight:800;font-size:1.25em;line-height:1.15}
+.tapa .x{display:none;font-size:.86em;color:var(--tenue);line-height:1.3}
+.tapa.vist{border-style:solid;border-color:var(--verd);background:rgba(28,154,87,.14);cursor:default}
+.to-paper .tapa.vist{background:#e9f6ee}
+.tapa.vist .q{display:none}
+.tapa.vist .r,.tapa.vist .x{display:block}
+.tapa.gran .q{font-size:1.05em;color:inherit}
+
+/* vot: A, B, C grans; primer es prova, després es destapa */
+.ops{display:grid;gap:.55em;margin:.1em 0 0}
+.op{display:grid;grid-template-columns:2.1em 1fr;gap:.1em .8em;align-items:center;text-align:left;border:.14em solid var(--vora);background:var(--fons2);border-radius:.7em;padding:.55em .9em;cursor:pointer;transition:all .25s}
+.op:hover{border-color:var(--acc)}
+.op i{grid-row:span 2;font-style:normal;width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--acc);color:var(--nit)}
+.to-paper .op i{color:#fff}
+.op span{font-weight:700;font-size:1.08em;line-height:1.25}
+.op small{display:none;grid-column:2;font-size:.86em;line-height:1.3;opacity:.92}
+.op.provat small,.resolt .op small{display:block}
+.op.provat.ok,.resolt .op.ok{background:var(--verd);border-color:var(--verd);color:#fff}
+.op.provat.ok i,.resolt .op.ok i{background:#fff;color:var(--verd)}
+.op.provat:not(.ok){border-color:var(--vermell);background:rgba(224,57,43,.18)}
+.op.provat:not(.ok) i{background:var(--vermell);color:#fff}
+.resolt .op:not(.ok):not(.provat){opacity:.62}
+.sol{display:none}
+.idea{display:flex;flex-direction:column;border-left:.3em solid var(--groc);background:var(--fons2);border-radius:.5em;padding:.45em .9em;margin:.7em 0 0;max-width:36em}
+.idea b{font-size:1.06em}
+.idea span{font-size:.92em;color:var(--tenue)}
+
+/* revisa: «hi ha N errors»: peces penjades a la paret; clic = veredicte */
+.paret{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:.6em;margin:.1em 0 0}
+.it{position:relative;display:grid;grid-template-columns:4.6em 1fr;gap:.1em .7em;align-items:center;text-align:left;border:.14em solid var(--vora);background:var(--fons2);border-radius:.7em;padding:.55em .65em;cursor:pointer;min-height:5.6em}
+.it:hover{border-color:var(--acc)}
+.it .n{position:absolute;top:-.55em;left:-.4em;width:1.6em;height:1.6em;border-radius:50%;background:var(--acc);color:var(--nit);font-weight:800;font-size:.85em;display:grid;place-items:center;z-index:1}
+.it .img{grid-row:span 2;position:relative;height:4.4em;display:grid;place-items:center}
+.it .img svg,.it .img img{max-height:4.4em;width:auto;max-width:100%;filter:drop-shadow(0 .15em .25em rgba(0,0,0,.35))}
+.it .img .bo{display:none}
+.it b{font-size:.95em;line-height:1.15;align-self:end}
+.it small{font-size:.74em;color:var(--tenue);line-height:1.25;align-self:start}
+.it em{display:none;grid-column:1/-1;font-style:normal;font-size:.8em;font-weight:700;line-height:1.25;margin-top:.2em}
+.it.vist em,.tot .it em{display:block}
+.it.mal.vist,.tot .it.mal{border-color:var(--vermell);background:rgba(224,57,43,.2)}
+.it.be.vist,.tot .it.be{border-color:var(--verd);background:rgba(28,154,87,.2)}
+.it.mal.vist .img .dol,.tot .it.mal .img .dol{display:none}
+.it.mal.vist .img .bo,.tot .it.mal .img .bo{display:block;animation:gira .5s ease-out}
+@keyframes gira{from{transform:rotateY(90deg)}to{transform:none}}
+.it.mal.vist .n,.tot .it.mal .n{background:var(--vermell);color:#fff}
+.it.be.vist .n,.tot .it.be .n{background:var(--verd);color:#fff}
+
+/* llista de passos, cadena i xifres */
+.passos{list-style:none;counter-reset:p;margin:.1em 0 0;padding:0;display:grid;gap:.55em}
+.passos li{counter-increment:p;position:relative;padding:.05em 0 .05em 2.6em;font-size:1.1em;line-height:1.3}
+.passos li::before{content:counter(p);position:absolute;left:0;top:0;width:1.75em;height:1.75em;border-radius:50%;background:var(--acc);color:var(--paper);font-weight:800;display:grid;place-items:center}
+.to-nit .passos li::before{color:var(--nit)}
+.passos li.pas>b{display:block}
+.passos li span{color:var(--tenue);font-size:.9em}
+.fil{display:flex;align-items:stretch;gap:.45em;margin:.3em 0 .8em}
+.fil>span{flex:1 1 0;border:.14em solid var(--vora);background:var(--fons2);border-radius:.6em;padding:.5em .7em;font-weight:700;line-height:1.2;display:grid;align-content:center}
+.fil>span:last-of-type{background:var(--acc);border-color:var(--acc);color:var(--paper)}
+.to-nit .fil>span:last-of-type{color:var(--nit)}
+.fil>i{align-self:center;font-style:normal;font-weight:800;color:var(--acc);font-size:1.3em}
+.xifres{display:flex;flex-wrap:wrap;gap:.8em;margin:.2em 0 0}
+.xifra{flex:1 1 8em;border-top:.3em solid var(--acc);padding:.3em 0 0}
+.xifra b{display:block;font-size:3.4em;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.xifra b i{font-style:normal;font-size:.36em;letter-spacing:0;margin-left:.2em;color:var(--tenue)}
+.xifra span{font-size:.9em;color:var(--tenue)}
+.llista{margin:.1em 0 0;padding:0;list-style:none;display:grid;gap:.4em;font-size:1.08em}
+.llista li{padding-left:1.4em;position:relative}
+.llista li::before{content:"";position:absolute;left:.1em;top:.45em;width:.6em;height:.6em;background:var(--acc);border-radius:.12em}
+.dues{display:grid;grid-template-columns:1fr 1fr;gap:1em}
+.dues h3{margin:0 0 .4em;font-size:.8em;letter-spacing:.12em;text-transform:uppercase}
+.dues>div{border-top:.3em solid var(--verd);padding-top:.5em}
+.dues>div+div{border-color:var(--tenue)}
+.dues .llista{font-size:.86em;gap:.28em}
+
+/* captura de web, amb el marc del navegador i la marca que es destapa */
+.nav{margin:0;border-radius:.7em;overflow:hidden;box-shadow:0 .5em 1.6em rgba(0,0,0,.35);background:#fff;color:var(--tinta)}
+.nav .barra{display:flex;align-items:center;gap:.35em;background:#e7e3db;padding:.4em .7em;font-size:.6em}
+.nav .barra i{width:.75em;height:.75em;border-radius:50%;background:#c9c2b4}
+.nav .barra span{flex:1;margin-left:.6em;background:#fff;border-radius:99em;padding:.2em .9em;color:var(--suau);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .pant{position:relative;line-height:0}
+.nav .pant img{width:100%;height:auto;display:block}
+.nav mark{position:absolute;background:rgba(255,194,26,.38);outline:.18em solid var(--groc);border-radius:.2em}
+.visual .peu-cap{display:flex;align-items:center;justify-content:space-between;gap:.8em;font-size:.66em;color:var(--tenue);margin-top:.5em}
+
+/* retall de premsa fet a codi (titular amb paraules pròpies + enllaç) */
+.retall{background:#fbf8f1;color:var(--tinta);border-radius:.5em;padding:1em 1.1em;box-shadow:0 .5em 1.6em rgba(0,0,0,.35);transform:rotate(-1.2deg);border-top:.5em solid var(--tinta)}
+.retall .mitja{display:flex;justify-content:space-between;font-size:.62em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-bottom:.1em solid var(--tinta);padding-bottom:.4em;margin-bottom:.6em}
+.retall h3{margin:0 0 .5em;font-family:Georgia,"Times New Roman",serif;font-size:1.35em;line-height:1.15}
+.retall p{margin:0 0 .7em;font-family:Georgia,serif;font-size:.86em;line-height:1.4;color:#333}
+
+/* feina de l'alumnat: consigna gran i compte enrere */
+.feina-g{display:grid;grid-template-columns:1fr auto;gap:1.5em;align-items:center}
+.crono{width:8.5em;height:8.5em;border-radius:50%;border:.5em solid var(--tinta);display:grid;place-items:center;text-align:center;background:rgba(255,255,255,.5);cursor:pointer}
+.crono b{font-size:2.3em;line-height:1;font-variant-numeric:tabular-nums}
+.crono span{display:block;font-size:.6em;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.crono.fi{background:var(--vermell);border-color:var(--vermell);color:#fff}
+
+/* portada i tancament */
+.t-portada h2,.t-tanca h2{font-size:4em;line-height:.98}
+.t-portada .lead,.t-tanca .lead{font-size:1.3em}
+.agenda{display:grid;gap:.45em;margin:.6em 0 0;padding:0;list-style:none;counter-reset:a}
+.agenda li{counter-increment:a;display:flex;gap:.7em;align-items:baseline;font-size:1.12em;font-weight:700}
+.agenda li::before{content:counter(a);font-size:1.5em;font-weight:800;min-width:1em;opacity:.75}
+.agenda li small{font-weight:500;opacity:.8}
+.t-obre .num{font-size:9em;line-height:.8;font-weight:800;letter-spacing:-.05em;color:var(--acc);margin:0 0 .12em}
+.t-obre h2{font-size:3.2em}
+
+.llegeix,.guio{display:none}
+
+/* ───────── mode ESCENA (projectar) ───────── */
+body.escena{overflow:hidden}
+body.escena .d{display:none;position:fixed;left:50%;top:50%;width:var(--w);height:var(--h);transform:translate(-50%,-50%);font-size:calc(var(--w)/64);padding:3.4em 3em 2.9em;overflow:hidden}
+body.escena .d.actual{display:flex;animation:entra .3s ease-out}
+@keyframes entra{from{opacity:.2}to{opacity:1}}
+body.escena .cap,body.escena .barra-lectura,body.escena .fi-lectura{display:none}
+#crom{display:none}
+body.escena #crom{display:block;position:fixed;left:50%;top:50%;width:var(--w);height:var(--h);transform:translate(-50%,-50%);font-size:calc(var(--w)/64);pointer-events:none;z-index:5;color:var(--tinta)}
+#crom.clar{color:#fff}
+#crom .dalt{position:absolute;left:3em;right:3em;top:.9em;display:flex;align-items:center;gap:.9em;font-size:.62em;font-weight:700}
+#crom .nom{font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.75;white-space:nowrap}
+#crom .secs{display:flex;gap:.35em;flex:1;min-width:0}
+#crom .secs a{pointer-events:auto;cursor:pointer;padding:.2em .8em;border-radius:99em;border:.12em solid currentColor;opacity:.45;white-space:nowrap}
+#crom .secs a.ara{opacity:1;background:currentColor}
+#crom .secs a.ara span{color:var(--paper);mix-blend-mode:normal}
+#crom.clar .secs a.ara span{color:var(--nit)}
+#crom .secs a.extra{border-style:dashed}
+#crom .tema{opacity:.8;white-space:nowrap;text-align:right}
+#crom .baix{position:absolute;left:3em;right:3em;bottom:.8em;display:flex;align-items:center;gap:.8em;font-size:.66em;font-weight:700}
+#crom .punts{letter-spacing:.2em;font-size:1.1em}
+#crom .queda{opacity:.7}
+#crom .esp{flex:1}
+#crom .temps{font-variant-numeric:tabular-nums;padding:.1em .7em;border-radius:99em;background:var(--groc);color:var(--tinta);display:none}
+#crom .temps.on{display:inline-block}
+#crom .temps.fi{background:var(--vermell);color:#fff}
+#crom .hora{font-variant-numeric:tabular-nums;opacity:.8}
+#crom button{pointer-events:auto;cursor:pointer;border:.12em solid currentColor;background:transparent;border-radius:.5em;width:2.1em;height:1.7em;font-weight:800;opacity:.7}
+#crom button:hover{opacity:1}
+
+/* ───────── mode LECTURA (mòbil, estudiar a casa, imprimir) ───────── */
+body.lectura{background:#e9e3d6}
+body.lectura main{max-width:54em;margin:0 auto;padding:4.2em 1em 5em;font-size:17px}
+body.lectura .d{border-radius:1em;padding:1.4em 1.5em 1.2em;margin:0 0 1.2em;overflow:hidden}
+body.lectura h2{font-size:1.7em}
+body.lectura .t-portada h2,body.lectura .t-tanca h2{font-size:2.3em}
+body.lectura .t-obre .num{font-size:4em}
+body.lectura .t-obre h2{font-size:2em}
+body.lectura .cos{flex-direction:column;gap:1em}
+body.lectura .visual{flex:none;max-width:26em}
+body.lectura .llegeix{display:block;margin:.9em 0 0;font-size:.92em;border-top:.1em dashed var(--vora);padding-top:.6em}
+body.lectura .llegeix summary{cursor:pointer;font-weight:800;color:var(--acc)}
+body.lectura .cinta{right:1em}
+.barra-lectura{position:fixed;top:0;left:0;right:0;z-index:9;background:var(--nit);color:#fff;display:flex;align-items:center;gap:.8em;padding:.55em 1em;font-size:15px}
+.barra-lectura b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barra-lectura button,.fi-lectura button{border:0;border-radius:.5em;background:var(--groc);color:var(--tinta);font-weight:800;padding:.4em .9em;cursor:pointer}
+.fi-lectura{text-align:center;margin:2em 0 0}
+@media (max-width:720px){
+  body.lectura main{font-size:16px}
+  body.lectura .tapes,body.lectura .paret,body.lectura .dues,body.lectura .feina-g{grid-template-columns:1fr}
+  body.lectura .fil{flex-direction:column}
+  body.lectura .fil>i{transform:rotate(90deg)}
+  body.lectura .crono{display:none}
+}
+
+/* ───────── GUIÓ (mòbil del docent) i finestra del PRESENTADOR ───────── */
+body.guio-m,body.pres-m{background:var(--nit);color:#fff;font-size:17px}
+body.guio-m main,body.pres-m main,body.guio-m #crom,body.pres-m #crom,body.guio-m .barra-lectura,body.pres-m .barra-lectura{display:none}
+#guio{max-width:46em;margin:0 auto;padding:1em}
+#guio h1{font-size:1.3em;margin:.2em 0 .1em}
+#guio .ajuda{color:#aab6c8;font-size:.86em;margin:0 0 1.2em}
+.gd{border-top:.1em solid rgba(255,255,255,.2);padding:.9em 0}
+.gd .k{font-size:.74em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--groc);margin:0}
+.gd h2{font-size:1.25em;margin:.15em 0 .4em;letter-spacing:0}
+.gd ul{margin:.2em 0;padding-left:1.2em}
+.gd li{margin:.25em 0}
+.gd .clau,.pr .clau{background:rgba(28,154,87,.25);border-left:.3em solid var(--verd);border-radius:.4em;padding:.5em .8em;margin:.5em 0}
+.gd .clau::before,.pr .clau::before{content:"La respuesta · ";font-weight:800;color:#8fe3b6}
+.gd ol.ps,.pr ol.ps{margin:.5em 0 0;padding-left:1.4em;color:#cfd8e6;font-size:.92em}
+.pr ol.ps li.fet{opacity:.4;text-decoration:line-through}
+.pr ol.ps li.seg{color:var(--groc);font-weight:800}
+.pr{display:grid;grid-template-rows:auto 1fr auto;height:100vh}
+.pr header,.pr footer{display:flex;align-items:center;gap:1.2em;padding:.6em 1.2em;background:rgba(255,255,255,.08)}
+.pr header b{font-size:1.9em;font-variant-numeric:tabular-nums}
+.pr header .t{font-size:1.9em;font-weight:800;color:var(--groc);font-variant-numeric:tabular-nums}
+.pr header .t.fi{color:#ff8a7f}
+.pr header .e{flex:1}
+.pr .dos{display:grid;grid-template-columns:2fr 1fr;gap:1.5em;padding:1.2em;overflow:auto}
+.pr .k{font-size:.8em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--groc);margin:0}
+.pr h1{font-size:1.9em;line-height:1.1;margin:.15em 0 .5em}
+.pr .g{font-size:1.25em;line-height:1.4}
+.pr .g ul{margin:.2em 0;padding-left:1.1em}
+.pr .g li{margin:.35em 0}
+.pr .despres{border-left:.1em solid rgba(255,255,255,.2);padding-left:1.2em;color:#cfd8e6}
+.pr .despres h2{font-size:1.2em;letter-spacing:0;color:#fff}
+.pr footer button{border:0;border-radius:.6em;background:var(--groc);color:var(--tinta);font-weight:800;font-size:1.2em;padding:.5em 1.6em;cursor:pointer}
+.pr footer span{color:#aab6c8;font-size:.86em}
+
+@media print{
+  body{background:#fff!important}
+  .barra-lectura,.fi-lectura,#crom{display:none!important}
+  body.lectura main{padding:0;max-width:none;font-size:11pt}
+  .d{break-inside:avoid;border:1px solid #bbb;background:#fff!important;color:#000!important;--tenue:#444;--acc:#000;--fons2:#fff;--vora:#999}
+  .pas:not(.vist){display:block!important;opacity:1!important;transform:none!important}
+  .tapa .q{display:none}.tapa .r,.tapa .x,.op small,.it em{display:block!important}
+  .llegeix{display:block!important}
+}
+
+/* afegits: el text no pot empènyer la pantalla; a un vot o a un «hi ha N errors», on s'estudia surt quan ja s'ha resolt */
+.txt{min-height:0}
+.escena .t-vot:not(.resolt) .on,.escena .t-revisa:not(.tot) .on,.lectura .t-vot:not(.resolt) .on{visibility:hidden}
+.escena .fil i.vist+.segueix{opacity:1;transform:none;pointer-events:auto}
+.tapa .tim{height:5.2em;display:grid;place-items:center;margin:.1em 0 .3em}
+.tapa .tim svg,.tapa .tim img{height:5.2em;width:auto;filter:drop-shadow(0 .15em .25em rgba(0,0,0,.3))}
+.op.amb-img{grid-template-columns:2.1em 3.4em 1fr}
+.op.amb-img .oim{grid-row:span 2;display:grid;place-items:center}
+.op.amb-img .oim svg,.op.amb-img .oim img{height:3em;width:auto}
+.op.amb-img small{grid-column:3}
+
+.dues{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+.fitxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:.7em;margin:.1em 0 .7em}
+.fitxes>div{border:.14em solid var(--vora);background:var(--fons2);border-radius:.7em;padding:.6em .8em;display:flex;flex-direction:column;gap:.2em}
+.fitxes .ic{width:1.8em;height:1.8em;color:var(--acc)}
+.fitxes b{font-size:1.1em}
+.fitxes span{font-size:.9em;line-height:1.3}
+.yt{position:relative;aspect-ratio:16/9;border-radius:.6em;overflow:hidden;background:#000;box-shadow:0 .5em 1.6em rgba(0,0,0,.35)}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-fora{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;padding:1em;text-align:center;text-decoration:none;color:#fff;background:radial-gradient(circle at 50% 40%,#3a1620,#0b0b10 70%)}
+.yt-fora i{font-style:normal;font-size:1.5em;line-height:1;background:#e62117;border-radius:.45em;padding:.38em .8em .42em .9em;box-shadow:0 .2em .8em rgba(0,0,0,.5)}
+.yt-fora b{font-size:1.05em}.yt-fora span{font-size:.6em;opacity:.75;max-width:22em}
+.yt-fora:hover i,.yt-fora:focus i{background:#ff3b30}
+.cinta.clau{background:var(--verd);color:#fff}
+.lectura .it{cursor:default}
+div.it{cursor:default}
+
+/* polit del 15-11 (mirant les captures a 1280×720) */
+body.escena #crom.clar{color:#fff}
+.cinta{top:2.45em;right:3em;border-radius:99em;padding:.35em 1em}
+body.lectura .cinta{top:.8em}
+.it{grid-template-columns:4.2em 1fr;min-height:0}
+.it .img{height:3.7em}
+.it .img svg,.it .img img{height:3.7em;max-height:none;width:auto}
+.tapa.gran.vist .q{display:block}
+.tapa.vist .r{color:#0e7a41}
+.to-nit .tapa.vist .r{color:#7fe6b0}
+.tapa.gran .q::before{content:""}
+.it .img{height:4.3em}
+.it .img svg,.it .img img{height:4.3em}
+.it{grid-template-columns:4.9em 1fr}
+.it.vist small,.tot .it small{display:none}
+.t-revisa h2{margin-bottom:.3em}
+.t-revisa .lead{margin-bottom:.6em;font-size:1.1em}
+.retall{margin:0 .5em}
+.visual{overflow:visible}
+.it .img,.it .img svg,.it .img img{height:4em}
+.t-revisa .nota{margin-top:.3em}
+.t-revisa .on{margin-top:.45em}
+.t-revisa .paret{gap:.5em}
+
+/* lectura: res d'alçades de projector; cada pantalla és una targeta que creix amb el que porta */
+body.lectura .d,body.lectura .cos,body.lectura .txt{display:block}
+body.lectura .visual{display:block;margin:1em auto 0;max-width:24em}
+body.lectura .tapa{min-height:0}
+body.lectura .cap{flex-wrap:wrap;gap:.3em .6em;margin-bottom:.9em}
+body.lectura .cinta{position:static;display:inline-block;margin:0 0 .7em}
+body.lectura .t-obre .num{line-height:1}
+body.lectura .feina-g{display:block}
+@media (max-width:720px){
+  body.lectura .xifra b{font-size:2.4em}
+  body.lectura .it{grid-template-columns:3.6em 1fr}
+  body.lectura .agenda li{font-size:1em}
+}
+a.xip{text-decoration:none}
+a.xip:hover{background:var(--fons2)}
+.tapa.gran:has(.tim).vist .q{display:none}
+
+/* ───────── dibuixos que expliquen (29-11-2026): escala · matriu · línia · roda · balança · embut ───────── */
+.nv1{--nvc:#1c9a57;--nvf:rgba(28,154,87,.26)}
+.nv2{--nvc:#6fae2e;--nvf:rgba(111,174,46,.30)}
+.nv3{--nvc:#e0a800;--nvf:rgba(240,190,30,.34)}
+.nv4{--nvc:#f07828;--nvf:rgba(240,120,40,.40)}
+.nv5{--nvc:#d83a2b;--nvf:rgba(216,58,43,.48)}
+.tapa[class*=" nv"]{border-left:.5em solid var(--nvc)}
+.tapa[class*=" nv"].vist{border-color:var(--nvc);background:var(--nvf)}
+.tapa[class*=" nv"].vist .r{color:inherit}
+.visual.amb-dibuix{justify-content:center}
+
+/* escala: una xifra decideix */
+.esc{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr);gap:1.4em;align-items:center;margin:.4em 0 0}
+.esc.apila{grid-template-columns:minmax(0,1fr);gap:.8em}
+.esc-ctl{display:flex;flex-direction:column;gap:.45em;min-width:0}
+.esc-cap{display:flex;align-items:baseline;gap:.35em;flex-wrap:wrap}
+.esc-t{flex-basis:100%;font-weight:800;font-size:.76em;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.esc-v{font-size:4.2em;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--acc)}
+.to-paper .esc-v{color:var(--vermell)}
+.esc-u{font-weight:800;font-size:1.15em}
+.esc-in{font:inherit;width:100%;height:2em;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent}
+.esc-in:focus{outline:none}
+.esc-in::-webkit-slider-runnable-track{height:.6em;border-radius:99em;background:var(--vora)}
+.esc-in::-webkit-slider-thumb{-webkit-appearance:none;width:1.8em;height:1.8em;margin-top:-.6em;border-radius:50%;background:var(--acc);border:.28em solid var(--paper);box-shadow:0 .15em .5em rgba(0,0,0,.4)}
+.esc-in::-moz-range-track{height:.6em;border-radius:99em;background:var(--vora)}
+.esc-in::-moz-range-thumb{width:1.3em;height:1.3em;border-radius:50%;background:var(--acc);border:.28em solid var(--paper)}
+.to-paper .esc-in::-webkit-slider-thumb{background:var(--vermell);border-color:var(--blanc)}
+.esc-tk{position:relative;height:1.3em;margin:-.15em .9em 0;font-size:.74em;font-weight:800;color:var(--tenue)}
+.esc-tk span{position:absolute;top:.15em;transform:translateX(-50%);white-space:nowrap}
+.esc-tk span::before{content:"";position:absolute;left:50%;top:-.55em;width:.13em;height:.45em;background:currentColor}
+.esc-cond{align-self:flex-start;display:inline-flex;align-items:center;gap:.45em;border:.14em solid var(--vora);background:var(--fons2);border-radius:99em;padding:.25em .35em .25em .65em;cursor:pointer;font-weight:700;font-size:.92em}
+.esc-cond .ic{width:1.3em;height:1.3em;color:var(--vermell)}
+.esc-cond .ic svg{width:100%;height:100%}
+.esc-cond b{padding:.08em .6em;border-radius:99em;opacity:.4}
+.esc-cond:not(.on) b:nth-of-type(1){opacity:1;background:var(--verd);color:#fff}
+.esc-cond.on b:nth-of-type(2){opacity:1;background:var(--vermell);color:#fff}
+.esc-cond.on{border-color:var(--vermell)}
+.esc-pr{display:flex;flex-wrap:wrap;align-items:center;gap:.35em .45em;margin-top:.15em}
+.esc-pr>span{font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.esc-p{border:.14em solid var(--acc);background:transparent;border-radius:99em;padding:.18em .8em;font-weight:800;font-size:.9em;cursor:pointer}
+.to-paper .esc-p{border-color:var(--vermell)}
+.esc-p.triat{background:var(--acc);color:var(--paper)}
+.to-nit .esc-p.triat{color:var(--nit)}
+.to-paper .esc-p.triat{background:var(--vermell);color:#fff}
+.esc-out{display:flex;flex-direction:column;gap:.6em;min-width:0}
+.portes{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.5em}
+.porta{position:relative;display:flex;flex-direction:column;gap:.15em;border:.16em solid var(--vora);background:var(--fons2);border-radius:.7em;padding:.5em .6em .55em;min-height:7em;transition:opacity .35s,background .35s,border-color .35s,box-shadow .35s}
+.porta .ic{width:1.8em;height:1.8em;color:var(--acc)}
+.to-paper .porta .ic{color:var(--vermell)}
+.porta .ic svg{width:100%;height:100%}
+.porta b{font-size:.95em;line-height:1.15}
+.porta small{font-size:.72em;color:var(--tenue);line-height:1.25}
+.porta em{margin-top:auto;align-self:flex-start;font-style:normal;font-weight:900;font-size:.85em;padding:.12em .5em;border-radius:.35em;line-height:1.2}
+.esc:not(.obert) .porta em{visibility:hidden}
+.esc.obert .porta.e-si{border-color:var(--verd);background:rgba(28,154,87,.18)}
+.esc.obert .porta.e-si em{background:var(--verd);color:#fff}
+.esc.obert .porta.e-si em::before{content:"✔ "}
+.esc.obert .porta.e-obl{border-color:var(--groc);background:rgba(255,194,26,.26);box-shadow:0 0 0 .22em rgba(255,194,26,.45)}
+.esc.obert .porta.e-obl em{background:var(--groc);color:var(--tinta)}
+.esc.obert .porta.e-obl em::before{content:"★ "}
+.esc.obert .porta.e-no{opacity:.45}
+.esc.obert .porta.e-no em{color:var(--vermell);padding-left:0}
+.to-nit .esc.obert .porta.e-no em{color:#ff8a7f}
+.esc.obert .porta.e-no em::before{content:"✘ "}
+.esc.obert .porta.e-neutre{opacity:.6}
+.esc.obert .porta.e-neutre em{color:var(--tenue);padding-left:0}
+.esc.obert .porta.e-neutre em::before{content:"– "}
+.figs{display:flex;flex-direction:column;gap:.4em}
+.figs:empty{display:none}
+.esc:not(.obert) .figs{visibility:hidden}
+.fg{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:center;gap:.6em}
+.fg-t{font-weight:800;font-size:.9em;line-height:1.15}
+.fg-p{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.2em;min-height:2.5em}
+.pf svg{display:block;width:1.75em;height:2.35em;fill:currentColor;animation:salta .4s ease-out both}
+.pf:nth-child(2) svg{animation-delay:.06s}.pf:nth-child(3) svg{animation-delay:.12s}.pf:nth-child(4) svg{animation-delay:.18s}
+@keyframes salta{from{transform:translateY(.5em);opacity:0}to{transform:none;opacity:1}}
+.pf.c-groc{color:var(--groc)}.to-paper .pf.c-groc,.to-groc .pf.c-groc{color:#d99a00}
+.pf.c-blau{color:#79a9ff}.to-paper .pf.c-blau{color:var(--blau)}
+.pf.c-verd{color:#5fd696}.to-paper .pf.c-verd{color:var(--verd)}
+.pf.c-gris{color:var(--tenue)}
+.pf-mes,.pf-cap{font-weight:800;color:var(--tenue)}
+.esc-r{position:relative;border-left:.3em solid var(--acc);padding:.1em 0 .1em .8em;min-height:3em}
+.to-paper .esc-r{border-color:var(--vermell)}
+.esc-r b{display:block;font-size:1.3em;line-height:1.15}
+.esc-r span{display:block;font-size:.88em;color:var(--tenue);line-height:1.3;margin-top:.15em}
+.esc:not(.obert) .esc-r b,.esc:not(.obert) .esc-r span{visibility:hidden}
+.esc:not(.obert) .esc-r::after{content:"?";position:absolute;left:.55em;top:-.05em;font-size:2.2em;font-weight:900;color:var(--acc)}
+
+/* matriu: dues entrades, el nivell a la casella; es destapa en diagonal o seguint un exemple */
+.mx{display:flex;flex-direction:column;gap:.45em;margin:.3em 0 0}
+.mx-ex{margin:0 0 -.1em 9.5em;font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.mx-cos{display:flex;gap:.45em;align-items:stretch}
+.mx-ey{margin:2.6em 0 0;writing-mode:vertical-rl;transform:rotate(180deg);font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue);text-align:right}
+.mx-g{flex:1;min-width:0;display:grid;grid-template-columns:8em repeat(var(--nc),minmax(0,1fr));gap:.4em}
+.mx-0{display:block}
+.mx-h{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-weight:800;font-size:.86em;line-height:1.15;padding:.35em .45em;border-radius:.5em;background:var(--fons2);border:.14em solid transparent;transition:background .3s,color .3s,border-color .3s}
+.mx-h small{font-weight:500;font-size:.78em;color:var(--tenue)}
+.mx-h.fila{align-items:flex-start;text-align:left}
+.mx-h.on{background:var(--acc);border-color:var(--acc);color:var(--paper)}
+.to-nit .mx-h.on{color:var(--nit)}
+.to-paper .mx-h.on{background:var(--tinta);border-color:var(--tinta)}
+.mx-h.on small{color:inherit;opacity:.8}
+.mx-cel{position:relative;min-height:2.9em;border:.14em dashed var(--vora);background:transparent;border-radius:.55em;font-weight:800;font-size:1.05em;cursor:pointer;transition:background .4s,border-color .4s,opacity .3s,transform .3s,box-shadow .3s}
+.mx-cel b{opacity:0;transition:opacity .35s}
+.mx-cel.vist{border-style:solid;border-color:var(--nvc);background:var(--nvf)}
+.mx-cel.vist b{opacity:1}
+.mx.amb-creu .mx-cel:not(.en-fila):not(.en-col){opacity:.28}
+.mx-cel.creu{opacity:1;transform:scale(1.07);z-index:1;box-shadow:0 0 0 .22em var(--acc),0 .5em 1.2em rgba(0,0,0,.35)}
+.to-paper .mx-cel.creu{box-shadow:0 0 0 .22em var(--tinta),0 .5em 1.2em rgba(0,0,0,.25)}
+.mx-ll{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:.4em}
+.mx-nv{border-top:.35em solid var(--nvc);background:var(--nvf);border-radius:.3em;padding:.22em .5em .3em;font-size:.84em;line-height:1.2}
+.mx-nv b{display:block}
+.mx-nv small{display:block;font-size:.86em;opacity:.9}
+.mx-cami{list-style:none;margin:.15em 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45em;counter-reset:c}
+.mx-pas{counter-increment:c;display:flex;align-items:center;gap:.45em;border:.14em solid var(--acc);border-radius:99em;padding:.18em .9em .18em .3em;font-weight:700;font-size:.92em}
+.mx-pas::before{content:counter(c);width:1.5em;height:1.5em;border-radius:50%;background:var(--acc);color:var(--paper);display:grid;place-items:center;font-weight:800;font-size:.85em;flex:none}
+.to-nit .mx-pas::before{color:var(--nit)}
+.mx-out{display:flex;visibility:hidden;align-items:center;flex-wrap:wrap;gap:.25em .5em;min-height:1.9em;margin:.1em 0 0;font-weight:800;font-size:1.05em}
+.mx-out.on{visibility:visible}
+.mx-out i{font-style:normal;color:var(--acc);font-size:1.2em}
+.mx-out b{padding:.12em .7em;border-radius:.4em;background:var(--nvc);color:#fff}
+.mx-out em{flex-basis:100%;font-style:normal;font-weight:600;font-size:.86em;color:var(--tenue)}
+
+/* línia: moments a la vista, què passa a cada un, tapat */
+.lnw{margin:.6em 0 0}
+.ln{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 .9em}
+.ln-i{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.45em}
+.ln-q{height:2.6em;display:flex;align-items:flex-end;justify-content:center;font-weight:800;line-height:1.2}
+.ln-dot{position:relative;z-index:1;flex:none;width:3.3em;height:3.3em;border-radius:50%;background:var(--acc);color:var(--paper);display:grid;place-items:center;font-weight:900;font-size:1em}
+.to-nit .ln-dot{color:var(--nit)}
+.to-paper .ln-dot{background:var(--tinta)}
+.ln-dot i{font-style:normal;font-size:1.3em}
+.ln-dot .ic{width:1.9em;height:1.9em}.ln-dot .ic svg{width:100%;height:100%}
+.ln-i.c-verd .ln-dot{background:var(--verd);color:#fff}
+.ln-i.c-vermell .ln-dot{background:var(--vermell);color:#fff}
+.ln-i.c-groc .ln-dot{background:var(--groc);color:var(--tinta)}
+.ln-i:not(:last-child)::before{content:"";position:absolute;left:50%;width:calc(100% + .9em);top:4.5em;height:.32em;margin-top:-.16em;background:var(--vora);border-radius:99em}
+.ln-i:not(:last-child)::after{content:"";position:absolute;left:calc(150% + .9em - 1.65em - .95em);top:4.5em;margin-top:-.5em;border:.5em solid transparent;border-left:.8em solid var(--vora);border-right:0}
+.ln-r{width:100%;display:flex;flex-direction:column;gap:.15em;border-top:.28em solid var(--acc);background:var(--fons2);border-radius:.5em;padding:.45em .6em .5em;line-height:1.25}
+.to-paper .ln-r{border-top-color:var(--vermell)}
+.ln-r b{font-size:1.02em;line-height:1.2}
+.ln-r span{font-size:.84em;color:var(--tenue)}
+.ln-torna{display:flex;align-items:center;gap:.5em;width:max-content;max-width:100%;margin:.8em auto 0;border:.14em dashed var(--acc);border-radius:99em;padding:.22em 1em;font-weight:700}
+.to-paper .ln-torna{border-color:var(--vermell)}
+.ln-torna i{font-style:normal;font-size:1.4em;line-height:1;color:var(--acc)}
+.to-paper .ln-torna i{color:var(--vermell)}
+
+/* roda: el cas al mig, les preguntes a banda i banda, amb una línia cap al centre que s'encén en destapar */
+.roda{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 21% minmax(0,1fr);column-gap:3.2em;align-items:center;margin:.3em 0 0}
+.roda-l{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.roda-l line{stroke:var(--vora);stroke-width:3;stroke-dasharray:7 6;transition:stroke .4s}
+.roda-l line.on{stroke:var(--verd);stroke-dasharray:none;stroke-width:4}
+.roda-e,.roda-d{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:.8em}
+.roda-c{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:.2em;text-align:center;background:var(--acc);color:var(--paper);border-radius:1em;padding:.8em .8em;box-shadow:0 .4em 1.2em rgba(0,0,0,.3)}
+.to-nit .roda-c{color:var(--nit)}
+.to-paper .roda-c{background:var(--tinta);color:#fff}
+.roda-c .ic{width:2.2em;height:2.2em}.roda-c .ic svg{width:100%;height:100%}
+.roda-c b{font-size:1.08em;line-height:1.15}
+.roda-c span{font-size:.8em;line-height:1.25;opacity:.9}
+.roda .roda-s{min-height:0;padding:.5em .8em .55em 2.9em;gap:.1em}
+.roda .roda-s .ic{position:absolute;left:.6em;top:.65em;width:1.7em;height:1.7em}
+.roda .roda-s .r{font-size:1.1em}
+.roda .roda-s .x{font-size:.82em}
+.to-nit .roda .roda-s{background:#172338}
+.to-nit .roda .roda-s.vist{background:#123430}
+.to-paper .roda .roda-s{background:var(--blanc)}
+.to-paper .roda .roda-s.vist{background:#e9f6ee}
+
+/* balança: el que es veu contra el que pesa */
+.bal{position:relative;width:100%;max-width:46em;height:17.5em;margin:.3em auto 0;--a:0deg}
+.bal-pal{position:absolute;left:50%;top:2.2em;bottom:1em;width:.55em;margin-left:-.275em;background:var(--tenue);border-radius:.3em}
+.bal-base{position:absolute;left:50%;bottom:0;width:9em;margin-left:-4.5em;height:1.1em;border-radius:.6em .6em .2em .2em;background:var(--tenue)}
+.bal-biga{position:absolute;left:20%;right:20%;top:2.2em;height:.6em;margin-top:-.3em;border-radius:.3em;background:var(--acc);transform:rotate(var(--a));transition:transform .9s cubic-bezier(.3,1.5,.5,1);z-index:1}
+.to-paper .bal-biga{background:var(--tinta)}
+.bal-biga::before{content:"";position:absolute;left:50%;top:50%;width:1.5em;height:1.5em;margin:-.75em 0 0 -.75em;border-radius:50%;background:inherit}
+.bal-plat{position:absolute;top:50%;width:0;height:0;transform:rotate(calc(-1 * var(--a)));transition:transform .9s cubic-bezier(.3,1.5,.5,1)}
+.bal-plat.bp-e{left:0}.bal-plat.bp-d{left:100%}
+.bal-fil{position:absolute;left:-.08em;top:0;width:.16em;height:1.6em;background:var(--tenue)}
+.bal-cub{position:absolute;top:1.6em;left:0;transform:translateX(-50%);width:17.5em;background:var(--fons2);border:.16em solid var(--vora);border-top:.45em solid var(--verd);border-radius:.3em .3em 1.4em 1.4em;padding:.5em .85em .75em;box-shadow:0 .35em 1em rgba(0,0,0,.18)}
+.to-paper .bal-cub{background:var(--blanc)}
+.bal-plat.bp-d .bal-cub{border-top-color:var(--vermell)}
+.bal-cub b{display:block;margin:0 0 .3em;font-size:.78em;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.bal-cub ul{margin:0;padding:0;list-style:none;display:grid;gap:.3em}
+.bal-cub li{position:relative;padding-left:1em;font-size:.92em;font-weight:700;line-height:1.25}
+.bal-cub li::before{content:"";position:absolute;left:0;top:.42em;width:.5em;height:.5em;border-radius:50%;background:currentColor;opacity:.55}
+
+/* embut: de molt a poc */
+.emb{list-style:none;margin:.4em 0 0;padding:0;display:flex;flex-direction:column;align-items:center;gap:.35em}
+.emb-n{width:calc(100% - var(--k) * 12%);display:flex;align-items:center;gap:.9em;padding:.4em 1.1em;border-radius:.6em;background:var(--fons2);border:.14em solid var(--vora);border-left:.5em solid var(--acc)}
+.to-paper .emb-n{border-left-color:var(--vermell)}
+.emb-n b{flex:none;min-width:2.3em;text-align:right;font-size:2.2em;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--acc)}
+.to-paper .emb-n b{color:var(--vermell)}
+.emb-n strong{display:block;font-size:1.05em;line-height:1.2}
+.emb-n small{display:block;font-size:.84em;color:var(--tenue);line-height:1.25}
+.emb-n:last-child{background:var(--acc);border-color:var(--acc);color:var(--paper)}
+.to-nit .emb-n:last-child{color:var(--nit)}
+.to-paper .emb-n:last-child{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.emb-n:last-child b,.emb-n:last-child small{color:inherit}
+
+/* els dibuixos, en mode lectura (mòbil i casa) */
+body.lectura .roda{display:flex;flex-direction:column;gap:.7em}
+body.lectura .roda-l{display:none}
+body.lectura .roda-c{order:-1}
+body.lectura .bal{height:auto;max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:.8em}
+body.lectura .bal-pal,body.lectura .bal-base,body.lectura .bal-fil{display:none}
+body.lectura .bal-biga{display:contents}
+body.lectura .bal-plat,body.lectura .bal-cub{position:static;transform:none;width:auto;height:auto}
+body.lectura .mx-ex{margin-left:0}
+@media (max-width:720px){
+  body.lectura .esc,body.lectura .bal{grid-template-columns:1fr}
+  body.lectura .portes{grid-template-columns:1fr 1fr}
+  body.lectura .ln{grid-template-columns:1fr;gap:.7em}
+  body.lectura .ln-i{display:grid;grid-template-columns:3.3em 1fr;text-align:left;align-items:start;gap:.2em .7em}
+  body.lectura .ln-i::before,body.lectura .ln-i::after{display:none}
+  body.lectura .ln-q{height:auto;justify-content:flex-start;grid-column:2}
+  body.lectura .ln-dot{grid-row:1 / span 2;grid-column:1}
+  body.lectura .ln-r{grid-column:2}
+  body.lectura .mx-g{grid-template-columns:5.5em repeat(var(--nc),minmax(0,1fr));font-size:.8em}
+  body.lectura .emb-n{width:100%}
+}
+@media print{.bal-biga,.bal-plat{transition:none}}
+/* escala apilada: la xifra a l'esquerra i el control a la dreta, perquè hi càpiguen les portes */
+.esc.apila .esc-ctl{display:grid;grid-template-columns:minmax(8.5em,auto) minmax(0,1fr);column-gap:1.6em;row-gap:.35em;align-items:center}
+.esc.apila .esc-cap{grid-column:1;grid-row:1 / span 4;align-self:center}
+.esc.apila .esc-ctl>*:not(.esc-cap){grid-column:2}
+body.lectura .esc.apila .esc-ctl{display:flex}
+.esc-cond small{font-size:.78em;font-weight:500;color:var(--tenue)}
+.esc-cond span{text-align:left;line-height:1.2}
+.esc.apila .porta{min-height:5.6em}
+.esc.apila .esc-cond{justify-self:start}
+
+/* ───────── 30-11-2026 · «Imagina, por ejemplo…»: l'exemple, lligat a la part de la pantalla de la qual surt ─────────
+   A dalt, la pantalla mare en petit (els moments de la línia, amb el d'aquest exemple encès); l'etiqueta groga amb la
+   bombeta; i, en passar de la mare a l'exemple, la transició fa que el moment es faci petit i es quedi a dalt. */
+.ex-cap{display:flex;flex-direction:column;gap:.3em;margin:0 0 .5em}
+.ex-de{font-size:.62em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.ex-mini{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:0;flex-wrap:wrap}
+.ex-m{position:relative;display:flex;align-items:center;gap:.4em;font-size:.78em;font-weight:700;color:var(--tenue);border:.12em solid var(--vora);border-radius:99em;padding:.15em .8em .15em .2em;background:var(--fons2);opacity:.75}
+.ex-m+.ex-m{margin-left:1.6em}
+.ex-m+.ex-m::before{content:"";position:absolute;right:100%;top:50%;width:1.6em;height:.14em;background:var(--vora)}
+.ex-m i{font-style:normal;width:1.6em;height:1.6em;border-radius:50%;display:grid;place-items:center;background:var(--vora);color:var(--paper);font-weight:900;font-size:.85em}
+.ex-m.tit{padding:.2em .9em}
+.ex-m.on{opacity:1;color:var(--tinta);background:var(--groc);border-color:var(--groc);box-shadow:0 .25em .8em rgba(255,194,26,.45);font-size:.9em}
+.ex-m.on i{background:var(--tinta);color:var(--groc)}
+.ex-m.on::after{content:"";position:absolute;left:1.05em;top:100%;width:.18em;height:1.15em;background:var(--groc)}
+.ex-tag{display:inline-flex;align-self:flex-start;width:max-content;align-items:center;gap:.45em;margin:.55em 0 .2em;background:var(--groc);color:var(--tinta);font-weight:900;font-size:.86em;letter-spacing:.04em;border-radius:.45em;padding:.25em .8em .25em .45em;box-shadow:0 .2em .6em rgba(0,0,0,.18)}
+.ex-tag .ic{width:1.35em;height:1.35em}.ex-tag .ic svg{width:100%;height:100%}
+.es-exemple .cos{background-image:radial-gradient(rgba(255,194,26,.16) 1px,transparent 1.2px);background-size:1.1em 1.1em}
+.es-exemple h2{border-left:.22em solid var(--groc);padding-left:.45em}
+.es-exemple .cas{border-left-color:var(--groc)}
+/* a la mare: la marca que diu que aquell moment té un exemple */
+.ex-ve{display:inline-flex;align-items:center;gap:.3em;align-self:center;margin:.35em 0 0;background:var(--groc);color:var(--tinta)!important;font-weight:800;font-size:.78em!important;border-radius:99em;padding:.08em .7em .08em .35em}
+.ex-ve .ic{width:1.2em;height:1.2em}.ex-ve .ic svg{width:100%;height:100%}
+/* un «Ej.» dins d'una resposta (la mateixa família visual) */
+.ej{display:inline-block;background:var(--groc);color:var(--tinta);font-weight:900;font-size:.82em;border-radius:.3em;padding:0 .35em;margin-right:.25em}
+/* la transició (Chrome i Edge; on no n'hi ha, el canvi és el de sempre) */
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.75,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+
+.llegeix ol{padding-left:1.3em;margin:.4em 0}.llegeix li{margin:.3em 0}
+.llegeix .ley,.llegeix .ref{display:inline-block;font-size:.82em;font-weight:700;border:1.5px solid currentColor;border-radius:99em;padding:.05em .7em;margin:.4em .3em 0 0}
+.llegeix table{border-collapse:collapse;width:100%;font-size:.9em;margin:.5em 0}.llegeix th,.llegeix td{border:1px solid #bdb39d;padding:.3em .5em;text-align:left;vertical-align:top}
+.llegeix a{color:var(--blau)}
+a.taula{display:inline-block;white-space:nowrap;text-decoration:none;font-weight:800;border:.12em solid currentColor;border-radius:99em;padding:0 .5em;line-height:1.25}
+a.taula::after{content:" ↗"}
+a.taula:hover{background:rgba(42,102,209,.18)}
+.llegeix a.taula{color:var(--blau)}
+/* 16-11 · «Hay cuatro fallos»: la peça mal posada es queda, tatxada, al costat de la bona, i a sobre, què falla */
+.amb-canvi .it .img .bo{display:none}
+.amb-canvi .it.mal.vist,.tot .amb-canvi .it.mal{grid-template-columns:1fr;align-content:start;border-width:.24em;background:rgba(224,57,43,.32)}
+.amb-canvi .it.mal.vist .img,.tot .amb-canvi .it.mal .img{grid-row:auto;height:auto;justify-self:start;margin-left:.55em}
+.amb-canvi .it.mal.vist .img .bo,.tot .amb-canvi .it.mal .img .bo{display:flex;align-items:center;gap:.45em;animation:none}
+.amb-canvi .bo .abans,.amb-canvi .bo .ara{position:relative;display:grid;place-items:center}
+.amb-canvi .it .img .bo svg{height:3.1em;width:auto;max-width:4.7em}
+.amb-canvi .bo .abans svg{opacity:.8}
+.amb-canvi .bo .creu{position:absolute;inset:-.25em;pointer-events:none;filter:drop-shadow(0 0 .07em #fff) drop-shadow(0 0 .05em #fff);
+  background:linear-gradient(to top right,transparent calc(50% - .17em),#ff3b30 calc(50% - .17em),#ff3b30 calc(50% + .17em),transparent calc(50% + .17em)),
+             linear-gradient(to top left,transparent calc(50% - .17em),#ff3b30 calc(50% - .17em),#ff3b30 calc(50% + .17em),transparent calc(50% + .17em))}
+.amb-canvi .bo .fl{font-style:normal;font-weight:900;font-size:1.6em;line-height:1;color:var(--groc)}
+.amb-canvi .bo .ara{animation:gira .5s ease-out}
+.amb-canvi .bo .ara::after{content:"✔";position:absolute;right:-.45em;bottom:-.35em;width:1.35em;height:1.35em;border-radius:50%;background:var(--verd);color:#fff;font-size:.8em;font-weight:900;display:grid;place-items:center}
+.amb-canvi .it em .falla{display:inline-block;background:var(--groc);color:var(--nit);border-radius:.3em;padding:.02em .4em;margin:0 .3em .2em 0;font-weight:900}
+/* 16-11 · fotos reals: dins una targeta (cobreixen la caixa) i a la dreta, amb el seu crèdit */
+.tapa .tim:has(> img){height:auto;display:block}
+.tapa .tim img{display:block;height:9.5em;width:100%;object-fit:cover;border-radius:.45em;filter:none}
+.visual .foto-v img{display:block;width:100%;height:auto;max-height:24em;object-fit:cover;border-radius:.6em;box-shadow:0 .4em 1.2em rgba(0,0,0,.3)}
+.visual.ample .foto-v img{height:12.5em}
+.visual .credit{font-size:.58em;color:var(--tenue);line-height:1.3;margin:.35em 0 .5em}
+.visual .credit a,.nota a{color:inherit}
+/* 16-11, tarda · la pantalla de solucions de «Hay cuatro fallos»: tot a la vista, sense destapar (també a la web) */
+.solucions{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:.75em;margin:.5em 0 0}
+.sl{position:relative;display:flex;flex-direction:column;gap:.4em;border:.22em solid var(--vermell);background:rgba(224,57,43,.24);border-radius:.7em;padding:.75em .7em .65em}
+.sl>.n{position:absolute;top:-.6em;left:-.45em;width:1.6em;height:1.6em;border-radius:50%;background:var(--vermell);color:#fff;font-weight:800;font-size:.85em;display:grid;place-items:center}
+.sl .canvi{display:flex;align-items:center;gap:.45em;margin-left:.3em}
+.sl .vell,.sl .nou{position:relative;display:grid;place-items:center}
+.sl .canvi svg{height:3.3em;width:auto;max-width:4.9em;filter:drop-shadow(0 .15em .25em rgba(0,0,0,.35))}
+.sl .vell svg{opacity:.8}
+.sl .creu{position:absolute;inset:-.25em;pointer-events:none;filter:drop-shadow(0 0 .07em #fff) drop-shadow(0 0 .05em #fff);
+  background:linear-gradient(to top right,transparent calc(50% - .17em),#ff3b30 calc(50% - .17em),#ff3b30 calc(50% + .17em),transparent calc(50% + .17em)),
+             linear-gradient(to top left,transparent calc(50% - .17em),#ff3b30 calc(50% - .17em),#ff3b30 calc(50% + .17em),transparent calc(50% + .17em))}
+.sl .fl{font-style:normal;font-weight:900;font-size:1.6em;line-height:1;color:var(--groc)}
+.sl .nou::after{content:"✔";position:absolute;right:-.45em;bottom:-.35em;width:1.35em;height:1.35em;border-radius:50%;background:var(--verd);color:#fff;font-size:.8em;font-weight:900;display:grid;place-items:center}
+.sl b{font-size:.95em;line-height:1.15}
+.sl .falla{align-self:flex-start;background:var(--groc);color:var(--nit);border-radius:.3em;padding:.02em .4em;font-weight:900;font-size:.8em}
+.sl p{margin:0;font-size:.8em;line-height:1.3}
+.sl-be{display:flex;flex-wrap:wrap;align-items:center;gap:.45em 1.2em;margin:.8em 0 0;border:.18em solid var(--verd);background:rgba(28,154,87,.2);border-radius:.7em;padding:.5em .8em;font-size:.82em}
+.sl-be .k{font-weight:900}
+.sl-be .b{display:inline-flex;align-items:center;gap:.4em}
+.sl-be .b svg{height:2.1em;width:auto}
+.sl-be .b i{font-style:normal;width:1.45em;height:1.45em;border-radius:50%;background:var(--verd);color:#fff;font-weight:800;font-size:.85em;display:grid;place-items:center;flex:none}
+/* 25-11 · la barra de «lo que llevamos del temario» (norma 48), a la pantalla de salida */
+.progres{margin:.9em 0 0;max-width:34em}
+.progres .pc{margin:0 0 .3em;font-size:.72em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.progres .pb{height:1.05em;border-radius:99em;background:rgba(255,255,255,.28);overflow:hidden}
+.progres .pb i{display:block;height:100%;border-radius:99em;background:var(--groc)}
+.progres .pt{margin:.4em 0 0;font-size:.8em;line-height:1.35}
+/* 25-11 · la matriu del mètode de l'INSST: capçaleres a la vista, cel·les tapades */
+.matriu{display:grid;grid-template-columns:7.6em repeat(3,minmax(0,1fr));grid-auto-rows:min-content;align-content:start;gap:.45em;margin:.4em 0 0;height:auto;flex:none}
+.matriu .mh{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:.85em;line-height:1.15;padding:.3em;border-radius:.5em;background:rgba(255,255,255,.12)}
+.matriu .mh small{font-weight:500;font-size:.78em;opacity:.85}
+.matriu .mh br{display:none}
+.matriu .mh.fila{align-items:flex-start;text-align:left}
+.matriu .tapa{min-height:2.9em;height:auto;align-items:center;justify-content:center;text-align:center;padding:.35em}
+.matriu .tapa .q::before{content:""}
+.matriu .tapa .r{font-size:1.15em}
+.matriu .tapa.v-t.vist{background:rgba(28,154,87,.22)}
+.matriu .tapa.v-to.vist{background:rgba(130,190,60,.26)}
+.matriu .tapa.v-m.vist{background:rgba(240,190,40,.30)}
+.matriu .tapa.v-i.vist{background:rgba(240,120,40,.34);border-color:#f07828}
+.matriu .tapa.v-in.vist{background:rgba(224,57,43,.40);border-color:var(--vermell)}
+/* 30-11 · el pla de prevenció, dibuixat com un document: les parts a la vista; les emergències, tapades */
+.plan-d{display:grid;grid-template-columns:1.25fr 1fr;gap:1.1em;align-items:start;margin:.4em 0 0}
+.plan-doc{position:relative;background:#fff;color:var(--tinta);border-radius:.35em;border-top:.45em solid var(--vermell);box-shadow:0 .5em 1.4em rgba(0,0,0,.16);padding:.7em .9em .8em}
+.plan-doc::after{content:"";position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 1.2em 1.2em;border-color:transparent transparent var(--paper) #e6dfcf}
+.pd-t{margin:0 0 .45em;font-weight:900;font-size:1em;letter-spacing:.08em;text-transform:uppercase}
+.pd-t small{display:block;text-transform:none;letter-spacing:0;font-weight:600;font-size:.72em;color:var(--suau);margin-top:.15em}
+.pd-l{list-style:none;margin:0;padding:0;counter-reset:pd;display:flex;flex-direction:column;gap:.3em}
+.pd-l>li{counter-increment:pd;display:grid;grid-template-columns:1.6em 1fr;column-gap:.55em;align-items:start;padding:.25em .2em .3em;border-bottom:.08em dashed #ddd5c4;font-size:.88em;line-height:1.25}
+.pd-l>li::before{content:counter(pd);grid-row:1/span 3;width:1.45em;height:1.45em;border-radius:50%;background:var(--tinta);color:#fff;font-weight:800;font-size:.85em;display:grid;place-items:center}
+.pd-l>li>*{grid-column:2}
+.pd-l>li>span{color:var(--suau);font-size:.92em}
+.pd-l>li.tapa{min-height:0;border:.14em dashed var(--vermell);border-radius:.45em;background:#fff6ea;padding:.4em .4em .45em;margin-top:.15em}
+.pd-l>li.tapa::before{content:"?";background:var(--vermell)}
+.pd-l>li.tapa.vist{border-style:solid;border-color:var(--verd);background:#e9f6ee}
+.pd-l>li.tapa.vist::before{content:counter(pd);background:var(--verd)}
+.pd-l>li.tapa .q{color:var(--tinta);font-weight:700}
+.pd-l>li.tapa .q::before{content:""}
+.pd-l>li.tapa .r{font-size:1.05em}
+.pd-pq .x b{color:var(--tinta)}
+/* 30-11 · el pixel art del tècnic de suport (sessió 2, «Un caso con la matriz») */
+.pix{display:flex;flex-direction:column;align-items:stretch;gap:.5em;margin:0;background:#0b1220;border-radius:.6em;padding:.45em .6em .45em .45em;box-shadow:0 .45em 1.2em rgba(0,0,0,.28)}
+.pix canvas{display:block;min-width:0;width:100%;height:auto;aspect-ratio:120/80;image-rendering:pixelated;image-rendering:crisp-edges;border-radius:.3em}
+.pix-dies{display:flex;justify-content:space-between;gap:.3em;padding:0 .2em .1em;font:800 .6em/1 ui-monospace,Consolas,monospace;color:#8b97ae;letter-spacing:.05em}
+.pix-dies span{display:flex;align-items:center;gap:.4em}
+.pix-dies span::after{content:"";width:.95em;height:.95em;border-radius:.15em;background:#1c2740;transition:background .3s,box-shadow .3s}
+.pix-dies span.mal::after{background:#ff4b3a;box-shadow:0 0 .45em #ff4b3a}
+.pix-dies span.be::after{background:#4a5a78}
+.pix-dies span.avui{color:#ffc21a}
+/* 30-11 · la correcció de les quatre empreses: el perquè i els ✗, llegibles a la projecció */
+.tapa .x:has(br){font-size:1.02em;line-height:1.4;color:inherit}
+@media (max-width:720px){body.lectura .solucions{grid-template-columns:1fr}}
+@media (max-width:720px){.plan-d{grid-template-columns:1fr}}
+@media (min-width:721px){body.lectura .solucions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+</head>
+<body data-nom="IPO I · U3 · Compruébalo (sesiones 1 y 2)">
+<main>
+<section class="d to-vermell t-portada" id="d1" data-sec="Inicio"><div class="cap"><span class="sec">Inicio</span></div><div class="cos"><div class="txt"><p class="kicker">IPO I · Unidad 3 · sesiones 1 y 2 · para cerrar la clase o para casa</p><h2>Compruébalo: diez casos nuevos</h2><p class="lead">Ninguno ha salido en clase. Contesta antes de destapar: si fallas, la respuesta te dice qué error has hecho.</p><ol class="agenda"><li><span>Quién organiza la prevención <small>casos 1 a 5 · págs. 58-60</small></span></li><li><span>Evaluar el riesgo y qué se hace <small>casos 6 a 10 · págs. 62-66</small></span></li></ol><p class="nota">No cuenta para nota. Apunta cuántos aciertas.</p></div></div></section>
+<section class="d to-nit t-vot" id="d2" data-sec="1 · Quién organiza" data-tema="3.1 · Quién organiza · &lt;b&gt;Libro, págs. 58-59&lt;/b&gt;"><div class="cap"><span class="sec">1 · Quién organiza</span><span>3.1 · Quién organiza · <b>Libro, págs. 58-59</b></span></div><div class="cos"><div class="txt"><p class="kicker">Caso 1 de 10 · a la de tres</p><h2>¿Puede asumir él la prevención?</h2><p class="lead cas">Una gestoría de 18 personas con dos oficinas, una en Palma y otra en Inca. El dueño trabaja en la de Palma y se ha formado. <small>(Caso inventado)</small></p><div class="ops"><button type="button" class="op"><i>A</i><span>Sí: son menos de 25 y se ha formado</span><small>Olvidas el centro único: con dos centros, el límite es 10</small></button><button type="button" class="op ok"><i>B</i><span>No: tiene dos centros, y el «hasta 25» solo vale con uno</span><small>Pasa de 10 y tiene dos centros: designados o un servicio ajeno</small></button><button type="button" class="op"><i>C</i><span>No: una gestoría es una actividad peligrosa</span><small>Una oficina no está en el anexo I: lo que falla es el tamaño</small></button><button type="button" class="op"><i>D</i><span>Sí, si contrata fuera los reconocimientos médicos</span><small>Los reconocimientos siempre van fuera, pero eso no arregla lo de los dos centros</small></button></div><div class="sol" data-pas data-etq="Respuesta: B · No: tiene dos centros, y el «hasta 25» solo vale con uno"></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#f-3-1" target="_blank" rel="noopener">Libro · pág. 58 · figura 3.1 ↗</a><span class="xip llei">RD 39/1997 · art. 11</span></div></div></div></section>
+<section class="d to-nit t-vot" id="d3" data-sec="1 · Quién organiza" data-tema="3.1 · Quién organiza · &lt;b&gt;Libro, págs. 58-59&lt;/b&gt;"><div class="cap"><span class="sec">1 · Quién organiza</span><span>3.1 · Quién organiza · <b>Libro, págs. 58-59</b></span></div><div class="cos"><div class="txt"><p class="kicker">Caso 2 de 10 · a la de tres</p><h2>¿Qué le toca?</h2><p class="lead cas">Un taller de pirotecnia con 280 personas. <small>(Caso inventado)</small></p><div class="ops"><button type="button" class="op"><i>A</i><span>Designar a alguien de la plantilla: no llega a 500</span><small>Olvidas el peligro: de 250 a 500 y peligrosa, el propio es obligatorio</small></button><button type="button" class="op ok"><i>B</i><span>Un servicio de prevención propio, obligatorio</span><small>De 250 a 500 y con explosivos y pirotecnia, que están en el anexo I</small></button><button type="button" class="op"><i>C</i><span>El empresario, si se forma</span><small>El empresario solo hasta 10 (25 con un centro) y sin actividades peligrosas</small></button><button type="button" class="op"><i>D</i><span>Un servicio ajeno, obligatorio</span><small>Lo obligatorio es el propio; el ajeno, solo para lo que el propio no cubra</small></button></div><div class="sol" data-pas data-etq="Respuesta: B · Un servicio de prevención propio, obligatorio"></div><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · pág. 59</span><span class="xip llei">RD 39/1997 · art. 14 y anexo I</span></div></div></div></section>
+<section class="d to-nit t-vot" id="d4" data-sec="1 · Quién organiza" data-tema="3.1 · Quién organiza · &lt;b&gt;Libro, págs. 58-59&lt;/b&gt;"><div class="cap"><span class="sec">1 · Quién organiza</span><span>3.1 · Quién organiza · <b>Libro, págs. 58-59</b></span></div><div class="cos"><div class="txt"><p class="kicker">Caso 3 de 10 · a la de tres</p><h2>¿Tiene que montar un servicio propio?</h2><p class="lead cas">Un centro de atención telefónica de 260 personas, todo oficinas. <small>(Caso inventado)</small></p><div class="ops"><button type="button" class="op"><i>A</i><span>Sí: pasa de 250</span><small>De 250 a 500, el propio solo es obligatorio si la actividad es peligrosa</small></button><button type="button" class="op ok"><i>B</i><span>No está obligada: puede designar a alguien o contratar uno ajeno</span><small>Oficinas y 260: designados o ajeno; también puede montar uno propio si quiere</small></button><button type="button" class="op"><i>C</i><span>No: con más de 250, tiene que ser un servicio ajeno</span><small>Nada la obliga a contratar fuera: designar a alguien también vale</small></button><button type="button" class="op"><i>D</i><span>Sí: estar todo el día al teléfono es una actividad peligrosa</span><small>Tiene riesgos (la voz, las pantallas, el estrés), pero no está en la lista del anexo I</small></button></div><div class="sol" data-pas data-etq="Respuesta: B · No está obligada: puede designar a alguien o contratar uno ajeno"></div><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · pág. 59</span><span class="xip llei">RD 39/1997 · art. 14 y anexo I</span></div></div></div></section>
+<section class="d to-nit t-vot" id="d5" data-sec="1 · Quién organiza" data-tema="3.1.1 · El empresario · &lt;b&gt;Libro, pág. 58&lt;/b&gt;"><div class="cap"><span class="sec">1 · Quién organiza</span><span>3.1.1 · El empresario · <b>Libro, pág. 58</b></span></div><div class="cos"><div class="txt"><p class="kicker">Caso 4 de 10 · a la de tres</p><h2>¿Puede hacer él los reconocimientos médicos?</h2><p class="lead cas">El dueño de una peluquería de 6 personas ha asumido la prevención. Ahora quiere hacer él los reconocimientos médicos. <small>(Caso inventado)</small></p><div class="ops"><button type="button" class="op"><i>A</i><span>Sí: si asume la prevención, la asume entera</span><small>Puede asumir casi todo, menos la vigilancia de la salud</small></button><button type="button" class="op ok"><i>B</i><span>No: la vigilancia de la salud nunca la hace el empresario</span><small>La hace personal sanitario y es confidencial: se contrata fuera (RD 39/1997, art. 11.2)</small></button><button type="button" class="op"><i>C</i><span>Sí, si hace un curso de primeros auxilios</span><small>Primeros auxilios no es medicina del trabajo</small></button><button type="button" class="op"><i>D</i><span>No: con 6 personas no hace falta vigilar la salud</span><small>La vigilancia de la salud se garantiza en toda empresa, sea del tamaño que sea (LPRL, art. 22)</small></button></div><div class="sol" data-pas data-etq="Respuesta: B · No: la vigilancia de la salud nunca la hace el empresario"></div><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · pág. 58</span><span class="xip llei">RD 39/1997 · art. 11.2</span><span class="xip llei">LPRL · art. 22</span></div></div></div></section>
+<section class="d to-nit t-vot" id="d6" data-sec="1 · Quién organiza" data-tema="3.1 · Quién organiza · &lt;b&gt;Libro, págs. 58-59&lt;/b&gt;"><div class="cap"><span class="sec">1 · Quién organiza</span><span>3.1 · Quién organiza · <b>Libro, págs. 58-59</b></span></div><div class="cos"><div class="txt"><p class="kicker">Caso 5 de 10 · a la de tres</p><h2>¿Qué montan?</h2><p class="lead cas">Dos restaurantes y una farmacia del mismo edificio quieren compartir sus técnicos de prevención. <small>(Caso inventado)</small></p><div class="ops"><button type="button" class="op"><i>A</i><span>Un servicio ajeno, porque son varias empresas</span><small>Ajeno es una empresa de fuera contratada; aquí los técnicos son suyos</small></button><button type="button" class="op ok"><i>B</i><span>Un servicio mancomunado, que cuenta como propio de cada una</span><small>Mismo edificio (art. 21); cuenta como servicio propio de cada una (art. 21.3)</small></button><button type="button" class="op"><i>C</i><span>Nada: cada una tiene que designar a alguien, no se puede compartir</span><small>Sí se puede compartir: para eso está el mancomunado</small></button><button type="button" class="op"><i>D</i><span>Un servicio mancomunado, que cuenta como servicio ajeno</span><small>Al revés: la ley lo considera propio, y por eso pasa auditoría</small></button></div><div class="sol" data-pas data-etq="Respuesta: B · Un servicio mancomunado, que cuenta como propio de cada una"></div><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · pág. 59</span><span class="xip llei">RD 39/1997 · art. 21</span></div></div></div></section>
+<section class="d to-nit t-vot" id="d7" data-sec="2 · Evaluar" data-tema="3.4.2 · Evaluación · &lt;b&gt;Libro, pág. 63&lt;/b&gt;"><div class="cap"><span class="sec">2 · Evaluar</span><span>3.4.2 · Evaluación · <b>Libro, pág. 63</b></span></div><div class="cos"><div class="txt"><p class="kicker">Caso 6 de 10 · a la de tres</p><h2>¿Hay que hacer algo con la evaluación?</h2><p class="lead cas">En una carpintería entra a trabajar una persona con una alergia conocida al polvo de madera. El puesto ya estaba evaluado. <small>(Caso inventado)</small></p><div class="ops"><button type="button" class="op"><i>A</i><span>No: el puesto ya estaba evaluado</span><small>La evaluación se hizo sin contar con su alergia</small></button><button type="button" class="op ok"><i>B</i><span>Sí: se actualiza para su puesto, porque es especialmente sensible</span><small>Llega alguien especialmente sensible: se revisa su puesto (RD 39/1997, art. 4.2)</small></button><button type="button" class="op"><i>C</i><span>Solo si tiene una crisis en el trabajo</span><small>No hay que esperar a un daño: basta con que llegue</small></button><button type="button" class="op"><i>D</i><span>No: su alergia es cosa de su médico, no de la empresa</span><small>Proteger a quien es especialmente sensible es deber de la empresa (LPRL, art. 25)</small></button></div><div class="sol" data-pas data-etq="Respuesta: B · Sí: se actualiza para su puesto, porque es especialmente sensible"></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-3" target="_blank" rel="noopener">Libro · pág. 63 · tabla 3.3 ↗</a><span class="xip llei">RD 39/1997 · art. 4.2</span><span class="xip llei">LPRL · art. 25</span></div></div></div></section>
+<section class="d to-nit t-vot" id="d8" data-sec="2 · Evaluar" data-tema="3.4.2 · Evaluación · &lt;b&gt;Libro, pág. 63&lt;/b&gt;"><div class="cap"><span class="sec">2 · Evaluar</span><span>3.4.2 · Evaluación · <b>Libro, pág. 63</b></span></div><div class="cos"><div class="txt"><p class="kicker">Caso 7 de 10 · a la de tres</p><h2>¿Qué pasa con la evaluación?</h2><p class="lead cas">En un almacén, una persona se hace daño con una carretilla elevadora y está de baja. <small>(Caso inventado)</small></p><div class="ops"><button type="button" class="op"><i>A</i><span>Nada: ya estaba hecha</span><small>Un daño dice que lo escrito no bastaba</small></button><button type="button" class="op ok"><i>B</i><span>Se revisa; y el accidente se investiga y se comunica</span><small>Hay un daño: se revisa (RD 39/1997, art. 6) y se investiga (LPRL, art. 16.3)</small></button><button type="button" class="op"><i>C</i><span>La revisa la Inspección de Trabajo</span><small>La revisa la empresa; la Inspección vigila</small></button><button type="button" class="op"><i>D</i><span>Se revisa solo si hay otro accidente</span><small>Con uno basta</small></button></div><div class="sol" data-pas data-etq="Respuesta: B · Se revisa; y el accidente se investiga y se comunica"></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-3" target="_blank" rel="noopener">Libro · pág. 63 · tabla 3.3 ↗</a><span class="xip llei">RD 39/1997 · art. 6</span><span class="xip llei">LPRL · art. 16.3</span></div></div></div></section>
+<section class="d to-nit t-vot" id="d9" data-sec="2 · Evaluar" data-tema="3.4.3 · Método INSST · &lt;b&gt;Libro, pág. 65&lt;/b&gt;"><div class="cap"><span class="sec">2 · Evaluar</span><span>3.4.3 · Método INSST · <b>Libro, pág. 65</b></span></div><div class="cos"><div class="txt"><p class="kicker">Caso 8 de 10 · con la matriz · a la de tres</p><h2>¿Qué nivel tiene?</h2><p class="lead cas">Un riesgo <b>extremadamente dañino</b> y de probabilidad <b>baja</b>.</p><div class="ops"><button type="button" class="op"><i>A</i><span>Trivial</span><small>Solo miras la probabilidad: el daño sube dos escalones</small></button><button type="button" class="op"><i>B</i><span>Tolerable</span><small>Te quedas un escalón corto</small></button><button type="button" class="op ok"><i>C</i><span>Moderado</span><small>Extremadamente dañino × baja: moderado. Se reduce en un plazo y, por el daño, se estudia mejor la probabilidad</small></button><button type="button" class="op"><i>D</i><span>Intolerable</span><small>Intolerable es extremadamente dañino × alta: aquí la probabilidad es baja</small></button></div><div class="sol" data-pas data-etq="Respuesta: C · Moderado"></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-7" target="_blank" rel="noopener">Libro · pág. 65 · tabla 3.7 ↗</a><a class="font" href="https://www.insst.es/documents/94886/96076/Evaluacion_riesgos.pdf" target="_blank" rel="noopener">El método, en el INSST ↗</a></div></div></div></section>
+<section class="d to-nit t-vot" id="d10" data-sec="2 · Evaluar" data-tema="3.4.3 · Método INSST · &lt;b&gt;Libro, pág. 66&lt;/b&gt;"><div class="cap"><span class="sec">2 · Evaluar</span><span>3.4.3 · Método INSST · <b>Libro, pág. 66</b></span></div><div class="cos"><div class="txt"><p class="kicker">Caso 9 de 10 · a la de tres</p><h2>Dos riesgos importantes: ¿qué pasa con cada uno?</h2><p class="lead cas">Un riesgo sale <b>importante</b> en un trabajo que aún no ha empezado. Otro sale <b>importante</b> en un trabajo que ya se está haciendo.</p><div class="ops"><button type="button" class="op"><i>A</i><span>Los dos se paran hasta reducirlos</span><small>Parar lo que ya se hace es del intolerable</small></button><button type="button" class="op ok"><i>B</i><span>El nuevo no empieza hasta reducirlo; el otro se arregla antes que los moderados</span><small>Importante: no se empieza; si ya se hace, se remedia antes que un moderado</small></button><button type="button" class="op"><i>C</i><span>Los dos siguen, y se reducen en un plazo</span><small>Eso es el moderado: el importante tiene más prisa</small></button><button type="button" class="op"><i>D</i><span>El nuevo empieza si se avisa a la plantilla; el otro sigue igual</span><small>Avisar no reduce el riesgo, y el que ya se hace no puede seguir igual</small></button></div><div class="sol" data-pas data-etq="Respuesta: B · El nuevo no empieza hasta reducirlo; el otro se arregla antes que los moderados"></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-8" target="_blank" rel="noopener">Libro · pág. 66 · tabla 3.8 ↗</a></div></div></div></section>
+<section class="d to-nit t-vot" id="d11" data-sec="2 · Evaluar" data-tema="3.4 · Documentos · &lt;b&gt;Libro, págs. 62 y 66&lt;/b&gt;"><div class="cap"><span class="sec">2 · Evaluar</span><span>3.4 · Documentos · <b>Libro, págs. 62 y 66</b></span></div><div class="cos"><div class="txt"><p class="kicker">Caso 10 de 10 · a la de tres</p><h2>¿Qué documento lo dice?</h2><p class="lead cas">Hay un incendio: ¿qué documento dice quién evacúa la planta? Y la alarma nueva: ¿cuál dice en qué plazo se instala?</p><div class="ops"><button type="button" class="op"><i>A</i><span>La evaluación y el plan</span><small>La evaluación dice qué riesgo hay, no quién hace qué</small></button><button type="button" class="op ok"><i>B</i><span>El plan y la planificación</span><small>Plan: las medidas de emergencia · planificación: qué, quién, cuándo y con qué</small></button><button type="button" class="op"><i>C</i><span>La planificación y la evaluación</span><small>Ninguna de las dos: la evaluación no reparte tareas ni plazos</small></button><button type="button" class="op"><i>D</i><span>La evaluación, las dos cosas</span><small>La evaluación preparó las dos cosas (dijo qué riesgo hay), pero no las dice</small></button></div><div class="sol" data-pas data-etq="Respuesta: B · El plan y la planificación"></div><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · págs. 62 y 66</span><span class="xip llei">LPRL · arts. 16 y 20</span></div></div></div></section>
+<section class="d to-vermell t-tanca" id="d12" data-sec="Salida"><div class="cap"><span class="sec">Salida</span></div><div class="cos"><div class="txt"><p class="kicker">¿Cuántos has acertado?</p><h2>8 o más: lo tienes</h2><p class="lead">Menos de 8: mira qué error decía cada respuesta que fallaste y vuelve a esa pantalla de la sesión 1 o 2. Todo esto entra en el examen de la unidad.</p></div></div></section>
+</main>
+<script>
+/* ESCENA · el motor de la presentació (15-11-2026). Sense dependències: un sol fitxer HTML funciona sol, també obert des del disc.
+   Modes: escena (projectar) · lectura (mòbil, casa, imprimir) · #guio (el guió al mòbil del docent) · #presentador (segona finestra).
+   Tecles: → espai AvPàg = destapa el següent o avança · ← RePàg = torna a tapar o recula · ↓ ↑ = pantalla sencera ·
+   1-9 / A-D = toca aquella peça o opció · T = compte enrere · N = finestra del docent · P = projectar · L = llegir · R = torna a tapar · F = pantalla completa */
+(function(){
+'use strict';
+var $=function(s,e){return (e||document).querySelector(s)};
+var $$=function(s,e){return Array.prototype.slice.call((e||document).querySelectorAll(s))};
+var D=$$('main > section.d'), i=0, pres=null, crom=null;
+var T={queda:0,run:false,int:null},calma=false;
+var h=location.hash;
+var mode=h==='#presentador'?'pres':(h==='#guio'?'guio':(window.innerWidth>=900?'escena':'lectura'));
+var TITOL=document.title;
+/* obert des del disc (file://), YouTube no deixa incrustar el vídeo (error 153): al seu lloc, un botó gran que l'obre en una pestanya */
+if(location.protocol==='file:')$$('.yt iframe').forEach(function(f){
+  var m=/embed\/([^?]+)/.exec(f.getAttribute('src')||''),a=document.createElement('a');
+  a.className='yt-fora';a.target='_blank';a.rel='noopener';a.href='https://www.youtube.com/watch?v='+(m?m[1]:'');
+  a.innerHTML='<i>▶</i><b>Ver el vídeo en YouTube</b><span>Se abre en otra pestaña: desde un archivo del ordenador, YouTube no deja verlo aquí.</span>';
+  f.replaceWith(a);
+});
+
+function passos(d){return $$('[data-pas]',d)}
+function titol(d){var t=$('h2',d);return t?t.textContent.trim():''}
+function minuts(n){for(var k=n;k>=0;k--){var m=D[k].getAttribute('data-min');if(m)return +m;if(D[k].getAttribute('data-sec')!==D[n].getAttribute('data-sec'))break}return 0}
+function mmss(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function hora(){var n=new Date();return ('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2)}
+
+/* ───── destapar ───── */
+function sync(d){
+  d.classList.toggle('resolt',!!$('.sol.vist',d));
+  d.classList.toggle('tot',!!$('[data-tot].vist',d));
+  if(mode==='lectura'&&d.classList.contains('resolt'))passos(d).forEach(function(p){p.classList.add('vist')});
+  vida(d);pinta();envia();
+}
+
+/* ───── dibuixos que es toquen (29-11-2026): escala, matriu, balança, roda ───── */
+var VIU={};
+function vida(d){$$('[data-viu]',d).forEach(function(c){var f=VIU[c.getAttribute('data-viu')];if(f)try{f(c)}catch(e){if(window.console)console.error(e)}})}
+function persones(n,cl){var s='',k;for(k=0;k<Math.min(n,12);k++)s+='<i class="pf '+cl+'"><svg viewBox="0 0 24 32"><circle cx="12" cy="7" r="5.5"/><path d="M2 31v-7a10 10 0 0120 0v7z"/></svg></i>';return s+(n>12?'<span class="pf-mes">× '+n+'</span>':'')}
+VIU.escala=function(c){
+  var S=c._s;
+  if(!S){
+    S=c._s=JSON.parse($('script',c).textContent);S.v=S.val;S.cond=S.cond0;S.toc=false;S.ult=null;
+    var inp=$('.esc-in',c),K=S.nusos,n=K.length-1;
+    S.dePos=function(p){if(S.lineal)return Math.round(K[0]+p/1000*(K[n]-K[0]));var x=p/1000*n,s=Math.min(Math.floor(x),n-1);return Math.round(K[s]+(x-s)*(K[s+1]-K[s]))};
+    S.aPos=function(v){if(S.lineal)return (v-K[0])/(K[n]-K[0])*1000;for(var s=0;s<n;s++)if(v<=K[s+1])return (s+(v-K[s])/((K[s+1]-K[s])||1))/n*1000;return 1000};
+    inp.value=S.aPos(S.v);
+    inp.addEventListener('input',function(){S.v=S.dePos(+inp.value);S.toc=true;pintaEsc(c)});
+    inp.addEventListener('change',function(){inp.blur()});
+    var b=$('.esc-cond',c);if(b)b.addEventListener('click',function(e){e.stopPropagation();S.cond=!S.cond;S.toc=true;pintaEsc(c);b.blur()});
+    $$('.esc-p',c).forEach(function(p){p.addEventListener('click',function(e){if(!p.classList.contains('vist'))return;e.stopPropagation();posa(p)})});
+  }
+  function posa(p){S.v=+p.getAttribute('data-v');var pc=p.getAttribute('data-cond');if(pc!==null)S.cond=pc==='1';S.toc=true;$('.esc-in',c).value=S.aPos(S.v);$$('.esc-p',c).forEach(function(x){x.classList.toggle('triat',x===p)})}
+  var vs=$$('.esc-p.vist',c),ult=vs[vs.length-1]||null;
+  if(mode==='lectura')ult=null;
+  if(ult&&ult!==S.ult)posa(ult);
+  else if(!ult&&S.ult){S.v=S.val;S.cond=S.cond0;S.toc=false;$('.esc-in',c).value=S.aPos(S.v);$$('.esc-p',c).forEach(function(x){x.classList.remove('triat')})}
+  S.ult=ult;pintaEsc(c);
+};
+function pintaEsc(c){
+  var S=c._s,v=S.v,t=null;
+  S.trams.forEach(function(x){if(!t&&v<=x.fins&&(x.cond===undefined||x.cond===S.cond))t=x});
+  $('.esc-v',c).textContent=v;$('.esc-u',c).textContent=v===1?S.u1:S.u;
+  var b=$('.esc-cond',c);if(b){b.setAttribute('aria-pressed',S.cond?'true':'false');b.classList.toggle('on',S.cond)}
+  c.classList.toggle('obert',!c.classList.contains('tapat')||S.toc||mode==='lectura');
+  var r=$('.esc-r',c);$('b',r).innerHTML=t?(t.r||''):'';$('span',r).innerHTML=t?(t.x||''):'';
+  $$('.porta',c).forEach(function(p,k){var e=t&&t.estat?String(t.estat[k]||''):'',cl=e.split(':')[0],et=e.indexOf(':')>=0?e.slice(e.indexOf(':')+1):(S.et[cl]||'');
+    p.className='porta'+(cl?' e-'+cl:'');$('em',p).textContent=et});
+  var f=$('.figs',c),fh=t&&t.figures?t.figures.map(function(g){return '<div class="fg"><span class="fg-t">'+g.t+'</span><span class="fg-p">'+(g.n?persones(g.n,'c-'+(g.c||'groc')):'<span class="pf-cap">—</span>')+'</span></div>'}).join(''):'';
+  if(f._h!==fh){f._h=fh;f.innerHTML=fh}
+}
+VIU.matriu=function(c){
+  if(!c._ini){c._ini=1;$$('.mx-cel',c).forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var f=+b.getAttribute('data-f'),k=+b.getAttribute('data-c');c._tria=(c._tria&&c._tria.f===f&&c._tria.c===k)?null:{f:f,c:k};b.classList.add('obert');VIU.matriu(c)})})}
+  $$('.mx-nv',c).forEach(function(l){var on=l.classList.contains('vist');$$('.mx-cel[data-nv="'+l.getAttribute('data-nv')+'"]',c).forEach(function(b){b.classList.toggle('vist',on||b.classList.contains('obert'))})});
+  var f=-1,k=-1,cel=false;
+  $$('.mx-pas.vist',c).forEach(function(p){var pf=p.getAttribute('data-f'),pc=p.getAttribute('data-c');if(pf!==null)f=+pf;if(pc!==null)k=+pc;cel=pf!==null&&pc!==null});
+  if(c._tria){f=c._tria.f;k=c._tria.c;cel=true}
+  c.classList.toggle('amb-creu',f>=0||k>=0);
+  $$('.mx-h.fila',c).forEach(function(h){h.classList.toggle('on',+h.getAttribute('data-f')===f)});
+  $$('.mx-h.col',c).forEach(function(h){h.classList.toggle('on',+h.getAttribute('data-c')===k)});
+  $$('.mx-cel',c).forEach(function(b){var bf=+b.getAttribute('data-f'),bc=+b.getAttribute('data-c');
+    b.classList.toggle('en-fila',bf===f);b.classList.toggle('en-col',bc===k);b.classList.toggle('creu',cel&&bf===f&&bc===k);if(cel&&bf===f&&bc===k)b.classList.add('vist')});
+  var o=$('.mx-out',c);if(!o)return;
+  if(cel){var b=$('.mx-cel[data-f="'+f+'"][data-c="'+k+'"]',c),hc=$('.mx-h.col[data-c="'+k+'"]',c),hf=$('.mx-h.fila[data-f="'+f+'"]',c),a=c.classList.contains('amb-accio')?b.getAttribute('data-a'):'';
+    o.innerHTML='<span>'+hc.getAttribute('data-t')+'</span><i>×</i><span>'+hf.getAttribute('data-t')+'</span><i>=</i><b class="'+b.className.replace(/mx-cel|vist|en-fila|en-col|creu|obert/g,'')+'">'+$('b',b).textContent+'</b>'+(a?'<em>'+a+'</em>':'');o.classList.add('on')}
+  else{o.innerHTML='';o.classList.remove('on')}
+};
+VIU.balanca=function(c){
+  var pes=function(costat){return $$('.bal-plat.'+costat+' li',c).filter(function(l){return !l.classList.contains('pas')||l.classList.contains('vist')}).reduce(function(s,l){return s+(+l.getAttribute('data-p')||1)},0)};
+  var mx=+c.getAttribute('data-max')||13,u=+c.getAttribute('data-pes')||4.5,a=Math.max(-mx,Math.min(mx,(pes('bp-d')-pes('bp-e'))*u));
+  c.style.setProperty('--a',a.toFixed(1)+'deg');
+};
+/* roda: les línies van del centre a la vora de cada targeta; es dibuixen quan la pantalla es veu (abans no té mida) */
+VIU.roda=function(c){
+  var sv=$('.roda-l',c),R=c.getBoundingClientRect(),h=$('.roda-c',c).getBoundingClientRect();
+  if(!R.width||!h.width)return;
+  var cx=h.left+h.width/2-R.left,cy=h.top+h.height/2-R.top,out='';
+  $$('.roda-s',c).forEach(function(s){var r=s.getBoundingClientRect(),esq=r.left<h.left,x1=esq?h.left-R.left:h.right-R.left,x2=esq?r.right-R.left:r.left-R.left,y2=r.top+r.height/2-R.top;
+    out+='<line x1="'+x1.toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'"'+(s.classList.contains('vist')?' class="on"':'')+'/>'});
+  sv.setAttribute('viewBox','0 0 '+R.width.toFixed(1)+' '+R.height.toFixed(1));sv.innerHTML=out;
+};
+window.addEventListener('resize',function(){if(D[i])vida(D[i])});
+function destapa(p){
+  if(!p||p.classList.contains('vist'))return;
+  p.classList.add('vist','ara');setTimeout(function(){p.classList.remove('ara')},700);
+  sync(p.closest('.d'));
+}
+function tapa(p){
+  var d=p.closest('.d');p.classList.remove('vist');
+  if(p.classList.contains('sol'))$$('.op.provat',d).forEach(function(o){o.classList.remove('provat')});
+  sync(d);
+}
+function seg(){var p=passos(D[i]).filter(function(e){return !e.classList.contains('vist')})[0];if(p)destapa(p);else ves(i+1)}
+function ant(){var v=passos(D[i]).filter(function(e){return e.classList.contains('vist')});if(v.length)tapa(v[v.length-1]);else ves(i-1)}
+function reinicia(){var d=D[i];$$('.vist,.provat,.obert',d).forEach(function(e){e.classList.remove('vist','provat','obert')});$$('[data-viu]',d).forEach(function(c){c._tria=null;if(c._s){c._s.ult='x'}});sync(d)}
+function totes(d){passos(d).forEach(function(p){p.classList.add('vist')});$$('.it',d).forEach(function(e){e.classList.add('vist')});sync(d)}
+function ves(n){
+  if(n<0||n>=D.length)return;
+  var a=D[i],b=D[n];
+  function fes(){a.classList.remove('actual');i=n;b.classList.add('actual');
+    try{history.replaceState(null,'','#d'+(i+1))}catch(e){}
+    vida(D[i]);pinta();envia()}
+  /* 30-11 · d'una pantalla a un exemple seu (o a l'inrevés): la transició lliga les peces que porten el mateix nom */
+  if(mode==='escena'&&!calma&&document.startViewTransition&&a!==b&&a.hasAttribute('data-ex')&&b.hasAttribute('data-ex'))document.startViewTransition(fes);
+  else fes();
+}
+function toca(el){
+  var d=el.closest('.d');
+  if(el.classList.contains('op')){el.classList.add('provat');if(el.classList.contains('ok'))destapa($('.sol',d));else sync(d)}
+  else if(el.classList.contains('it')){if(el.hasAttribute('data-pas'))destapa(el);else{el.classList.add('vist');sync(d)}
+    if(mode==='lectura'&&!$('.it.mal:not(.vist)',d))destapa($('[data-tot]',d))}
+  else if(el.classList.contains('tapa'))destapa(el);
+}
+
+/* ───── el compte enrere ───── */
+function crono(){
+  if(T.run){clearInterval(T.int);T.run=false}
+  else{if(T.queda<=0)T.queda=(minuts(i)||3)*60;T.run=true;T.int=setInterval(function(){T.queda--;if(T.queda<=0){clearInterval(T.int);T.run=false}pintaTemps();envia()},1000)}
+  pintaTemps();envia();
+}
+function pintaTemps(){
+  var on=T.run||T.queda>0,fi=on&&T.queda<=0&&!T.run;
+  if(crom){var t=$('.temps',crom);t.textContent='⏱ '+mmss(T.queda);t.classList.toggle('on',T.run||T.queda>0);t.classList.toggle('fi',T.queda<=0&&!T.run&&t.classList.contains('on'))}
+  $$('.crono').forEach(function(c){var m=+c.closest('.d').getAttribute('data-min')||3;$('b',c).textContent=(T.run||T.queda>0)?mmss(T.queda):m+':00';c.classList.toggle('fi',fi)});
+}
+
+/* ───── el marc de l'escena: seccions, tema, punts, hora ───── */
+function fesCrom(){
+  crom=document.createElement('div');crom.id='crom';
+  var secs=[],vist={};
+  D.forEach(function(d,k){var s=d.getAttribute('data-sec');if(s&&!(s in vist)){vist[s]=1;secs.push({s:s,k:k,x:d.hasAttribute('data-extra')})}});
+  crom.innerHTML='<div class="dalt"><span class="nom"></span><span class="secs">'+secs.map(function(o){return '<a data-k="'+o.k+'"'+(o.x?' class="extra"':'')+'><span>'+o.s+'</span></a>'}).join('')+'</span><span class="tema"></span></div>'+
+    '<div class="baix"><span class="punts"></span><span class="queda"></span><span class="esp"></span><span class="temps"></span><span class="hora"></span><span class="num"></span><button data-c="ant" title="Atrás (←)">‹</button><button data-c="seg" title="Siguiente (→)">›</button></div>';
+  document.body.appendChild(crom);
+  $('.nom',crom).textContent=document.body.getAttribute('data-nom')||'';
+  crom.addEventListener('click',function(e){var a=e.target.closest('a[data-k]'),b=e.target.closest('button');if(a)ves(+a.getAttribute('data-k'));else if(b)(b.getAttribute('data-c')==='seg'?seg:ant)()});
+  setInterval(function(){$('.hora',crom).textContent=hora()},15000);
+}
+function pinta(){
+  if(mode!=='escena'||!crom)return;
+  var d=D[i],ps=passos(d),fets=ps.filter(function(p){return p.classList.contains('vist')}).length;
+  crom.classList.toggle('clar',d.classList.contains('to-nit')||d.classList.contains('to-vermell'));
+  $$('.secs a',crom).forEach(function(a){a.classList.toggle('ara',a.textContent===d.getAttribute('data-sec'))});
+  $('.tema',crom).innerHTML=d.getAttribute('data-tema')||'';
+  $('.punts',crom).textContent=ps.map(function(p,k){return k<fets?'●':'○'}).join('');
+  $('.queda',crom).textContent=ps.length&&fets<ps.length?(ps.length-fets)+' por destapar':'';
+  $('.num',crom).textContent=(i+1)+' / '+D.length;
+  $('.hora',crom).textContent=hora();
+}
+
+/* ───── la finestra del docent ───── */
+function estat(){return {escena:1,i:i,vist:passos(D[i]).map(function(p){return p.classList.contains('vist')?1:0}),queda:T.queda,run:T.run}}
+function envia(){if(pres&&!pres.closed)pres.postMessage(estat(),'*')}
+function obrePres(){pres=window.open(location.href.split('#')[0]+'#presentador','escena-docent','width=980,height=720');setTimeout(envia,800)}
+function guioDe(d){var g=$('.guio',d);return g?g.innerHTML:'<p class="nota">(sin guion)</p>'}
+function llistaPassos(d,vist){
+  var ps=passos(d),seg=false;if(!ps.length)return '';
+  return '<ol class="ps">'+ps.map(function(p,k){var f=vist&&vist[k],c=f?'fet':(!seg?(seg=true,'seg'):'');return '<li class="'+c+'">'+(p.getAttribute('data-etq')||'…')+'</li>'}).join('')+'</ol>';
+}
+function modePres(){
+  var c=document.createElement('div');c.className='pr';document.body.appendChild(c);
+  c.innerHTML='<header><b class="h"></b><span class="t"></span><span class="e"></span><span class="n"></span></header><div class="dos"><section class="ara-d"></section><aside class="despres"></aside></div>'+
+    '<footer><button data-c="ant">←</button><button data-c="seg">Siguiente →</button><span>Esta ventana es solo para ti. Las flechas mueven la pantalla proyectada. T = cuenta atrás.</span></footer>';
+  function cmd(x){if(window.opener)window.opener.postMessage({escena:1,cmd:x},'*')}
+  c.addEventListener('click',function(e){var b=e.target.closest('button');if(b)cmd(b.getAttribute('data-c'))});
+  document.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();cmd('seg')}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();cmd('ant')}else if(k==='t'||k==='T')cmd('crono')});
+  window.addEventListener('message',function(e){
+    var s=e.data;if(!s||!s.escena||s.cmd)return;var d=D[s.i],n=D[s.i+1];
+    $('.ara-d',c).innerHTML='<p class="k">'+(d.getAttribute('data-sec')||'')+'</p><h1>'+titol(d)+'</h1><div class="g">'+guioDe(d)+'</div>'+llistaPassos(d,s.vist);
+    $('.despres',c).innerHTML=n?'<p class="k">Después</p><h2>'+titol(n)+'</h2><div>'+guioDe(n)+'</div>':'<p class="k">Fin</p>';
+    $('.n',c).textContent=(s.i+1)+' / '+D.length;
+    var t=$('.t',c);t.textContent=(s.run||s.queda>0)?'⏱ '+mmss(s.queda):'';t.classList.toggle('fi',!s.run&&s.queda<=0);
+  });
+  setInterval(function(){$('.h',c).textContent=hora()},1000);$('.h',c).textContent=hora();
+  cmd('hola');
+}
+function modeGuio(){
+  var c=document.createElement('div');c.id='guio';document.body.appendChild(c);
+  c.innerHTML='<h1>'+TITOL+'</h1><p class="ajuda">El guion para tu móvil: qué preguntar en cada pantalla y la respuesta. La clase no lo ve.</p>'+
+    D.map(function(d,k){return '<div class="gd"><p class="k">'+(k+1)+' · '+(d.getAttribute('data-sec')||'')+(d.getAttribute('data-min')?' · '+d.getAttribute('data-min')+' min':'')+'</p><h2>'+titol(d)+'</h2>'+guioDe(d)+llistaPassos(d)+'</div>'}).join('');
+}
+
+/* ───── mode lectura ───── */
+function modeLectura(){
+  var b=document.createElement('div');b.className='barra-lectura';
+  b.innerHTML='<b>'+TITOL+'</b><button data-c="proj">▶ Proyectar</button>';document.body.appendChild(b);
+  var f=document.createElement('div');f.className='fi-lectura';f.innerHTML='<button data-c="print">Imprimir · guardar en PDF</button>';$('main').appendChild(f);
+  D.forEach(function(d){
+    $$('.pas',d).forEach(function(p){if(!d.classList.contains('t-vot')&&!p.hasAttribute('data-tot')&&!p.classList.contains('tapa'))p.classList.add('vist')});
+    var l=$('.llegeix',d);if(l&&l.tagName!=='DETAILS'){var det=document.createElement('details');det.className='llegeix';det.innerHTML='<summary>Léelo entero</summary><div>'+l.innerHTML+'</div>';l.replaceWith(det)}
+  });
+  document.addEventListener('click',function(e){var b=e.target.closest('button[data-c]');if(!b)return;if(b.getAttribute('data-c')==='print'){D.forEach(totes);window.print()}else canvia('escena')});
+}
+function canvia(m){location.hash='';mode=m;document.body.className=m;if(m==='escena'){if(!crom)fesCrom();ves(i);var b=$('.barra-lectura');if(b)b.remove();var f=$('.fi-lectura');if(f)f.remove()}else{D.forEach(function(d){d.classList.remove('actual')});modeLectura()}}
+
+/* ───── comprovació de maqueta: res no pot sobrar amb tot destapat (la crida munta.py comprova) ───── */
+window.escena={
+  comprova:function(){
+    var mal=[];calma=true;
+    D.forEach(function(d,k){
+      var abans=$$('.vist',d);ves(k);totes(d);
+      [d,$('.cos',d),$('.txt',d),$('.visual',d)].forEach(function(e){
+        if(e&&(e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2))mal.push({n:k+1,titol:titol(d),on:e.className.split(' ')[0],sobra_alt:e.scrollHeight-e.clientHeight,sobra_ample:e.scrollWidth-e.clientWidth});
+      });
+      $$('.vist',d).forEach(function(e){if(abans.indexOf(e)<0)e.classList.remove('vist')});$$('.provat',d).forEach(function(e){e.classList.remove('provat')});sync(d);
+    });
+    ves(0);calma=false;return mal;
+  },
+  ves:function(n){ves(n-1)},totes:function(){totes(D[i])},n:function(){return D.length}
+};
+
+/* ───── arrencada ───── */
+if(mode==='pres'){document.body.className='pres-m';modePres();return}
+if(mode==='guio'){document.body.className='guio-m';modeGuio();return}
+document.body.className=mode;
+document.addEventListener('click',function(e){
+  var el=e.target.closest('.op,.it,.tapa,.crono');if(!el||e.target.closest('a'))return;
+  if(el.classList.contains('crono'))crono();else toca(el);
+});
+window.addEventListener('message',function(e){var s=e.data;if(!s||!s.escena||!s.cmd)return;if(s.cmd==='seg')seg();else if(s.cmd==='ant')ant();else if(s.cmd==='crono')crono();else envia()});
+document.addEventListener('keydown',function(e){
+  if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+  var k=e.key,d=D[i];
+  if(k==='p'||k==='P'){if(mode!=='escena')canvia('escena');return}   // P = projectar (si ja es projecta, no fa res)
+  if((k==='l'||k==='L')&&mode==='escena'){canvia('lectura');return}
+  if(mode!=='escena')return;
+  if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();seg()}
+  else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();ant()}
+  else if(k==='ArrowDown'){e.preventDefault();ves(i+1)}
+  else if(k==='ArrowUp'){e.preventDefault();ves(i-1)}
+  else if(k==='Home')ves(0);else if(k==='End')ves(D.length-1)
+  else if(k==='t'||k==='T')crono()
+  else if(k==='n'||k==='N')obrePres()
+  else if(k==='r'||k==='R')reinicia()
+  else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}
+  else{
+    var n=/^[1-9]$/.test(k)?+k:(/^[a-dA-D]$/.test(k)&&$('.ops',d)?k.toLowerCase().charCodeAt(0)-96:0);
+    if(n){var el=$$('.op,.it,.tapa',d)[n-1];if(el)toca(el)}
+  }
+});
+if(mode==='escena'){fesCrom();var m=/^#d(\d+)$/.exec(h);i=m?Math.min(D.length,Math.max(1,+m[1]))-1:0;D[i].classList.add('actual');pinta()}
+else modeLectura();
+D.forEach(vida);
+pintaTemps();
+})();
+
+</script>
+</body>
+</html>
