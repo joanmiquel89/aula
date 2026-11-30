@@ -206,6 +206,9 @@ body.escena #crom{display:block;position:fixed;left:50%;top:50%;width:var(--w);h
 #crom .temps.on{display:inline-block}
 #crom .temps.fi{background:var(--vermell);color:#fff}
 #crom .hora{font-variant-numeric:tabular-nums;opacity:.8}
+/* 30-11 · l'hora prevista de la pantalla (horari), al costat de la real: discreta; si vas 5 min o més tard, una mica més visible */
+#crom .prev{font-variant-numeric:tabular-nums;opacity:.38;font-weight:600}
+#crom .prev.tard{opacity:.8;text-decoration:underline dotted;text-underline-offset:.25em}
 #crom button{pointer-events:auto;cursor:pointer;border:.12em solid currentColor;background:transparent;border-radius:.5em;width:2.1em;height:1.7em;font-weight:800;opacity:.7}
 #crom button:hover{opacity:1}
 
@@ -256,6 +259,8 @@ body.guio-m main,body.pres-m main,body.guio-m #crom,body.pres-m #crom,body.guio-
 .pr header .t{font-size:1.9em;font-weight:800;color:var(--groc);font-variant-numeric:tabular-nums}
 .pr header .t.fi{color:#ff8a7f}
 .pr header .e{flex:1}
+.pr header .pv{font-size:1.3em;opacity:.5;font-variant-numeric:tabular-nums}
+.pr header .pv.tard{opacity:.9;text-decoration:underline dotted}
 .pr .dos{display:grid;grid-template-columns:2fr 1fr;gap:1.5em;padding:1.2em;overflow:auto}
 .pr .k{font-size:.8em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--groc);margin:0}
 .pr h1{font-size:1.9em;line-height:1.1;margin:.15em 0 .5em}
@@ -576,6 +581,35 @@ body.lectura .esc.apila .esc-ctl{display:flex}
 .esc.apila .porta{min-height:5.6em}
 .esc.apila .esc-cond{justify-self:start}
 
+/* ───────── 30-11-2026 · «Imagina, por ejemplo…»: l'exemple, lligat a la part de la pantalla de la qual surt ─────────
+   A dalt, la pantalla mare en petit (els moments de la línia, amb el d'aquest exemple encès); l'etiqueta groga amb la
+   bombeta; i, en passar de la mare a l'exemple, la transició fa que el moment es faci petit i es quedi a dalt. */
+.ex-cap{display:flex;flex-direction:column;gap:.3em;margin:0 0 .5em}
+.ex-de{font-size:.62em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.ex-mini{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:0;flex-wrap:wrap}
+.ex-m{position:relative;display:flex;align-items:center;gap:.4em;font-size:.78em;font-weight:700;color:var(--tenue);border:.12em solid var(--vora);border-radius:99em;padding:.15em .8em .15em .2em;background:var(--fons2);opacity:.75}
+.ex-m+.ex-m{margin-left:1.6em}
+.ex-m+.ex-m::before{content:"";position:absolute;right:100%;top:50%;width:1.6em;height:.14em;background:var(--vora)}
+.ex-m i{font-style:normal;width:1.6em;height:1.6em;border-radius:50%;display:grid;place-items:center;background:var(--vora);color:var(--paper);font-weight:900;font-size:.85em}
+.ex-m.tit{padding:.2em .9em}
+.ex-m.on{opacity:1;color:var(--tinta);background:var(--groc);border-color:var(--groc);box-shadow:0 .25em .8em rgba(255,194,26,.45);font-size:.9em}
+.ex-m.on i{background:var(--tinta);color:var(--groc)}
+.ex-m.on::after{content:"";position:absolute;left:1.05em;top:100%;width:.18em;height:1.15em;background:var(--groc)}
+.ex-tag{display:inline-flex;align-self:flex-start;width:max-content;align-items:center;gap:.45em;margin:.55em 0 .2em;background:var(--groc);color:var(--tinta);font-weight:900;font-size:.86em;letter-spacing:.04em;border-radius:.45em;padding:.25em .8em .25em .45em;box-shadow:0 .2em .6em rgba(0,0,0,.18)}
+.ex-tag .ic{width:1.35em;height:1.35em}.ex-tag .ic svg{width:100%;height:100%}
+.es-exemple .cos{background-image:radial-gradient(rgba(255,194,26,.16) 1px,transparent 1.2px);background-size:1.1em 1.1em}
+.es-exemple h2{border-left:.22em solid var(--groc);padding-left:.45em}
+.es-exemple .cas{border-left-color:var(--groc)}
+/* a la mare: la marca que diu que aquell moment té un exemple */
+.ex-ve{display:inline-flex;align-items:center;gap:.3em;align-self:center;margin:.35em 0 0;background:var(--groc);color:var(--tinta)!important;font-weight:800;font-size:.78em!important;border-radius:99em;padding:.08em .7em .08em .35em}
+.ex-ve .ic{width:1.2em;height:1.2em}.ex-ve .ic svg{width:100%;height:100%}
+/* un «Ej.» dins d'una resposta (la mateixa família visual) */
+.ej{display:inline-block;background:var(--groc);color:var(--tinta);font-weight:900;font-size:.82em;border-radius:.3em;padding:0 .35em;margin-right:.25em}
+/* la transició (Chrome i Edge; on no n'hi ha, el canvi és el de sempre) */
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.75,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
 
 .llegeix ol{padding-left:1.3em;margin:.4em 0}.llegeix li{margin:.3em 0}
 .llegeix .ley,.llegeix .ref{display:inline-block;font-size:.82em;font-weight:700;border:1.5px solid currentColor;border-radius:99em;padding:.05em .7em;margin:.4em .3em 0 0}
@@ -648,7 +682,38 @@ a.taula:hover{background:rgba(42,102,209,.18)}
 .matriu .tapa.v-m.vist{background:rgba(240,190,40,.30)}
 .matriu .tapa.v-i.vist{background:rgba(240,120,40,.34);border-color:#f07828}
 .matriu .tapa.v-in.vist{background:rgba(224,57,43,.40);border-color:var(--vermell)}
+/* 30-11 · el pla de prevenció, dibuixat com un document: les parts a la vista; les emergències, tapades */
+.plan-d{display:grid;grid-template-columns:1.25fr 1fr;gap:1.1em;align-items:start;margin:.4em 0 0}
+.plan-doc{position:relative;background:#fff;color:var(--tinta);border-radius:.35em;border-top:.45em solid var(--vermell);box-shadow:0 .5em 1.4em rgba(0,0,0,.16);padding:.7em .9em .8em}
+.plan-doc::after{content:"";position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 1.2em 1.2em;border-color:transparent transparent var(--paper) #e6dfcf}
+.pd-t{margin:0 0 .45em;font-weight:900;font-size:1em;letter-spacing:.08em;text-transform:uppercase}
+.pd-t small{display:block;text-transform:none;letter-spacing:0;font-weight:600;font-size:.72em;color:var(--suau);margin-top:.15em}
+.pd-l{list-style:none;margin:0;padding:0;counter-reset:pd;display:flex;flex-direction:column;gap:.3em}
+.pd-l>li{counter-increment:pd;display:grid;grid-template-columns:1.6em 1fr;column-gap:.55em;align-items:start;padding:.25em .2em .3em;border-bottom:.08em dashed #ddd5c4;font-size:.88em;line-height:1.25}
+.pd-l>li::before{content:counter(pd);grid-row:1/span 3;width:1.45em;height:1.45em;border-radius:50%;background:var(--tinta);color:#fff;font-weight:800;font-size:.85em;display:grid;place-items:center}
+.pd-l>li>*{grid-column:2}
+.pd-l>li>span{color:var(--suau);font-size:.92em}
+.pd-l>li.tapa{min-height:0;border:.14em dashed var(--vermell);border-radius:.45em;background:#fff6ea;padding:.4em .4em .45em;margin-top:.15em}
+.pd-l>li.tapa::before{content:"?";background:var(--vermell)}
+.pd-l>li.tapa.vist{border-style:solid;border-color:var(--verd);background:#e9f6ee}
+.pd-l>li.tapa.vist::before{content:counter(pd);background:var(--verd)}
+.pd-l>li.tapa .q{color:var(--tinta);font-weight:700}
+.pd-l>li.tapa .q::before{content:""}
+.pd-l>li.tapa .r{font-size:1.05em}
+.pd-pq .x b{color:var(--tinta)}
+/* 30-11 · el pixel art del tècnic de suport (sessió 2, «Un caso con la matriz») */
+.pix{display:flex;flex-direction:column;align-items:stretch;gap:.5em;margin:0;background:#0b1220;border-radius:.6em;padding:.45em .6em .45em .45em;box-shadow:0 .45em 1.2em rgba(0,0,0,.28)}
+.pix canvas{display:block;min-width:0;width:100%;height:auto;aspect-ratio:120/80;image-rendering:pixelated;image-rendering:crisp-edges;border-radius:.3em}
+.pix-dies{display:flex;justify-content:space-between;gap:.3em;padding:0 .2em .1em;font:800 .6em/1 ui-monospace,Consolas,monospace;color:#8b97ae;letter-spacing:.05em}
+.pix-dies span{display:flex;align-items:center;gap:.4em}
+.pix-dies span::after{content:"";width:.95em;height:.95em;border-radius:.15em;background:#1c2740;transition:background .3s,box-shadow .3s}
+.pix-dies span.mal::after{background:#ff4b3a;box-shadow:0 0 .45em #ff4b3a}
+.pix-dies span.be::after{background:#4a5a78}
+.pix-dies span.avui{color:#ffc21a}
+/* 30-11 · la correcció de les quatre empreses: el perquè i els ✗, llegibles a la projecció */
+.tapa .x:has(br){font-size:1.02em;line-height:1.4;color:inherit}
 @media (max-width:720px){body.lectura .solucions{grid-template-columns:1fr}}
+@media (max-width:720px){.plan-d{grid-template-columns:1fr}}
 @media (min-width:721px){body.lectura .solucions{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 </style>
@@ -658,7 +723,7 @@ a.taula:hover{background:rgba(42,102,209,.18)}
 <section class="d to-vermell t-portada" id="d1" data-sec="Inicio"><div class="cap"><span class="sec">Inicio</span></div><div class="cos"><div class="txt"><p class="kicker">IPO I · Unidad 3 · Sesión 3 · viernes 4</p><h2>Que te consulten, que te representen, que te formen</h2><p class="lead">Hoy, tus derechos en la prevención: que la empresa te pregunte antes de decidir, quién habla por ti y qué formación te toca.</p><ol class="agenda"><li><span>Dos preguntas para entrar <small></small></span></li><li><span>La consulta <small>pág. 68</small></span></li><li><span>Delegados y comité: tres empresas <small>págs. 68-69</small></span></li><li><span>Información y formación <small>págs. 70-71</small></span></li></ol><p class="nota">Entra en el examen, de hoy: la consulta, los delegados de prevención y el comité (hasta 500 personas), la información y la formación. Hoy no cuenta nada.</p></div></div></section>
 <section class="d to-nit t-idea" id="d2" data-sec="1 · Para entrar" data-min="4"><div class="cap"><span class="sec">1 · Para entrar</span></div><div class="cos"><div class="txt"><p class="kicker">Sin mirar · una del lunes 30 y otra del lunes 16</p><h2>Dos preguntas, sin mirar</h2><div class="tapes" style="--cols:2"><div class="tapa gran" data-pas data-etq="Un técnico de ascensores trabaja en el foso; si el ascensor se moviera, podría morir. Pasa en algunas ocasiones. ¿Qué nivel de riesgo es y qué hay que hacer? (Caso inventado) → Importante: no se empieza hasta reducirlo" tabindex="0"><span class="n">1</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v5M12 17.5v.5"/></svg></span><span class="q">Un técnico de ascensores trabaja en el foso; si el ascensor se moviera, podría morir. Pasa en algunas ocasiones. <b>¿Qué nivel de riesgo es y qué hay que hacer?</b> <small>(Caso inventado)</small></span><span class="r">Importante: no se empieza hasta reducirlo</span><span class="x">Extremadamente dañino × probabilidad media. · Libro, págs. 65-66, <a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-7" target="_blank" rel="noopener">tablas 3.7</a> y <a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-8" target="_blank" rel="noopener">3.8</a></span></div><div class="tapa gran" data-pas data-etq="Durante meses, una compañera deja a otro sin la información que necesita, no lo llama a las reuniones y se burla de su trabajo delante de todos. ¿Qué clase de acoso es? (Caso inventado) → Psicológico (mobbing)" tabindex="0"><span class="n">2</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M5 21v-3a7 7 0 0114 0v3"/></svg></span><span class="q">Durante meses, una compañera deja a otro sin la información que necesita, no lo llama a las reuniones y se burla de su trabajo delante de todos. <b>¿Qué clase de acoso es?</b> <small>(Caso inventado)</small></span><span class="r">Psicológico (mobbing)</span><span class="x">Reiterado, durante meses, y degrada a la persona; no hace falta que lo haga un jefe. · Libro, pág. 43, tabla 2.18</span></div></div></div></div></section>
 <section class="d to-nit t-obre" id="d3" data-sec="2 · Consulta" data-tema="3.5 · Consulta · &lt;b&gt;Libro, pág. 68&lt;/b&gt;" data-min="8"><div class="cap"><span class="sec">2 · Consulta</span><span>3.5 · Consulta · <b>Libro, pág. 68</b></span></div><div class="cos"><div class="txt"><p class="num">2</p><p class="kicker">De qué hablamos</p><h2>¿Te tienen que preguntar?</h2><ul class="llista"><li>¿Qué decisiones de la empresa afectan a tu seguridad?</li><li>¿Cómo se entera la plantilla antes de que se tomen?</li></ul></div></div></section>
-<section class="d to-nit t-vot" id="d4" data-sec="2 · Consulta" data-tema="3.5 · Consulta · &lt;b&gt;Libro, pág. 68&lt;/b&gt;"><div class="cap"><span class="sec">2 · Consulta</span><span>3.5 · Consulta · <b>Libro, pág. 68</b></span></div><div class="cos"><div class="txt"><p class="kicker">Libro, pág. 77 · actividad final 3.14 · si se hizo el lunes, sáltala (↓)</p><h2>¿Te tienen que preguntar?</h2><p class="lead cas">La empresa va a cambiar los guantes de protección. ¿Tiene que consultar a la plantilla?</p><div class="ops"><button type="button" class="op"><i>A</i><span>No: los equipos de protección los decide la empresa</span><small>También se consulta: afecta a la seguridad</small></button><button type="button" class="op ok"><i>B</i><span>Sí, antes de decidir, aunque no tiene que hacer lo que digan</span><small>Obligatoria y antes de decidir, pero no obliga a hacer lo que se diga</small></button><button type="button" class="op"><i>C</i><span>Sí, y tiene que hacer lo que diga la mayoría</span><small>Consultar no es votar: la empresa decide</small></button><button type="button" class="op"><i>D</i><span>Basta con avisar cuando ya los ha cambiado</span><small>Eso es informar, no consultar</small></button></div><div class="sol" data-pas data-etq="Respuesta: B · Sí, antes de decidir, aunque no tiene que hacer lo que digan"></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#f-3-10" target="_blank" rel="noopener">Libro · pág. 68 · 3.5 y figura 3.10 ↗</a><span class="xip llei">LPRL · art. 33</span></div></div></div></section>
+<section class="d to-nit t-vot" id="d4" data-sec="2 · Consulta" data-tema="3.5 · Consulta · &lt;b&gt;Libro, pág. 68&lt;/b&gt;"><div class="cap"><span class="sec">2 · Consulta</span><span>3.5 · Consulta · <b>Libro, pág. 68</b></span></div><div class="cos"><div class="txt"><p class="kicker">Libro, pág. 77 · actividad final 3.14 · si se hizo el lunes, sáltala (↓)</p><h2>¿Te tienen que preguntar?</h2><p class="lead cas">La empresa va a cambiar los guantes de protección. ¿Tiene que consultar a la plantilla?</p><div class="ops"><button type="button" class="op"><i>A</i><span>Sí, y tiene que hacer lo que diga la mayoría</span><small>Consultar no es votar: la empresa decide</small></button><button type="button" class="op"><i>B</i><span>Basta con avisar cuando ya los ha cambiado</span><small>Eso es informar, no consultar</small></button><button type="button" class="op ok"><i>C</i><span>Sí, antes de decidir, aunque no tiene que hacer lo que digan</span><small>Obligatoria y antes de decidir, pero no obliga a hacer lo que se diga</small></button><button type="button" class="op"><i>D</i><span>No: los equipos de protección los decide la empresa</span><small>También se consulta: afecta a la seguridad</small></button></div><div class="sol" data-pas data-etq="Respuesta: C · Sí, antes de decidir, aunque no tiene que hacer lo que digan"></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#f-3-10" target="_blank" rel="noopener">Libro · pág. 68 · 3.5 y figura 3.10 ↗</a><span class="xip llei">LPRL · art. 33</span></div></div></div></section>
 <section class="d to-paper t-idea" id="d5" data-sec="2 · Consulta" data-tema="3.5 · Consulta · &lt;b&gt;Libro, pág. 68&lt;/b&gt;"><span class="cinta">★ Entra en el examen</span><div class="cap"><span class="sec">2 · Consulta</span><span>3.5 · Consulta · <b>Libro, pág. 68</b></span></div><div class="cos"><div class="txt"><p class="kicker"><a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#f-3-10" target="_blank" rel="noopener">Figura 3.10</a> · la consulta, paso a paso: arriba, la pregunta</p><h2>La consulta: preguntar antes de decidir</h2><div class="lnw"><ol class="ln" style="--n:4"><li class="ln-i"><span class="ln-q">La empresa quiere cambiar algo</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 00-5 5L4 17l3 3 5.500-5.5a4 4 0 005-5L15 12l-3-3z"/></svg></span></span><div class="ln-r pas" data-pas data-etq="La empresa quiere cambiar algo → ¿Afecta a tu seguridad? Tiene que consultar"><b>¿Afecta a tu seguridad? Tiene que consultar</b><span>equipos, tecnología, organización, formación…</span></div></li><li class="ln-i"><span class="ln-q">¿Cuándo y a quién?</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></span><div class="ln-r pas" data-pas data-etq="¿Cuándo y a quién? → Antes de decidir"><b>Antes de decidir</b><span>a los delegados de prevención; si no hay representantes, a la plantilla</span></div></li><li class="ln-i"><span class="ln-q">Los delegados contestan</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M5 21v-3a7 7 0 0114 0v3"/></svg></span></span><div class="ln-r pas" data-pas data-etq="Los delegados contestan → Dan su informe"><b>Dan su informe</b><span>si no contestan en el plazo, la empresa puede seguir adelante</span></div></li><li class="ln-i c-vermell"><span class="ln-q">¿Quién decide?</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 20h12M5 8h14M5 8l-2.500 6a2.500 2.500 0 005 0zM19 8l-2.500 6a2.500 2.500 0 005 0z"/></svg></span></span><div class="ln-r pas" data-pas data-etq="¿Quién decide? → La empresa: no tiene que hacer caso"><b>La empresa: no tiene que hacer caso</b><span>si dice no a lo que propone un delegado, explica por qué</span></div></li></ol><p class="ln-torna pas" data-pas data-etq="Preceptiva, pero no vinculante: hay que preguntar; no hay que hacer caso"><i>↺</i>Preceptiva, pero no vinculante: hay que preguntar; no hay que hacer caso</p></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#f-3-10" target="_blank" rel="noopener">Libro · pág. 68 · figura 3.10 ↗</a><span class="xip llei">LPRL · arts. 33 y 36</span></div></div></div></section>
 <section class="d to-nit t-obre" id="d6" data-sec="3 · Delegados y comité" data-tema="3.6 · Participación · &lt;b&gt;Libro, págs. 68-69&lt;/b&gt;" data-min="14"><div class="cap"><span class="sec">3 · Delegados y comité</span><span>3.6 · Participación · <b>Libro, págs. 68-69</b></span></div><div class="cos"><div class="txt"><p class="num">3</p><p class="kicker">De qué hablamos</p><h2>¿Quién habla por la plantilla en prevención?</h2><ul class="llista"><li>Si en tu empresa hay un problema de seguridad, ¿a quién se lo dices?</li><li>¿Quién te representa?</li></ul></div></div></section>
 <section class="d to-paper t-idea" id="d7" data-sec="3 · Delegados y comité" data-tema="3.6 · Participación · &lt;b&gt;Libro, págs. 68-69&lt;/b&gt;"><span class="cinta">★ Entra en el examen</span><div class="cap"><span class="sec">3 · Delegados y comité</span><span>3.6 · Participación · <b>Libro, págs. 68-69</b></span></div><div class="cos"><div class="txt"><p class="kicker"><a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-11" target="_blank" rel="noopener">Tablas 3.11</a> a <a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-13" target="_blank" rel="noopener">3.13</a> · dos órganos; abajo, cuántos según la plantilla</p><h2>Quién te representa en prevención</h2><div class="tapes" style="--cols:2"><div class="tapa" data-pas data-etq="Delegados de prevención → Los representantes del personal, por y entre ellos" tabindex="0"><span class="n">1</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M5 21v-3a7 7 0 0114 0v3"/></svg></span><span class="t">Delegados de prevención</span><span class="q">¿Quién los elige?</span><span class="r">Los representantes del personal, por y entre ellos</span><span class="x">los delegados de personal o el comité de empresa, que vota la plantilla</span></div><div class="tapa" data-pas data-etq="Comité de seguridad y salud → Con 50 o más: delegados y empresa, a partes iguales" tabindex="0"><span class="n">2</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg></span><span class="t">Comité de seguridad y salud</span><span class="q">¿Cuándo hay y quién lo forma?</span><span class="r">Con 50 o más: delegados y empresa, a partes iguales</span><span class="x">se reúne cada trimestre y cuando lo pida una de las partes</span></div></div><div class="esc" data-viu="escala"><script type="application/json">{"trams": [{"fins": 30, "r": "Hasta 30: el delegado de personal · sin comité", "x": "el delegado de personal hace también de delegado de prevención", "figures": [{"n": 1, "t": "Delegado de prevención"}]}, {"fins": 49, "r": "1 delegado · sin comité", "x": "de 31 a 49, uno, elegido por y entre los delegados de personal", "figures": [{"n": 1, "t": "Delegado de prevención"}]}, {"fins": 100, "r": "2 delegados · y hay comité", "x": "desde 50, comité de seguridad y salud: los delegados y la empresa, a partes iguales", "figures": [{"n": 2, "t": "Delegados de prevención"}, {"n": 2, "c": "blau", "t": "+ la empresa, en el comité"}]}, {"fins": 500, "r": "3 delegados · y hay comité", "x": "de 101 a 500, tres; en el comité, delegados y empresa, a partes iguales", "figures": [{"n": 3, "t": "Delegados de prevención"}, {"n": 3, "c": "blau", "t": "+ la empresa, en el comité"}]}], "nusos": [1, 30, 49, 100, 500], "lineal": false, "val": 20, "cond0": false, "et": {"si": "Puede", "no": "No puede", "obl": "Obligatorio", "neutre": "No hace falta"}, "u": "personas", "u1": "persona"}</script><div class="esc-ctl"><div class="esc-cap"><span class="esc-t">Personas en la plantilla</span><b class="esc-v">20</b><span class="esc-u"></span></div><input class="esc-in" type="range" min="0" max="1000" step="1" aria-label="Personas en la plantilla"><div class="esc-tk"><span style="left:0.00%">1</span><span style="left:25.00%">30</span><span style="left:50.00%">49</span><span style="left:75.00%">100</span><span style="left:100.00%">500</span></div><div class="esc-pr"><span>Prueba con</span><button type="button" class="esc-p pas" data-pas data-v="30" data-etq="30">30</button><button type="button" class="esc-p pas" data-pas data-v="49" data-etq="49">49</button><button type="button" class="esc-p pas" data-pas data-v="50" data-etq="50">50</button><button type="button" class="esc-p pas" data-pas data-v="101" data-etq="101">101</button></div></div><div class="esc-out"><div class="figs"></div><div class="esc-r"><b></b><span></span></div></div></div><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · págs. 68-69 · tablas 3.11 a 3.13</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-11" target="_blank" rel="noopener">tabla 3.11 ↗</a><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-13" target="_blank" rel="noopener">tabla 3.13 ↗</a><span class="xip llei">LPRL · arts. 35, 36 y 38 · ET, art. 62.1</span></div></div></div></section>
@@ -682,7 +747,7 @@ a.taula:hover{background:rgba(42,102,209,.18)}
 var $=function(s,e){return (e||document).querySelector(s)};
 var $$=function(s,e){return Array.prototype.slice.call((e||document).querySelectorAll(s))};
 var D=$$('main > section.d'), i=0, pres=null, crom=null;
-var T={queda:0,run:false,int:null};
+var T={queda:0,run:false,int:null},calma=false;
 var h=location.hash;
 var mode=h==='#presentador'?'pres':(h==='#guio'?'guio':(window.innerWidth>=900?'escena':'lectura'));
 var TITOL=document.title;
@@ -791,9 +856,13 @@ function reinicia(){var d=D[i];$$('.vist,.provat,.obert',d).forEach(function(e){
 function totes(d){passos(d).forEach(function(p){p.classList.add('vist')});$$('.it',d).forEach(function(e){e.classList.add('vist')});sync(d)}
 function ves(n){
   if(n<0||n>=D.length)return;
-  D[i].classList.remove('actual');i=n;D[i].classList.add('actual');
-  try{history.replaceState(null,'','#d'+(i+1))}catch(e){}
-  vida(D[i]);pinta();envia();
+  var a=D[i],b=D[n];
+  function fes(){a.classList.remove('actual');i=n;b.classList.add('actual');
+    try{history.replaceState(null,'','#d'+(i+1))}catch(e){}
+    vida(D[i]);pinta();envia()}
+  /* 30-11 · d'una pantalla a un exemple seu (o a l'inrevés): la transició lliga les peces que porten el mateix nom */
+  if(mode==='escena'&&!calma&&document.startViewTransition&&a!==b&&a.hasAttribute('data-ex')&&b.hasAttribute('data-ex'))document.startViewTransition(fes);
+  else fes();
 }
 function toca(el){
   var d=el.closest('.d');
@@ -815,17 +884,35 @@ function pintaTemps(){
   $$('.crono').forEach(function(c){var m=+c.closest('.d').getAttribute('data-min')||3;$('b',c).textContent=(T.run||T.queda>0)?mmss(T.queda):m+':00';c.classList.toggle('fi',fi)});
 }
 
+/* ───── l'hora prevista de cada pantalla (30-11-2026): body[data-horari] = {"secció": "17.04", "secció#k": "…", fi: "…"};
+   les pantalles del mig es reparteixen el temps entre una hora i la següent. Les ➕ (data-extra) no en porten ───── */
+function aMin(s){var m=/^(\d{1,2})[.:](\d\d)$/.exec(String(s||''));return m?+m[1]*60+ +m[2]:null}
+function deMin(x){x=Math.round(x);return Math.floor(x/60)+'.'+('0'+x%60).slice(-2)}
+(function(){
+  var H=null;try{H=JSON.parse(document.body.getAttribute('data-horari')||'null')}catch(e){}
+  if(!H)return;
+  var L=D.filter(function(d){return !d.hasAttribute('data-extra')}),A=[],cnt={};
+  L.forEach(function(d,j){var s=d.getAttribute('data-sec')||'';cnt[s]=(cnt[s]||0)+1;var t=aMin(H[s+'#'+cnt[s]]);if(t==null&&cnt[s]===1)t=aMin(H[s]);if(t!=null)A.push([j,t])});
+  if(aMin(H.fi)!=null)A.push([L.length,aMin(H.fi)]);
+  if(!A.length)return;
+  L.forEach(function(d,j){var a=null,b=null;A.forEach(function(p){if(p[0]<=j)a=p;else if(!b)b=p});
+    d.setAttribute('data-h',deMin(!a?A[0][1]:(!b?a[1]:a[1]+(j-a[0])*(b[1]-a[1])/(b[0]-a[0]))))});
+})();
+function prevista(n){return D[n]&&D[n].getAttribute('data-h')||''}
+function tard(p){var t=aMin(p),n=new Date();return t!=null&&n.getHours()*60+n.getMinutes()-t>=5}
+function pintaPrev(e,n){var p=prevista(n);e.textContent=p?'≈ '+p:'';e.classList.toggle('tard',!!p&&tard(p))}
+
 /* ───── el marc de l'escena: seccions, tema, punts, hora ───── */
 function fesCrom(){
   crom=document.createElement('div');crom.id='crom';
   var secs=[],vist={};
   D.forEach(function(d,k){var s=d.getAttribute('data-sec');if(s&&!(s in vist)){vist[s]=1;secs.push({s:s,k:k,x:d.hasAttribute('data-extra')})}});
   crom.innerHTML='<div class="dalt"><span class="nom"></span><span class="secs">'+secs.map(function(o){return '<a data-k="'+o.k+'"'+(o.x?' class="extra"':'')+'><span>'+o.s+'</span></a>'}).join('')+'</span><span class="tema"></span></div>'+
-    '<div class="baix"><span class="punts"></span><span class="queda"></span><span class="esp"></span><span class="temps"></span><span class="hora"></span><span class="num"></span><button data-c="ant" title="Atrás (←)">‹</button><button data-c="seg" title="Siguiente (→)">›</button></div>';
+    '<div class="baix"><span class="punts"></span><span class="queda"></span><span class="esp"></span><span class="temps"></span><span class="prev" title="Hora prevista de esta pantalla"></span><span class="hora"></span><span class="num"></span><button data-c="ant" title="Atrás (←)">‹</button><button data-c="seg" title="Siguiente (→)">›</button></div>';
   document.body.appendChild(crom);
   $('.nom',crom).textContent=document.body.getAttribute('data-nom')||'';
   crom.addEventListener('click',function(e){var a=e.target.closest('a[data-k]'),b=e.target.closest('button');if(a)ves(+a.getAttribute('data-k'));else if(b)(b.getAttribute('data-c')==='seg'?seg:ant)()});
-  setInterval(function(){$('.hora',crom).textContent=hora()},15000);
+  setInterval(function(){$('.hora',crom).textContent=hora();pintaPrev($('.prev',crom),i)},15000);
 }
 function pinta(){
   if(mode!=='escena'||!crom)return;
@@ -836,7 +923,7 @@ function pinta(){
   $('.punts',crom).textContent=ps.map(function(p,k){return k<fets?'●':'○'}).join('');
   $('.queda',crom).textContent=ps.length&&fets<ps.length?(ps.length-fets)+' por destapar':'';
   $('.num',crom).textContent=(i+1)+' / '+D.length;
-  $('.hora',crom).textContent=hora();
+  $('.hora',crom).textContent=hora();pintaPrev($('.prev',crom),i);
 }
 
 /* ───── la finestra del docent ───── */
@@ -850,7 +937,7 @@ function llistaPassos(d,vist){
 }
 function modePres(){
   var c=document.createElement('div');c.className='pr';document.body.appendChild(c);
-  c.innerHTML='<header><b class="h"></b><span class="t"></span><span class="e"></span><span class="n"></span></header><div class="dos"><section class="ara-d"></section><aside class="despres"></aside></div>'+
+  c.innerHTML='<header><span class="pv" title="Hora prevista de esta pantalla"></span><b class="h"></b><span class="t"></span><span class="e"></span><span class="n"></span></header><div class="dos"><section class="ara-d"></section><aside class="despres"></aside></div>'+
     '<footer><button data-c="ant">←</button><button data-c="seg">Siguiente →</button><span>Esta ventana es solo para ti. Las flechas mueven la pantalla proyectada. T = cuenta atrás.</span></footer>';
   function cmd(x){if(window.opener)window.opener.postMessage({escena:1,cmd:x},'*')}
   c.addEventListener('click',function(e){var b=e.target.closest('button');if(b)cmd(b.getAttribute('data-c'))});
@@ -859,7 +946,7 @@ function modePres(){
     var s=e.data;if(!s||!s.escena||s.cmd)return;var d=D[s.i],n=D[s.i+1];
     $('.ara-d',c).innerHTML='<p class="k">'+(d.getAttribute('data-sec')||'')+'</p><h1>'+titol(d)+'</h1><div class="g">'+guioDe(d)+'</div>'+llistaPassos(d,s.vist);
     $('.despres',c).innerHTML=n?'<p class="k">Después</p><h2>'+titol(n)+'</h2><div>'+guioDe(n)+'</div>':'<p class="k">Fin</p>';
-    $('.n',c).textContent=(s.i+1)+' / '+D.length;
+    $('.n',c).textContent=(s.i+1)+' / '+D.length;pintaPrev($('.pv',c),s.i);
     var t=$('.t',c);t.textContent=(s.run||s.queda>0)?'⏱ '+mmss(s.queda):'';t.classList.toggle('fi',!s.run&&s.queda<=0);
   });
   setInterval(function(){$('.h',c).textContent=hora()},1000);$('.h',c).textContent=hora();
@@ -868,7 +955,7 @@ function modePres(){
 function modeGuio(){
   var c=document.createElement('div');c.id='guio';document.body.appendChild(c);
   c.innerHTML='<h1>'+TITOL+'</h1><p class="ajuda">El guion para tu móvil: qué preguntar en cada pantalla y la respuesta. La clase no lo ve.</p>'+
-    D.map(function(d,k){return '<div class="gd"><p class="k">'+(k+1)+' · '+(d.getAttribute('data-sec')||'')+(d.getAttribute('data-min')?' · '+d.getAttribute('data-min')+' min':'')+'</p><h2>'+titol(d)+'</h2>'+guioDe(d)+llistaPassos(d)+'</div>'}).join('');
+    D.map(function(d,k){return '<div class="gd"><p class="k">'+(k+1)+' · '+(d.getAttribute('data-sec')||'')+(d.getAttribute('data-min')?' · '+d.getAttribute('data-min')+' min':'')+(d.getAttribute('data-h')?' · ≈ '+d.getAttribute('data-h'):'')+'</p><h2>'+titol(d)+'</h2>'+guioDe(d)+llistaPassos(d)+'</div>'}).join('');
 }
 
 /* ───── mode lectura ───── */
@@ -887,7 +974,7 @@ function canvia(m){location.hash='';mode=m;document.body.className=m;if(m==='esc
 /* ───── comprovació de maqueta: res no pot sobrar amb tot destapat (la crida munta.py comprova) ───── */
 window.escena={
   comprova:function(){
-    var mal=[];
+    var mal=[];calma=true;
     D.forEach(function(d,k){
       var abans=$$('.vist',d);ves(k);totes(d);
       [d,$('.cos',d),$('.txt',d),$('.visual',d)].forEach(function(e){
@@ -895,7 +982,7 @@ window.escena={
       });
       $$('.vist',d).forEach(function(e){if(abans.indexOf(e)<0)e.classList.remove('vist')});$$('.provat',d).forEach(function(e){e.classList.remove('provat')});sync(d);
     });
-    ves(0);return mal;
+    ves(0);calma=false;return mal;
   },
   ves:function(n){ves(n-1)},totes:function(){totes(D[i])},n:function(){return D.length}
 };
