@@ -1,0 +1,2249 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>¿Cómo se hacía? · animado</title>
+<style>
+:root{--bg:#f7f7f5;--fg:#1f2328;--mut:#5b6270;--line:#d5d8de;--card:#fff;--acc:#1a73e8;--ok:#188038;--warn:#a15c00;--warnbg:#fff4e0}
+@media(prefers-color-scheme:dark){:root{--bg:#17181b;--fg:#e8e9eb;--mut:#a0a5ae;--line:#33363c;--card:#202226;--acc:#8ab4f8;--ok:#7fd18d;--warn:#f0b35a;--warnbg:#2c2417}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,"Segoe UI",Arial,sans-serif;padding:16px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:1.25rem;margin:0 0 2px}
+.sub{color:var(--mut);margin:0 0 12px;font-size:.9rem}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button{padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;cursor:pointer;font:inherit}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.main>*{min-width:0}
+@media(max-width:940px){.main{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:941px){.main>div:first-child{position:sticky;top:8px}}
+#cap{min-height:2.7em;font-weight:600;color:var(--acc);margin:0 0 8px}
+#play{position:relative}
+.stage{position:relative;background:#fff;color:#202124;border:1px solid #c7c9cc;border-radius:8px;font:12px Arial,Helvetica,sans-serif;overflow:hidden}
+.ttlbar{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border-bottom:1px solid #eceff1;background:#fff}
+.ico{width:18px;height:22px;background:#0f9d58;border-radius:3px;flex:none;position:relative}
+.ico::after{content:"";position:absolute;left:4px;top:8px;width:10px;height:9px;border:1.5px solid #fff;border-radius:1px}
+#file{font-size:14px;padding:2px 6px;border-radius:3px;white-space:nowrap}
+#file.ed{outline:2px solid #1a73e8;background:#e8f0fe}
+#file.sa{background:#a8c7fa}
+.cloud{color:#80868b;font-size:11px}
+.mbar{display:flex;gap:2px;padding:0 6px;height:26px;align-items:center;background:#fff;border-bottom:1px solid #eceff1}
+.mbar span{padding:3px 8px;border-radius:4px;font-size:12.5px}
+.mbar span.on{background:#e8f0fe}
+.tool{display:flex;gap:14px;align-items:center;height:30px;padding:0 12px;background:#f1f4f9;border-bottom:1px solid #dadce0;color:#444;font-size:13px}
+.tool b{font-weight:700}
+.fbar{display:flex;align-items:center;gap:8px;height:28px;min-width:0;padding:0 8px;border-bottom:1px solid #dadce0;background:#fff}
+.nb{min-width:96px;border:1px solid #dadce0;border-radius:3px;padding:2px 8px;font-weight:600;background:#fff}
+.nb.flash{outline:3px solid #e8710a;background:#fff4e0}
+.nb.ed{outline:2px solid #1a73e8}
+.fx{color:#80868b;font-style:italic;font-family:Georgia,serif}
+.fv{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scroll{overflow-x:auto;overflow-y:hidden}
+.inner{position:relative;display:inline-block;min-width:100%}
+table.sh{border-collapse:collapse;table-layout:fixed;background:#fff}
+.sh th{background:#f8f9fa;border:1px solid #dadce0;font-weight:400;color:#5f6368;font-size:11px;height:22px;padding:0;text-align:center;overflow:hidden}
+.sh thead th{height:21px}
+.sh th.hs{background:#e8eaed;color:#202124}
+.sh th.hf{background:#a8c7fa;color:#041e49}
+.sh td{border:1px solid #e1e3e6;padding:0 4px;height:22px;overflow:hidden;white-space:nowrap;text-overflow:clip;vertical-align:middle;line-height:1.15}
+.sh td.n{text-align:right}
+.sh td.b{font-weight:700}
+.sh td.hd{background:#e7e6e6;font-weight:700;white-space:normal}
+.sh td.y{background:#fff2cc}
+.sh td.sel{background:rgba(26,115,232,.14)}
+.sh td.y.sel{background:#e6dcb5}
+.sh td.ttl{font-weight:700;font-size:14px}
+.sh td.wr{white-space:normal;vertical-align:top}
+.sh td.er{color:#c5221f}
+.sh td.dd{position:relative;padding-right:20px}
+.sh td.dd::after{content:"▾";position:absolute;right:5px;top:50%;transform:translateY(-50%);color:#80868b;font-size:11px}
+.sh td.ed{background:#fff;outline:2px solid #1a73e8;outline-offset:-2px;overflow:visible}
+.sh td.ed::after{content:"";display:inline-block;width:1px;height:14px;background:#202124;vertical-align:middle;margin-left:1px;animation:bl 1s steps(1) infinite}
+.sh td.dd.ed::after{position:static;transform:none;background:#202124;color:transparent}
+@keyframes bl{50%{opacity:0}}
+.sh tr.gap th,.sh tr.gap td{height:14px;font-size:10px;color:#9aa0a6;background:#fafafa;text-align:center;line-height:1}
+.ov{position:absolute;pointer-events:none;border:2px solid #1a73e8;z-index:3}
+.ov.pv{border-style:dashed}
+.ov.mq{border:2px dashed #188038}
+.ov.ring{border:3px solid #e8710a;border-radius:4px;box-shadow:0 0 0 3px rgba(232,113,10,.25)}
+.ov.rf{border-width:2px;background:rgba(0,0,0,.04)}
+.hnd{position:absolute;width:8px;height:8px;background:#1a73e8;border:1px solid #fff;z-index:4;pointer-events:none}
+.tbar{display:flex;align-items:flex-end;gap:2px;padding:4px 6px 0;background:#f1f3f4;border-top:1px solid #dadce0;overflow-x:auto;min-height:32px}
+.tbar .tab{padding:6px 9px;font-size:11.5px;background:#e8eaed;border-radius:4px 4px 0 0;white-space:nowrap;border-bottom:3px solid transparent;color:#444}
+.tbar .tab.act{background:#fff;font-weight:700;color:#188038}
+.tbar .plus{padding:2px 9px 5px;font-size:16px;color:#444;border-radius:4px}
+.tbar .tab.ed::after{content:"";display:inline-block;width:1px;height:13px;background:#202124;vertical-align:middle;animation:bl 1s steps(1) infinite}
+.status{display:flex;justify-content:flex-end;align-items:center;height:30px;padding:0 8px;border-top:1px solid #dadce0;background:#f8f9fa;position:relative}
+.sum{border:1px solid #cfd3d7;background:#e6f4ea;color:#137333;border-radius:4px;padding:3px 10px;font-weight:600;min-width:120px;text-align:center}
+.sum.off{visibility:hidden}
+.menu,.sub,.pick,.pal{position:absolute;background:#fff;border:1px solid #cfd3d7;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.25);padding:6px 0;z-index:9;display:none;min-width:150px;font-size:12.5px}
+.menu div,.sub div,.pick div{padding:5px 16px;white-space:nowrap}
+.menu div.on,.sub div.on,.pick div.on{background:#e8f0fe}
+.menu div.off,.sub div.off{color:#aaa}
+.menu small{display:block;padding:2px 16px;color:#80868b;font-size:10px}
+.pal{padding:8px;width:150px;flex-wrap:wrap;gap:6px}
+.pal i{display:inline-block;width:22px;height:22px;border-radius:50%;margin:2px}
+.pal i.on{outline:3px solid #e8710a}
+.dlg{position:absolute;left:50%;top:20%;transform:translateX(-50%);background:#fff;border:1px solid #cfd3d7;border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.35);padding:16px 18px;z-index:9;display:none;width:340px;font-size:13px}
+.dlg h4{margin:0 0 10px;font-size:14px}
+.dlg .r{margin:6px 0;padding:4px 6px;border-radius:4px}
+.dlg .r.on{background:#e8f0fe}
+.dlg .bt{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.dlg .bt span{padding:5px 14px;border-radius:4px;border:1px solid #cfd3d7}
+.dlg .bt span.p{background:#1a73e8;color:#fff;border-color:#1a73e8}
+.dlg .bt span.on{outline:3px solid #e8710a}
+.dlg input{border:1px solid #1a73e8;border-radius:3px;padding:3px 6px;width:100%;font:inherit}
+.pop{position:absolute;right:8px;bottom:34px;background:#fff;border:1px solid #cfd3d7;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.22);padding:6px 0;z-index:9;display:none;min-width:190px}
+.pop div{padding:4px 14px;display:flex;justify-content:space-between;gap:20px}
+.err{position:absolute;z-index:8;background:#fff;border:2px solid #d93025;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.25);padding:8px 10px;width:260px;display:none;color:#202124;font-size:12px}
+.err b{color:#d93025}
+#chip{position:absolute;right:10px;top:46px;background:#202124;color:#fff;padding:3px 12px;border-radius:6px;font-weight:700;z-index:20;opacity:0;transition:opacity .15s;font-size:13px}
+#chip.on{opacity:1}
+#cur{position:absolute;left:0;top:0;width:0;height:0;z-index:30;pointer-events:none}
+#cur svg{position:absolute;display:none}
+#ghost{position:absolute;left:0;top:0;display:none;border:2px solid #1a73e8;background:rgba(232,240,254,.85);white-space:nowrap;padding:2px 4px;font-weight:700;font-size:13px;color:#202124;transform:translateX(-50%)}
+#cur[data-k=hand] .k-hand,#cur[data-k=hres] .k-hres{display:block}
+#cur .k-hand{left:-11px;top:-3px}
+#cur .k-hres{left:-11px;top:-8px}
+#cur[data-k=arrow] .k-arrow,#cur[data-k=cross] .k-cross{display:block}
+#cur .k-arrow{left:0;top:0}
+#cur .k-cross{left:-9px;top:-9px}
+.rip{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #e8710a;z-index:29;pointer-events:none;animation:rp .45s ease-out forwards}
+.rip.r{border-color:#a142f4}
+@keyframes rp{from{transform:scale(.2);opacity:1}to{transform:scale(1.15);opacity:0}}
+.ans{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.ans h4{margin:0 0 6px;font-size:.85rem;color:var(--mut);font-weight:600}
+.ans .row{display:flex;gap:8px;align-items:flex-start;margin:4px 0;font-size:.88rem}
+.ans .row span{flex:0 0 44%}
+.ans .box{flex:1;min-height:26px;background:#fff2cc;color:#202124;border:1px solid #c9b76a;padding:3px 8px;border-radius:3px;font:12.5px Arial,sans-serif}
+.ans .box.ed::after{content:"";display:inline-block;width:1px;height:14px;background:#202124;vertical-align:middle;animation:bl 1s steps(1) infinite}
+.ext{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.xc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.85rem;min-height:92px}
+.xc h4{margin:0 0 6px;font-size:.82rem;color:var(--mut);font-weight:600}
+.xc .f{display:flex;align-items:center;gap:6px;padding:2px 0}
+.xc .fi{width:14px;height:12px;background:#9aa0a6;border-radius:2px}
+.xc .sh2{width:12px;height:15px;background:#0f9d58;border-radius:2px}
+.xc .btn{display:inline-block;margin-top:8px;padding:5px 14px;border-radius:4px;background:#1a73e8;color:#fff;font-weight:600}
+.xc .btn.done{background:#188038}
+.xc .btn.on{outline:3px solid #e8710a}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:10px}
+.player{display:flex;gap:8px;align-items:center}
+.player button{width:46px;height:46px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:50%;cursor:pointer}
+.player button.pri{width:56px;height:56px;background:var(--acc);border-color:var(--acc);color:#fff}
+.player button:disabled{opacity:.4;cursor:default}
+.pos{color:var(--mut);font-size:.9rem;min-width:7.5em}
+.speed{display:flex;gap:0;margin-left:auto}
+.speed button{padding:6px 12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:.9rem;cursor:pointer;margin-left:-1px}
+.speed button:first-child{border-radius:8px 0 0 8px;margin-left:0}.speed button:last-child{border-radius:0 8px 8px 0}
+.speed button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600;position:relative}
+.note{color:var(--mut);font-size:.8rem;margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card h2{font-size:1rem;margin:0 0 4px}
+.card .intro{color:var(--mut);font-size:.88rem;margin:0 0 8px}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:7px 8px 7px 38px;border-radius:8px;cursor:pointer;border:1px solid transparent;font-size:.92rem}
+ol.steps li::before{content:counter(s);position:absolute;left:8px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--fg);font-weight:700;font-size:.8rem;text-align:center;line-height:22px}
+ol.steps li:hover{background:rgba(26,115,232,.07)}
+ol.steps li.act{background:rgba(26,115,232,.1);border-color:var(--acc)}
+ol.steps li.act::before{background:var(--acc);color:#fff}
+ol.steps li.done::before{background:var(--ok);color:#fff}
+ol.steps .tip{display:none;margin-top:6px;background:var(--warnbg);color:var(--warn);border-radius:6px;padding:6px 9px;font-size:.84rem}
+ol.steps li.act .tip{display:block}
+.chk{margin-top:10px;border-top:1px solid var(--line);padding-top:8px;font-size:.9rem}
+.chk.ok{color:var(--ok)}
+.chk .fin{display:none;margin-top:4px;font-weight:600}
+.chk.ok .fin{display:block}
+/* ---- formato de celdas (lección 4): se suma, no cambia lo anterior ---- */
+.sh td.ac{text-align:center}
+.sh td.al{text-align:left}
+.sh td.cs.sel{background-image:linear-gradient(rgba(26,115,232,.16),rgba(26,115,232,.16))}
+.sh td.fz,.sh th.fz{border-bottom:3px solid #8a8f98}
+.tool.tb{gap:2px;padding:0 6px;overflow-x:auto;white-space:nowrap}
+.tb .sep{width:1px;height:18px;background:#cfd3d7;margin:0 4px;flex:none}
+.tb .tbb{display:inline-flex;align-items:center;justify-content:center;gap:2px;min-width:28px;height:24px;padding:0 4px;border-radius:4px;color:#444;position:relative;flex:none}
+.tb .tbb svg{width:16px;height:16px}
+.tb .tbb.wide{min-width:84px;justify-content:space-between;border:1px solid #dadce0;background:#fff;padding:0 6px}
+.tb .tbb small{font-size:11px;color:#444}
+.tb .tbb.on{background:#d3e3fd}
+.tb .tbb.press{background:#c2d7f7;outline:3px solid #e8710a;outline-offset:-1px;z-index:2}
+.tb .tbb .ac{font-size:14px;line-height:1;border-bottom:0}
+.tb .tbb .bar{position:absolute;left:7px;right:7px;bottom:1px;height:3px;background:#000;border:1px solid #cfd3d7;border-radius:1px}
+.tb .tbb svg+.bar{background:#fff}
+.menu div .ar,.sub div .ar{float:right;margin-left:24px;color:#80868b}
+.fv.flash{outline:3px solid #e8710a;background:#fff4e0}
+.tbtip{position:absolute;z-index:25;background:#3c4043;color:#fff;font-size:11px;padding:3px 8px;border-radius:4px;display:none;white-space:nowrap;pointer-events:none}
+.pal i{border:1px solid rgba(0,0,0,.18)}
+.dlg .lst{border:1px solid #cfd3d7;border-radius:4px;margin:6px 0;padding:2px}
+.dlg .sw i{display:inline-block;width:56px;height:34px;border-radius:4px;margin:4px 8px 4px 0;border:1px solid #cfd3d7}
+.dlg .sw i.on{outline:3px solid #e8710a}
+code{background:rgba(127,127,127,.15);padding:0 4px;border-radius:3px}
+
+body{padding:10px}
+.tabs{display:none}
+.main{gap:12px}
+#side h2{font-size:1rem}
+.sub{color:inherit;margin:0}
+kbd{font:inherit;font-size:.86em;background:var(--card);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;
+  padding:0 4px;white-space:nowrap}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="main">
+  <div>
+    <p id="cap">&nbsp;</p>
+    <div id="play">
+    <div class="stage" id="stage">
+      <div class="ttlbar"><span class="ico"></span><span id="file">Hoja</span><span class="cloud">☁ Guardado en Drive</span></div>
+      <div class="mbar" id="mbar"><span>Archivo</span><span>Editar</span><span>Ver</span><span>Insertar</span><span>Formato</span><span>Datos</span><span>Herramientas</span><span>Extensiones</span><span>Ayuda</span></div>
+      <div class="tool tb" id="tool"><span class="tbb" data-tb="paint"><svg viewBox="0 0 16 16"><rect x="2" y="2.5" width="9.5" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11.5 4.5H14v4H8v2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="6.8" y="10.5" width="2.4" height="3.6" fill="currentColor"/></svg></span><span class="tbb" data-tb="eur"><b>€</b></span><span class="tbb" data-tb="pct"><b>%</b></span><span class="tbb" data-tb="decm"><small>←.0</small></span><span class="tbb" data-tb="decp"><small>.00→</small></span><span class="tbb" data-tb="more"><small>123▾</small></span><span class="sep"></span><span class="tbb wide" data-tb="font"><span id="tbfont">Arial</span><small>▾</small></span><span class="tbb" data-tb="size"><span id="tbsize">10</span><small>▾</small></span><span class="sep"></span><span class="tbb" data-tb="bold"><b>B</b></span><span class="tbb" data-tb="ital"><i>I</i></span><span class="tbb" data-tb="fcol"><b class="ac">A</b><i class="bar"></i></span><span class="tbb" data-tb="fill"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l4.5-4.5 4.5 4.5-4.5 4.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M13.5 10c1.2 1.6 1.2 2.6 0 3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><i class="bar"></i></span><span class="tbb" data-tb="border"><svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="1" stroke-dasharray="1.6 1.6"/></svg></span><span class="tbb" data-tb="merge"><svg viewBox="0 0 16 16"><rect x="1.8" y="3" width="12.4" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 8h7M4.5 8l2-2M4.5 8l2 2M11.5 8l-2-2M11.5 8l-2 2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span><span class="tbb" data-tb="halign"><svg viewBox="0 0 16 16"><path d="M2 3.5h12M2 6.8h8M2 10.2h12M2 13.5h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="tbb" data-tb="valign"><svg viewBox="0 0 16 16"><path d="M2 2.5h12M2 13.5h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><rect x="5" y="5.5" width="6" height="5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><span class="tbb" data-tb="wrap"><svg viewBox="0 0 16 16"><path d="M2 4h12M2 8h9.5a2.3 2.3 0 0 1 0 4.6H8M2 12.6h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M9.6 10.6L7.8 12.6l1.8 2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="fbar"><span class="nb" id="nb">A1</span><span class="fx">fx</span><span class="fv" id="fv"></span></div>
+      <div class="scroll" id="scroll"><div class="inner" id="inner"></div></div>
+      <div class="tbar" id="tbar"></div>
+      <div class="status"><span class="sum off" id="sum">Suma: 0</span></div>
+      <div class="pop" id="pop"></div>
+      <div class="menu" id="menu"></div>
+      <div class="sub" id="sub"></div>
+      <div class="pick" id="pick"></div>
+      <div class="pal" id="pal"></div>
+      <div class="err" id="errbox"></div>
+      <div class="dlg" id="dlg"></div>
+    </div>
+    <div id="extbox"></div>
+    <div id="chip"></div>
+    <div id="cur" data-k="arrow">
+      <svg class="k-arrow" width="20" height="24" viewBox="0 0 20 24"><path d="M1 1 V18 L5.5 13.8 L9 21.5 L12 20.2 L8.6 12.8 L14.5 12.8 Z" fill="#fff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <div id="ghost"></div>
+      <svg class="k-hand" width="24" height="26" viewBox="0 0 24 26"><g fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"><rect x="5" y="3" width="3.6" height="12" rx="1.8"/><rect x="9" y="1.5" width="3.6" height="13" rx="1.8"/><rect x="13" y="3" width="3.6" height="12" rx="1.8"/><rect x="17" y="6" width="3.4" height="10" rx="1.7"/><path d="M4 12 C1.5 11 1 15 4 18 L7 23 H18 C19 20 20.5 18 20.5 15 V13 H5 Z"/></g></svg>
+      <svg class="k-hres" width="24" height="18" viewBox="0 0 24 18"><path d="M2 9H22M6 4.5L2 9L6 13.5M18 4.5L22 9L18 13.5" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 9H22M6 4.5L2 9L6 13.5M18 4.5L22 9L18 13.5" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="k-cross" width="18" height="18" viewBox="0 0 18 18"><path d="M9 1V17M1 9H17" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M9 1V17M1 9H17" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </div>
+    </div>
+    <div id="ansbox"></div>
+    <div class="ctl">
+      <div class="player" role="group" aria-label="Reproductor">
+        <button id="bPrev" aria-label="Tarea anterior" title="Tarea anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button>
+        <button id="bPlay" class="pri" aria-label="Reproducir" title="Reproducir"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+        <button id="bNext" aria-label="Tarea siguiente" title="Tarea siguiente"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 5H18v14h-2.5zM4 5v14l10.5-7z"/></svg></button>
+      </div>
+      <span id="pos" class="pos" aria-live="polite"></span>
+      <div class="speed" role="group" aria-label="Velocidad">
+        <button data-v="0.6" aria-pressed="false">Lenta</button><button data-v="1" aria-pressed="true">Normal</button><button data-v="1.8" aria-pressed="false">Rápida</button>
+      </div>
+    </div>
+    <p class="note">Es un dibujo de la hoja de Google, no la hoja de verdad: sirve para ver dónde se hace cada clic. <b>▶</b> lo repite; un número de la lista repite solo ese paso. Las filas con «⋮» existen, pero aquí no se dibujan, y los menús están resumidos. Con un Mac, donde pone <b>Ctrl</b> usa <b>⌘</b>.</p>
+  </div>
+  <div class="card" id="side"></div>
+</div>
+</div>
+<script>
+(()=>{
+'use strict';
+/* ================= utilidades ================= */
+const $=(s,e=document)=>e.querySelector(s);
+const L=i=>String.fromCharCode(64+i), CI=c=>c.charCodeAt(0)-64;
+const REF=(c,r)=>L(c)+r;
+const parse=r=>{const m=/^([A-Z])(\d+)$/.exec(r);if(!m)throw new Error('ref '+r);return{c:CI(m[1]),r:+m[2]}};
+const BIG=1048576,MAXR=1000,MAXC=26,p2=n=>String(n).padStart(2,'0');
+const range=(a,b)=>{const o=[];for(let i=a;i<=b;i++)o.push(i);return o};
+const clone=x=>JSON.parse(JSON.stringify(x));
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIAS=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
+const fmtNum=n=>String(Math.round(n*1e9)/1e9).replace('.',',');
+const grp=(n,dec)=>{n=Math.round(n*1e9)/1e9;const s=Math.abs(n).toFixed(dec);let [i,d]=s.split('.');i=i.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return(n<0?'-':'')+i+(d?','+d:'')};
+class Cancel{}
+const cv=document.createElement('canvas').getContext('2d');
+const tw=(t,bold,size)=>{cv.font=(bold?'bold ':'')+(size||12)+'px Arial';return cv.measureText(t).width};
+/* rangos «A5:B9» → lista de referencias */
+const rg=s=>{const [a,b]=s.split(':'),A=parse(a),B=parse(b||a),o=[];for(let r=A.r;r<=B.r;r++)for(let c=A.c;c<=B.c;c++)o.push(REF(c,r));return o};
+/* ---- formato (lección 4): fechas, colores, fuentes ---- */
+const D0=25569;                                   // días entre el 30-12-1899 y el 1-1-1970 (una fecha {d} cuenta desde 1970)
+const dateOf=n=>new Date(Math.floor(n-D0)*864e5);
+const fmtDate=n=>{const d=dateOf(n);return p2(d.getUTCDate())+'/'+p2(d.getUTCMonth()+1)+'/'+d.getUTCFullYear()};
+const fmtDateL=n=>{const d=dateOf(n);return DIAS[(d.getUTCDay()+6)%7]+', '+d.getUTCDate()+' de '+MESES[d.getUTCMonth()]+' de '+d.getUTCFullYear()};
+const fmtTime=n=>{const s=Math.round((n-Math.floor(n))*86400);return p2(Math.floor(s/3600))+':'+p2(Math.floor(s%3600/60))+':'+p2(s%60)};
+const PAL=[['negro','#000000'],['gris oscuro 4','#434343'],['gris oscuro 3','#666666'],['gris oscuro 2','#999999'],['gris oscuro 1','#b7b7b7'],['gris','#cccccc'],['gris claro 1','#d9d9d9'],['gris claro 2','#efefef'],['gris claro 3','#f3f3f3'],['blanco','#ffffff'],
+ ['rojo bayas','#980000'],['rojo','#ff0000'],['naranja','#ff9900'],['amarillo','#ffff00'],['verde','#00ff00'],['cian','#00ffff'],['azul cornflower','#4a86e8'],['azul','#0000ff'],['morado','#9900ff'],['magenta','#ff00ff'],
+ ['rojo bayas oscuro 3','#5b0f00'],['rojo oscuro 3','#660000'],['naranja oscuro 3','#783f04'],['amarillo oscuro 3','#7f6000'],['verde oscuro 3','#274e13'],['cian oscuro 3','#0c343d'],['azul cornflower oscuro 3','#1c4587'],['azul oscuro 3','#073763'],['morado oscuro 3','#20124d'],['magenta oscuro 3','#4c1130']];
+const COL=Object.fromEntries(PAL),colHex=n=>COL[n]||n;
+const FONTS=['Arial','Verdana','Times New Roman','Courier New','Georgia','Comic Sans MS','Roboto'],SIZES=[6,7,8,9,10,11,12,14,16,18,24,36];
+const MB=['Archivo','Editar','Ver','Insertar','Formato','Datos','Herramientas','Extensiones','Ayuda'];
+const NUMSUB=['Automático','Texto sin formato','Número','Porcentaje','Científica','Contabilidad','Financiero','Moneda','Moneda (redondeado)','Fecha','Hora','Fecha y hora','Duración','Fecha y hora personalizadas'];
+const BORDERS=['Todos los bordes','Bordes interiores','Bordes horizontales','Bordes verticales','Bordes exteriores','Borde izquierdo','Borde superior','Borde derecho','Borde inferior','Borrar bordes'];
+const TIPS={paint:'Copiar formato',eur:'Formatear como moneda',pct:'Formatear como porcentaje',decm:'Reducir decimales',decp:'Aumentar decimales',more:'Más formatos',font:'Fuente',size:'Tamaño de fuente',bold:'Negrita',ital:'Cursiva',fcol:'Color del texto',fill:'Color de relleno',border:'Bordes',merge:'Combinar celdas',halign:'Alineación horizontal',valign:'Alineación vertical',wrap:'Ajuste de texto'};
+
+/* ================= fórmulas ================= */
+const SHEETRE=/^(?:'([^']+)'|([A-Za-zÀ-ÿ0-9_]+))!/;
+const REFRE=/^(\$?)([A-Z])(\$?)(\d+)/;
+class FErr extends Error{}
+function tokenize(s){
+  const t=[];let i=0;
+  while(i<s.length){
+    const ch=s[i],rest=s.slice(i);let m;
+    if(/\s/.test(ch)){i++;continue}
+    if((m=/^\d+(,\d+)?/.exec(rest))){t.push({k:'n',v:parseFloat(m[0].replace(',','.'))});i+=m[0].length;continue}
+    let sheet=null,off=0;const ms=SHEETRE.exec(rest);
+    if(ms){sheet=ms[1]||ms[2];off=ms[0].length}
+    const r1=REFRE.exec(rest.slice(off));
+    if(r1){
+      let len=off+r1[0].length,b=null;const after=rest.slice(len);
+      if(after[0]===':'){const r2=REFRE.exec(after.slice(1));if(r2){b=r2[2]+r2[4];len+=1+r2[0].length}}
+      t.push({k:b?'rg':'ref',sheet,a:r1[2]+r1[4],b});i+=len;continue;
+    }
+    if((m=/^[A-Za-z]+/.exec(rest))){t.push({k:'fn',v:m[0].toUpperCase()});i+=m[0].length;continue}
+    if('+-*/^%()'.includes(ch)){t.push({k:ch});i++;continue}
+    throw new FErr('#ERROR!');
+  }
+  return t;
+}
+function numOf(m,tb,ref,depth=0){
+  const v=tb.cells[ref];
+  if(typeof v==='number')return v;
+  if(v&&v.n!==undefined)return v.n;
+  if(v&&v.f){try{return evalF(m,tb,v.f,depth+1)}catch(e){if(e instanceof FErr)return null;throw e}}
+  return null;
+}
+function evalF(m,t,f,depth){
+  if(depth>30)throw new FErr('#ERROR!');
+  const toks=tokenize(f.slice(1));let p=0;
+  const peek=()=>toks[p],eat=k=>{if(!toks[p]||toks[p].k!==k)throw new FErr('#ERROR!');return toks[p++]};
+  const tabOf=name=>{if(!name)return t;const x=m.tabs.find(z=>z.name===name);if(!x)throw new FErr('#REF!');return x};
+  const cellNum=(tb,ref)=>{const v=tb.cells[ref];if(v===undefined||v==='')return 0;const n=numOf(m,tb,ref,depth+1);if(n===null)throw new FErr('#VALUE!');return n};
+  function primary(){
+    const tk=peek();if(!tk)throw new FErr('#ERROR!');
+    if(tk.k==='n'){p++;return tk.v}
+    if(tk.k==='ref'){p++;return cellNum(tabOf(tk.sheet),tk.a)}
+    if(tk.k==='('){p++;const v=addsub();eat(')');return v}
+    if(tk.k==='fn'){
+      p++;eat('(');const a=peek();let arr=[];
+      if(a&&a.k==='rg'){
+        p++;const tb=tabOf(a.sheet),A=parse(a.a),B=parse(a.b);
+        for(let r=A.r;r<=B.r;r++)for(let c=A.c;c<=B.c;c++){
+          const ref=REF(c,r),v=tb.cells[ref];if(v===undefined||v==='')continue;
+          const n=numOf(m,tb,ref,depth+1);
+          if(n===null){if(typeof v==='string')continue;throw new FErr('#VALUE!')}
+          arr.push(n);
+        }
+      }else arr=[addsub()];
+      eat(')');
+      if(tk.v==='SUMA'||tk.v==='SUM')return arr.reduce((x,y)=>x+y,0);
+      throw new FErr('#ERROR!');
+    }
+    if(tk.k==='-'){p++;return -postfix()}
+    if(tk.k==='+'){p++;return postfix()}
+    throw new FErr('#ERROR!');
+  }
+  function postfix(){let v=primary();while(peek()&&peek().k==='%'){p++;v=v/100}return v}
+  function pow(){let v=postfix();while(peek()&&peek().k==='^'){p++;v=Math.pow(v,postfix())}return v}
+  function muldiv(){let v=pow();while(peek()&&(peek().k==='*'||peek().k==='/')){const k=toks[p++].k;const w=pow();if(k==='*')v*=w;else{if(w===0)throw new FErr('#DIV/0!');v/=w}}return v}
+  function addsub(){let v=muldiv();while(peek()&&(peek().k==='+'||peek().k==='-')){const k=toks[p++].k;const w=muldiv();v=k==='+'?v+w:v-w}return v}
+  const r=addsub();if(p<toks.length)throw new FErr('#ERROR!');
+  return Math.round(r*1e9)/1e9;
+}
+function fErr(m,tb,ref){try{evalF(m,tb,tb.cells[ref].f,0);return null}catch(e){if(e instanceof FErr)return e.message;throw e}}
+/* adaptar una fórmula al copiarla: cambian solo las partes SIN $ */
+const ANYREF=/((?:'[^']+'|[A-Za-zÀ-ÿ0-9_]+)!)?(\$?)([A-Z])(\$?)(\d+)/g;
+function shiftF(f,dr,dc){
+  return f.replace(ANYREF,(all,sh,ac,col,ar,row)=>{
+    let c=CI(col),r=+row;
+    if(!ac)c+=dc;if(!ar)r+=dr;
+    if(c<1||r<1)return(sh||'')+'#REF!';
+    return(sh||'')+ac+L(c)+ar+r;
+  });
+}
+/* F4: cambia la referencia que hay justo al final del texto */
+function f4(text){
+  const m=/((?:'[^']+'|[A-Za-zÀ-ÿ0-9_]+)!)?(\$?)([A-Z])(\$?)(\d+)$/.exec(text);
+  if(!m)return text;
+  const ac=!!m[2],ar=!!m[4];
+  let nc,nr;                                   // H2 → $H$2 → H$2 → $H2 → H2
+  if(!ac&&!ar){nc=1;nr=1}else if(ac&&ar){nc=0;nr=1}else if(!ac&&ar){nc=1;nr=0}else{nc=0;nr=0}
+  return text.slice(0,m.index)+(m[1]||'')+(nc?'$':'')+m[3]+(nr?'$':'')+m[5];
+}
+
+/* ================= qué entiende la hoja al escribir ================= */
+function interpret(t){
+  if(t==='')return undefined;
+  if(t[0]==="'")return t.slice(1);
+  if(t[0]==='=')return{f:t};
+  if(/^-?\d+(,\d+)?$/.test(t))return parseFloat(t.replace(',','.'));
+  if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t))return{n:parseFloat(t.replace(/\./g,'').replace(',','.')),show:t};
+  let x=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(t);
+  if(x){const d=+x[1],mo=+x[2],y=+x[3];const dt=new Date(Date.UTC(y,mo-1,d));if(dt.getUTCFullYear()===y&&dt.getUTCMonth()===mo-1&&dt.getUTCDate()===d)return{d:dt.getTime()/864e5}}
+  return t;
+}
+const flag=(t,ref)=>t.sty[ref]||{};
+/* formato de número nuevo (lección 4): fl.nf = num | eur | pct | date | datel | time | text, fl.dec = decimales */
+function dispNF(m,tb,ref,v,fl){
+  if(typeof v==='string')return v;
+  let n;
+  if(typeof v==='number')n=v;
+  else if(v.n!==undefined)n=v.n;
+  else if(v.d!==undefined)n=v.d+D0;
+  else if(v.f){const e=fErr(m,tb,ref);if(e)return e;n=numOf(m,tb,ref)}
+  else return'';
+  if(n===null||n===undefined)return'';
+  const dec=fl.dec!==undefined?fl.dec:2;
+  switch(fl.nf){
+    case'num':return grp(n,dec);
+    case'eur':return grp(n,dec)+' €';
+    case'pct':return grp(n*100,dec)+'%';
+    case'date':return fmtDate(n);
+    case'datel':return fmtDateL(n);
+    case'time':return fmtTime(n);
+    default:return fmtNum(n);
+  }
+}
+function disp(m,tb,ref){
+  const v=tb.cells[ref];if(v===undefined||v==='')return'';
+  const fl=flag(tb,ref);
+  if(fl.nf)return dispNF(m,tb,ref,v,fl);
+  const nf=n=>fl.p?Math.round(n*100)+'%':fl.e?grp(n,2):fl.i?grp(n,0):fmtNum(n);
+  if(typeof v==='number')return nf(v);
+  if(typeof v==='string')return v;
+  if(v.n!==undefined)return (fl.e||fl.i||fl.p)?nf(v.n):(v.show!==undefined?v.show:fmtNum(v.n));
+  if(v.f){const e=fErr(m,tb,ref);return e?e:nf(numOf(m,tb,ref))}
+  if(v.d!==undefined){const d=new Date(v.d*864e5);return p2(d.getUTCDate())+'/'+p2(d.getUTCMonth()+1)+'/'+d.getUTCFullYear()}
+  return'';
+}
+const isRight=(m,tb,ref)=>{const v=tb.cells[ref];if(flag(tb,ref).al)return flag(tb,ref).al==='r';if(flag(tb,ref).r)return true;if(v===undefined||typeof v==='string')return false;if(v.f)return !fErr(m,tb,ref);return true};
+function barText(m,tb,ref){
+  const v=tb.cells[ref];if(v===undefined)return'';
+  if(v.f)return v.f;
+  const fl=flag(tb,ref);
+  if(typeof v==='string'&&tb.ap&&tb.ap[ref])return"'"+v;
+  if(fl.nf&&typeof v!=='string'){            // la barra enseña el valor entero, con el formato de fecha, hora o porcentaje
+    const n=typeof v==='number'?v:(v.n!==undefined?v.n:(v.d!==undefined?v.d+D0:null));
+    if(n!==null){
+      if(fl.nf==='pct')return fmtNum(n*100)+'%';
+      if(fl.nf==='date'||fl.nf==='datel')return fmtDate(n);
+      if(fl.nf==='time')return fmtTime(n);
+      return fmtNum(n);
+    }
+  }
+  if(typeof v==='number')return String(v).replace('.',',');
+  if(v.n!==undefined)return String(v.n).replace('.',',');
+  return disp(m,tb,ref);
+}
+
+/* ================= modelo ================= */
+let M=null;
+const DEFS={};            // nombre de hoja -> fábrica: () => {cells,sty,colW,rowH,nCols,rows,act}
+const tabOfM=m=>m.tabs[m.ti];
+function newModel(sc){
+  const m={file:sc.file,tabs:sc.book.map(n=>{const d=DEFS[n]();return Object.assign({name:n,color:null,sel:[{r1:d.act.r,r2:d.act.r,c1:d.act.c,c2:d.act.c}],act:{...d.act},head:{...d.act}},d)}),
+    ti:sc.book.indexOf(sc.active),clip:null,edit:null,pv:null,rings:[],ans:{},hideHandle:false,tabEdit:null,fileEdit:null,pendingName:null,sc};
+  for(const k of ['cells','sty','colW','rowH','nCols','sel','act','head'])Object.defineProperty(m,k,{get(){return this.tabs[this.ti][k]},set(v){this.tabs[this.ti][k]=v}});
+  return m;
+}
+const inR=(g,r,c)=>r>=g.r1&&r<=g.r2&&c>=g.c1&&c<=g.c2;
+const lastSel=m=>m.sel[m.sel.length-1];
+function selName(m){
+  const g=lastSel(m);
+  if(g.rowFull)return g.r1+':'+g.r2;
+  if(g.colFull)return L(g.c1)+':'+L(g.c2);
+  if(g.r1===g.r2&&g.c1===g.c2)return REF(g.c1,g.r1);
+  return REF(g.c1,g.r1)+':'+REF(g.c2,g.r2);
+}
+function stats(m){
+  const t=tabOfM(m),nums=[];let cnt=0;
+  for(const ref in t.cells){
+    const {r,c}=parse(ref);if(!m.sel.some(g=>inR(g,r,c)))continue;
+    const v=t.cells[ref];if(v===''||v===undefined)continue;
+    cnt++;const n=numOf(m,t,ref);if(n!==null)nums.push(n);
+  }
+  if(!nums.length)return null;
+  const s=nums.reduce((a,b)=>a+b,0);
+  return{suma:s,media:s/nums.length,min:Math.min(...nums),max:Math.max(...nums),recuento:cnt,contar:nums.length};
+}
+const visRows=t=>t.rows(t);
+const visCols=t=>range(1,t.nCols);
+const colWpx=(t,c)=>t.colW[L(c)]||64;
+const has=(t,r,c)=>{const v=t.cells[REF(c,r)];return v!==undefined&&v!==''};
+function selectCell(m,r,c){m.sel=[{r1:r,r2:r,c1:c,c2:c}];m.act={r,c};m.head={r,c}}
+function setCell(m,t,ref,text){
+  const fl=t.sty[ref],nf=fl&&fl.nf;
+  if(t.ap)delete t.ap[ref];
+  if(nf==='text'){if(text==='')delete t.cells[ref];else t.cells[ref]=text;return}      // formato de texto: se queda tal cual
+  if(nf==='pct'&&/^-?\d+(,\d+)?$/.test(text)){t.cells[ref]=Math.round(parseFloat(text.replace(',','.'))*1e9)/1e11;return}   // 3 en una celda de % guarda 3 %
+  const v=interpret(text);
+  if(v===undefined)delete t.cells[ref];else t.cells[ref]=v;
+  if(text[0]==="'"&&typeof v==='string'){(t.ap=t.ap||{})[ref]=1}   // el apóstrofo solo se ve en la barra
+}
+/* operaciones sobre filas y columnas */
+function remap(t,fn){
+  const c2={},s2={};
+  for(const k in t.cells){const p=parse(k),q=fn(p);if(q)c2[REF(q.c,q.r)]=t.cells[k]}
+  for(const k in t.sty){const p=parse(k),q=fn(p);if(q)s2[REF(q.c,q.r)]=t.sty[k]}
+  t.cells=c2;t.sty=s2;
+  if(t.ap){const a2={};for(const k in t.ap){const p=parse(k),q=fn(p);if(q)a2[REF(q.c,q.r)]=1}t.ap=a2}
+}
+function insertRow(t,r){
+  const above={};for(const k in t.sty){const p=parse(k);if(p.r===r-1)above[p.c]=clone(t.sty[k])}
+  remap(t,p=>({c:p.c,r:p.r>=r?p.r+1:p.r}));
+  for(const c in above){const f=above[c];delete f.h;delete f.b;delete f.r;t.sty[REF(+c,r)]=f}
+  const h={};for(const k in t.rowH){const n=+k;h[n>=r?n+1:n]=t.rowH[k]}t.rowH=h;
+}
+function deleteRow(t,r){
+  remap(t,p=>p.r===r?null:{c:p.c,r:p.r>r?p.r-1:p.r});
+  const h={};for(const k in t.rowH){const n=+k;if(n===r)continue;h[n>r?n-1:n]=t.rowH[k]}t.rowH=h;
+}
+function deleteCol(t,c){
+  remap(t,p=>p.c===c?null:{c:p.c>c?p.c-1:p.c,r:p.r});
+  const w={};for(let i=1;i<=t.nCols;i++){if(i===c)continue;w[L(i>c?i-1:i)]=t.colW[L(i)]}
+  t.colW=w;t.nCols--;
+}
+function seriesAt(seeds,k){
+  const last=seeds[seeds.length-1],one=seeds.length===1,prev=seeds[seeds.length-2];
+  if(last&&last.f)return null;                     // se trata aparte (fórmulas)
+  if(typeof last==='number')return last+(one?0:last-prev)*k;
+  if(last&&last.d!==undefined)return{d:last.d+(one?1:last.d-prev.d)*k};
+  if(typeof last==='string'&&one){
+    const lo=last.toLowerCase();
+    for(const list of [MESES,DIAS]){const i=list.indexOf(lo);if(i>=0)return list[(i+k)%list.length]}
+    const x=/^(.*?)(\d+)$/.exec(last);if(x)return x[1]+(+x[2]+k);
+  }
+  return last;
+}
+function fitWidth(m,t,c){
+  let w=0;
+  for(const ref in t.cells){const p=parse(ref);if(p.c!==c)continue;const txt=disp(m,t,ref);const fl=flag(t,ref);w=Math.max(w,tw(txt,!!fl.b||!!fl.h||p.r===1&&!!fl.ttl,fl.ttl?14:12));}
+  return Math.ceil(w)+14;
+}
+
+
+/* ================= operaciones de formato sobre el modelo (las usan los pasos y los estados previos) ================= */
+function selRefs(m){const o=[];for(const g of m.sel)for(let r=g.r1;r<=g.r2;r++)for(let c=g.c1;c<=Math.min(g.c2,m.nCols);c++)o.push(REF(c,r));return o}
+function setSty(t,refs,o){refs.forEach(r=>{const f=Object.assign(t.sty[r]||{},o);for(const k in o)if(o[k]===undefined)delete f[k];if(Object.keys(f).length)t.sty[r]=f;else delete t.sty[r]})}
+function mergeRange(t,rng){
+  const [a,b]=rng.split(':'),A=parse(a),B=parse(b||a);
+  t.merges=(t.merges||[]).filter(g=>!(g.r1<=B.r&&g.r2>=A.r&&g.c1<=B.c&&g.c2>=A.c));
+  t.merges.push({r1:A.r,c1:A.c,r2:B.r,c2:B.c});
+  for(const ref of rg(rng))if(ref!==a)delete t.cells[ref];
+}
+function borderApply(t,rng,kind){
+  const [a,b]=rng.split(':'),A=parse(a),B=parse(b||a);
+  for(let r=A.r;r<=B.r;r++)for(let c=A.c;c<=B.c;c++){
+    const ref=REF(c,r),f=t.sty[ref]=t.sty[ref]||{};let bd=f.bd||'';
+    const add=x=>{if(!bd.includes(x))bd+=x};
+    if(kind==='Todos los bordes')'tblr'.split('').forEach(add);
+    else if(kind==='Bordes exteriores'){if(r===A.r)add('t');if(r===B.r)add('b');if(c===A.c)add('l');if(c===B.c)add('r')}
+    else if(kind==='Borde superior'){if(r===A.r)add('t')}
+    else if(kind==='Borde inferior'){if(r===B.r)add('b')}
+    else if(kind==='Borrar bordes')bd='';
+    if(bd)f.bd=bd;else delete f.bd;
+    if(!Object.keys(f).length)delete t.sty[ref];
+  }
+}
+function clearFmt(t,refs){      // Borrar formato: quita letra, colores, bordes y alineación; en Google NO quita el % de una celda de porcentaje
+  refs.forEach(r=>{const f=t.sty[r];if(!f)return;const k={};if(f.nf==='pct'){k.nf='pct';k.dec=f.dec}if(f.y)k.y=1;if(Object.keys(k).length)t.sty[r]=k;else delete t.sty[r]})}
+function copyFmt(t,srcRng,destRef){
+  const [a,b]=srcRng.split(':'),A=parse(a),B=parse(b||a),D=parse(destRef);
+  for(let r=A.r;r<=B.r;r++)for(let c=A.c;c<=B.c;c++){
+    const from=REF(c,r),to=REF(D.c+c-A.c,D.r+r-A.r);
+    if(t.sty[from])t.sty[to]=clone(t.sty[from]);else delete t.sty[to];
+  }
+}
+function adaptIns(f,axis,at,target,own){      // al insertar una fila o columna, las fórmulas (también con $) se adaptan solas
+  return f.replace(ANYREF,(all,sh,ac,col,ar,row)=>{
+    const tg=sh?sh.slice(0,-1).replace(/^'|'$/g,''):own;if(tg!==target)return all;
+    let c=CI(col),r=+row;
+    if(axis==='row'&&r>=at)r++;
+    if(axis==='col'&&c>=at)c++;
+    return(sh||'')+ac+L(c)+ar+r;
+  });
+}
+function adaptAll(m,axis,at,t){for(const tb of m.tabs)for(const k in tb.cells){const v=tb.cells[k];if(v&&v.f)v.f=adaptIns(v.f,axis,at,t.name,tb.name)}}
+function insertRowF(m,ti,at){
+  const t=m.tabs[ti];
+  remap(t,p=>({c:p.c,r:p.r>=at?p.r+1:p.r}));
+  const h={};for(const k in t.rowH){const n=+k;h[n>=at?n+1:n]=t.rowH[k]}t.rowH=h;
+  (t.merges||[]).forEach(g=>{if(g.r1>=at){g.r1++;g.r2++}else if(g.r2>=at)g.r2++});
+  adaptAll(m,'row',at,t);
+}
+function insertColF(m,ti,at){
+  const t=m.tabs[ti];
+  remap(t,p=>({c:p.c>=at?p.c+1:p.c,r:p.r}));
+  const w={};for(let i=1;i<=t.nCols;i++){const v=t.colW[L(i)];if(v===undefined)continue;if(i<at)w[L(i)]=v;else{if(i===at)w[L(i)]=v;w[L(i+1)]=v}}
+  t.colW=w;t.nCols++;
+  (t.merges||[]).forEach(g=>{if(g.c1>=at){g.c1++;g.c2++}else if(g.c2>=at)g.c2++});
+  adaptAll(m,'col',at,t);
+}
+const ALTS={azul:{hbg:'#4285f4',hfc:'#ffffff',band:'#e8f0fe'},gris:{hbg:'#757575',hfc:'#ffffff',band:'#eeeeee'}};
+function altInfo(t,r,c){
+  const a=t.alt;if(!a||r<a.r1||r>a.r2||c<a.c1||c>a.c2)return null;
+  const s=ALTS[a.style];
+  if(a.head&&r===a.r1)return{bg:s.hbg,fc:s.hfc,b:1};
+  const i=r-a.r1-(a.head?1:0);
+  return i%2===1?{bg:s.band}:null;
+}
+function bdFor(t,r,c,c2){        // bordes de una celda: los suyos y los que le pone la vecina (así no los tapa la cuadrícula gris)
+  const f=(rr,cc)=>(t.sty[REF(cc,rr)]||{}).bd||'';let o='';
+  for(let cc=c;cc<=c2;cc++){
+    const me=f(r,cc);
+    if(!o.includes('t')&&(me.includes('t')||f(r-1,cc).includes('b')))o+='t';
+    if(!o.includes('b')&&(me.includes('b')||f(r+1,cc).includes('t')))o+='b';
+  }
+  if(f(r,c).includes('l')||f(r,c-1).includes('r'))o+='l';
+  if(f(r,c2).includes('r')||f(r,c2+1).includes('l'))o+='r';
+  return o;
+}
+function actBtn(m,id,arg){      // lo que hace cada botón de la barra con la selección
+  const t=tabOfM(m),refs=selRefs(m);
+  const dec=d=>refs.forEach(r=>{const f=t.sty[r]=t.sty[r]||{};if(!f.nf)f.nf='num';f.dec=Math.max(0,Math.min(6,(f.dec!==undefined?f.dec:2)+d))});
+  switch(id){
+    case'eur':setSty(t,refs,{nf:'eur',dec:2});break;
+    case'pct':setSty(t,refs,{nf:'pct',dec:2});break;
+    case'decm':dec(-1);break;
+    case'decp':dec(1);break;
+    case'bold':{const on=!refs.every(r=>(t.sty[r]||{}).b);setSty(t,refs,{b:on?1:undefined});break}
+    case'font':setSty(t,refs,{ff:arg});break;
+    case'size':setSty(t,refs,{fs:+arg});break;
+    case'fcol':setSty(t,refs,{fc:arg});break;
+    case'fill':setSty(t,refs,{bg:arg});break;
+    case'halign':setSty(t,refs,{al:{Izquierda:'l',Centro:'c',Derecha:'r'}[arg]});break;
+    case'valign':setSty(t,refs,{va:{Arriba:'t',Medio:'m',Abajo:'b'}[arg]});break;
+    case'wrap':setSty(t,refs,{w:arg==='Ajuste'?1:undefined});break;
+    case'border':for(const g of m.sel)borderApply(t,REF(g.c1,g.r1)+':'+REF(g.c2,g.r2),arg);break;
+    case'merge':{const g=lastSel(m);mergeRange(t,REF(g.c1,g.r1)+':'+REF(g.c2,g.r2));break}
+  }
+}
+function menuFx(m,path){
+  const t=tabOfM(m),refs=selRefs(m),last=path[path.length-1];
+  if(path[1]==='Número'){
+    switch(last){
+      case'Automático':setSty(t,refs,{nf:undefined,dec:undefined});break;
+      case'Texto sin formato':setSty(t,refs,{nf:'text',dec:undefined});break;
+      case'Número':setSty(t,refs,{nf:'num',dec:2});break;
+      case'Porcentaje':setSty(t,refs,{nf:'pct',dec:2});break;
+      case'Moneda':setSty(t,refs,{nf:'eur',dec:2});break;
+      case'Moneda (redondeado)':setSty(t,refs,{nf:'eur',dec:0});break;
+      case'Fecha':setSty(t,refs,{nf:'date',dec:undefined});break;
+      case'Hora':setSty(t,refs,{nf:'time',dec:undefined});break;
+    }
+  }else if(last==='Borrar formato')clearFmt(t,refs);
+  else if(path[1]==='Inmovilizar'){const x=/Hasta la fila (\d+)/.exec(last);t.freeze=x?+x[1]:0}
+}
+const MENUS={
+  Ver:[['Mostrar'],['Inmovilizar',()=>['Sin filas','1 fila','2 filas','Hasta la fila '+M.act.r,'Sin columnas','1 columna','2 columnas']],['Agrupar'],['Contraer']],
+  Insertar:[['Celdas'],['Filas'],['Columnas'],['Hoja'],['Gráfico'],['Función']],
+  Formato:[['Número',NUMSUB],['Texto',[]],['Alineación',[]],['Ajuste',[]],['Rotación',[]],['Tamaño de fuente',[]],['Combinar celdas',[]],['Formato condicional'],['Colores alternos'],['Borrar formato']]
+};
+
+/* ================= dibujo ================= */
+const stage=$('#stage'),playBox=$('#play'),inner=$('#inner'),curEl=$('#cur'),chipEl=$('#chip'),popEl=$('#pop'),menuEl=$('#menu'),subEl=$('#sub'),pickEl=$('#pick'),palEl=$('#pal'),errEl=$('#errbox'),dlgEl=$('#dlg'),sumEl=$('#sum'),nbEl=$('#nb'),fvEl=$('#fv'),capEl=$('#cap'),fileEl=$('#file'),tbarEl=$('#tbar'),mbarEl=$('#mbar'),ghost=$('#ghost');
+/* barra de herramientas con botones (solo en las páginas que la llevan: #tool) */
+function renderTool(){
+  const tl=$('#tool');if(!tl)return;
+  const t=tabOfM(M),fl=flag(t,REF(M.act.c,M.act.r));
+  $('#tbfont').textContent=fl.ff||'Arial';$('#tbsize').textContent=fl.fs||10;
+  tl.querySelector('[data-tb="bold"]').classList.toggle('on',!!fl.b);
+  const fc=tl.querySelector('[data-tb="fcol"] i'),fi=tl.querySelector('[data-tb="fill"] i');
+  if(fc)fc.style.background=fl.fc?colHex(fl.fc):'#000';
+  if(fi)fi.style.background=fl.bg?colHex(fl.bg):'#ffffff';
+}
+function tipShow(el){
+  let t=$('#tbtip');if(!t){t=document.createElement('div');t.id='tbtip';t.className='tbtip';$('#stage').appendChild(t)}
+  const p=rc(el);t.textContent=TIPS[el.dataset.tb]||'';t.style.display='block';
+  t.style.left=Math.max(4,Math.min(p.x-10,$('#stage').clientWidth-t.offsetWidth-6))+'px';t.style.top=(p.y+p.h+4)+'px';
+}
+function tipHide(){const t=$('#tbtip');if(t)t.style.display='none'}
+function cellTd(ref){
+  let e=inner.querySelector('td[data-ref="'+ref+'"]');if(e)return e;
+  const p=parse(ref);
+  return [...inner.querySelectorAll('td[data-r="'+p.r+'"]')].find(td=>{const [a,b]=td.dataset.sp.split('-').map(Number);return p.c>=a&&p.c<=b})||null;
+}
+const REFCOL=['#1a73e8','#e8710a','#188038','#a142f4','#d93025'];
+function render(){
+  const m=M,t=tabOfM(m),rows=visRows(t),cols=visCols(t);
+  const colSel=new Map(),rowSel=new Map();
+  for(const g of m.sel){
+    for(const c of cols)if(c>=g.c1&&c<=g.c2)colSel.set(c,g.colFull?2:Math.max(1,colSel.get(c)||0));
+    for(const r of rows)if(r&&r>=g.r1&&r<=g.r2)rowSel.set(r,g.rowFull?2:Math.max(1,rowSel.get(r)||0));
+  }
+  let w=44;for(const c of cols)w+=colWpx(t,c);
+  let h='<table class="sh" style="width:'+w+'px"><colgroup><col style="width:44px">'+cols.map(c=>'<col style="width:'+colWpx(t,c)+'px">').join('')+'</colgroup><thead><tr><th></th>';
+  for(const c of cols){const s=colSel.get(c);h+='<th data-col="'+L(c)+'" class="'+(s===2?'hf':s?'hs':'')+'">'+L(c)+'</th>'}
+  h+='</tr></thead><tbody>';
+  const ncols=cols.length;
+  for(const r of rows){
+    if(r===0){h+='<tr class="gap"><th>⋮</th><td colspan="'+ncols+'"></td></tr>';continue}
+    const s=rowSel.get(r);
+    const fzr=t.freeze&&r===t.freeze?' fz':'';
+    h+='<tr style="height:'+(t.rowH[r]||22)+'px"><th data-row="'+r+'" class="'+(s===2?'hf':s?'hs':'')+fzr+'">'+r+'</th>';
+    for(let i=0;i<ncols;i++){
+      const c=cols[i],ref=REF(c,r),v=t.cells[ref],fl=flag(t,ref);
+      const cls=[];let span=1;
+      const mg=(t.merges||[]).find(g=>g.r1===r&&g.c1===c);
+      const alt=altInfo(t,r,c);
+      if(m.sel.some(g=>inR(g,r,c)))cls.push('sel');
+      if(fl.b||(alt&&alt.b))cls.push('b');
+      if(fl.h)cls.push('hd');
+      if(fl.y)cls.push('y');
+      const isEd=m.edit&&m.edit.ref===ref&&m.edit.ti===m.ti;
+      let txt=disp(m,t,ref);
+      if(isEd){cls.push('ed');txt=m.edit.text}
+      else if(fl.al==='c')cls.push('ac');
+      else if(fl.al==='l')cls.push('al');
+      else if(isRight(m,t,ref))cls.push('n');
+      else if(v&&v.f&&/^#/.test(txt))cls.push('er');
+      if(fl.ttl&&!isEd)cls.push('ttl');
+      if(fl.w)cls.push('wr');
+      if(mg)span=Math.min(mg.c2,cols[ncols-1])-c+1;
+      else if(!fl.w&&!isEd&&typeof v==='string'&&!fl.h&&!fl.r&&fl.al!=='c'&&fl.al!=='r'){
+        const need=tw(txt,!!fl.b||!!fl.ttl,fl.fs?fl.fs*1.2:12)*(fl.ttl?1.2:1)+12;let acc=colWpx(t,c),j=i;
+        while(acc<need&&j+1<ncols&&!has(t,r,cols[j+1])&&!(m.edit&&m.edit.ti===m.ti&&m.edit.ref===REF(cols[j+1],r))){j++;acc+=colWpx(t,cols[j])}
+        span=j-i+1;
+      }
+      const c2=cols[Math.min(i+span-1,ncols-1)];
+      /* formato nuevo: letra, tamaño, colores, alineación vertical y bordes */
+      let st='';
+      if(fl.ff)st+='font-family:'+fl.ff+',Arial,sans-serif;';
+      if(fl.fs)st+='font-size:'+Math.round(fl.fs*12)/10+'px;';
+      const bg=fl.bg?colHex(fl.bg):(alt?alt.bg:null);
+      if(bg){st+='background-color:'+bg+';';cls.push('cs')}
+      const fc=fl.fc||(alt&&alt.fc);
+      if(fc)st+='color:'+colHex(fc)+';';
+      if(fl.va)st+='vertical-align:'+({t:'top',m:'middle',b:'bottom'}[fl.va])+';';
+      const bd=bdFor(t,r,c,c2);
+      for(const k of bd)st+={t:'border-top',b:'border-bottom',l:'border-left',r:'border-right'}[k]+':1px solid #000;';
+      if(t.freeze&&r===t.freeze)cls.push('fz');
+      h+='<td data-ref="'+ref+'" data-r="'+r+'" data-sp="'+c+'-'+c2+'" class="'+cls.join(' ')+'"'+(st?' style="'+st+'"':'')+(span>1?' colspan="'+span+'"':'')+'>'+esc(txt)+'</td>';
+      i+=span-1;
+    }
+    h+='</tr>';
+  }
+  h+='</tbody></table>';
+  inner.innerHTML=h;
+  overlays();
+  nbEl.textContent=m.pendingName!=null?m.pendingName:(m.edit?m.edit.ref:selName(m));
+  nbEl.classList.toggle('ed',m.pendingName!=null);
+  fvEl.textContent=m.edit?m.edit.text:barText(m,t,REF(m.act.c,m.act.r));
+  const st=stats(m);sumEl.classList.toggle('off',!st);if(st)sumEl.textContent='Suma: '+fmtNum(st.suma);
+  fileEl.textContent=m.fileEdit!=null?m.fileEdit:m.file;
+  fileEl.classList.toggle('ed',m.fileEdit!=null);
+  tbarEl.innerHTML=m.tabs.map((x,i)=>'<span class="tab'+(i===m.ti?' act':'')+((m.tabEdit&&m.tabEdit.ti===i)?' ed':'')+'" data-t="'+i+'" style="border-bottom-color:'+(x.color||'transparent')+'">'+esc(m.tabEdit&&m.tabEdit.ti===i?m.tabEdit.text:x.name)+'</span>').join('');
+  renderAns();
+  renderTool();
+}
+function rectOf(g){
+  const m=M,t=tabOfM(m),rs=visRows(t).filter(r=>r&&r>=g.r1&&r<=g.r2),cs=visCols(t).filter(c=>c>=g.c1&&c<=g.c2);
+  if(!rs.length||!cs.length)return null;
+  const a=cellTd(REF(cs[0],rs[0])),b=cellTd(REF(cs[cs.length-1],rs[rs.length-1]));if(!a||!b)return null;
+  const ib=inner.getBoundingClientRect(),ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+  return{x:ra.left-ib.left,y:ra.top-ib.top,w:rb.right-ra.left,h:rb.bottom-ra.top};
+}
+function addOv(cls,g,color){
+  const r=rectOf(g);if(!r)return null;
+  const d=document.createElement('div');d.className='ov '+cls;
+  d.style.cssText='left:'+(r.x-1)+'px;top:'+(r.y-1)+'px;width:'+(r.w+1)+'px;height:'+(r.h+1)+'px'+(color?';border-color:'+color:'');
+  inner.appendChild(d);return r;
+}
+function overlays(){
+  const m=M,t=tabOfM(m);
+  if(!m.edit)for(const g of m.sel)addOv('',g);
+  if(m.pv)addOv('pv',m.pv);
+  if(m.mq)addOv('mq',m.mq);
+  for(const ref of m.rings){const p=parse(ref);addOv('ring',{r1:p.r,r2:p.r,c1:p.c,c2:p.c})}
+  if(m.edit&&m.edit.text[0]==='='){
+    const re=/(?:(?:'([^']+)'|([A-Za-zÀ-ÿ0-9_]+))!)?\$?([A-Z])\$?(\d+)(?::\$?([A-Z])\$?(\d+))?/g;let x,i=0;
+    while((x=re.exec(m.edit.text))){
+      const sh=x[1]||x[2]||null,own=m.tabs[m.edit.ti].name;
+      const col=REFCOL[i++%REFCOL.length];
+      if((sh||own)!==t.name)continue;
+      const A={c:CI(x[3]),r:+x[4]},B=x[5]?{c:CI(x[5]),r:+x[6]}:A;
+      addOv('rf',{r1:Math.min(A.r,B.r),r2:Math.max(A.r,B.r),c1:Math.min(A.c,B.c),c2:Math.max(A.c,B.c)},col);
+    }
+  }
+  if(!m.hideHandle&&!m.edit&&!m.pv){
+    const g=lastSel(m);
+    if(!g.rowFull&&!g.colFull){const r=rectOf(g);if(r){const d=document.createElement('div');d.className='hnd';d.style.left=(r.x+r.w-5)+'px';d.style.top=(r.y+r.h-5)+'px';inner.appendChild(d)}}
+  }
+}
+function renderAns(){
+  const box=$('#ansbox'),a=M.sc.answers;
+  if(!a){box.innerHTML='';return}
+  box.innerHTML='<div class="ans"><h4>'+a.title+'</h4>'+a.items.map(it=>'<div class="row"><span>'+it.label+'</span><div class="box'+(M.ansEdit===it.id?' ed':'')+'" data-a="'+it.id+'">'+esc(M.ans[it.id]||'')+'</div></div>').join('')+'</div>';
+}
+
+/* ================= cursor y flotantes ================= */
+let speed=1,TOK=0,held=null;
+let PAUSED=false;const RESUME=[];
+function setPaused(p){PAUSED=p;if(!p)RESUME.splice(0).forEach(f=>f())}
+const rc=e=>{const a=e.getBoundingClientRect(),b=playBox.getBoundingClientRect();return{x:a.left-b.left,y:a.top-b.top,w:a.width,h:a.height}};
+function posOf(spec){
+  let e,m;
+  if(spec==='sum')e=sumEl;
+  else if(spec==='name')e=nbEl;
+  else if(spec==='file')e=fileEl;
+  else if(spec==='handle'){e=$('.hnd');const r=rc(e);return{x:r.x+r.w/2,y:r.y+r.h/2}}
+  else if((m=/^tab:(\d+)$/.exec(spec)))e=tbarEl.querySelector('.tab[data-t="'+m[1]+'"]');
+  else if((m=/^row:(\d+)$/.exec(spec)))e=inner.querySelector('th[data-row="'+m[1]+'"]');
+  else if((m=/^col:([A-Z])$/.exec(spec)))e=inner.querySelector('th[data-col="'+m[1]+'"]');
+  else if((m=/^line:([A-Z])$/.exec(spec))){const r=rc(inner.querySelector('th[data-col="'+m[1]+'"]'));return{x:r.x+r.w-1,y:r.y+r.h/2}}
+  else if((m=/^top:([A-Z]\d+)$/.exec(spec))){const r=rc(cellTd(m[1]));return{x:r.x+r.w/2,y:r.y+2}}
+  else if((m=/^ans:(\w+)$/.exec(spec)))e=$('[data-a="'+m[1]+'"]');
+  else if((m=/^mi:(\d+)$/.exec(spec)))e=menuEl.children[+m[1]];
+  else if((m=/^dlg:(\w+)$/.exec(spec)))e=dlgEl.querySelector('[data-d="'+m[1]+'"]');
+  else if((m=/^mb:(\d+)$/.exec(spec)))e=mbarEl.children[+m[1]];
+  else if((m=/^si:(\d+)$/.exec(spec)))e=subEl.children[+m[1]];
+  else if((m=/^pk:(\d+)$/.exec(spec)))e=pickEl.children[+m[1]];
+  else if((m=/^tb:(\w+)$/.exec(spec)))e=$('#tool [data-tb="'+m[1]+'"]');
+  else if(spec.slice(0,2)==='q:')e=playBox.querySelector(spec.slice(2));
+  else e=cellTd(spec);
+  if(!e)throw new Error('sin destino '+spec);
+  const sc=$('#scroll');                       // si la celda queda fuera de la parte visible de la hoja, la hoja se desplaza
+  if(sc&&sc.contains(e)&&sc.scrollWidth>sc.clientWidth){
+    const a=e.getBoundingClientRect(),b=sc.getBoundingClientRect(),cx=(a.left+a.right)/2;
+    if(cx>b.right-10)sc.scrollLeft+=cx-(b.right-60);else if(cx<b.left+60)sc.scrollLeft-=b.left+60-cx;
+  }
+  const r=rc(e);return{x:r.x+r.w*.5,y:r.y+r.h*.5};
+}
+function setCur(p,kind,dur){
+  curEl.style.opacity=1;
+  curEl.style.transition=dur?'transform '+dur+'ms ease':'none';
+  curEl.style.transform='translate('+p.x+'px,'+p.y+'px)';
+  if(kind)curEl.dataset.k=kind;
+}
+function ripple(right){
+  const p=curEl.style.transform.match(/translate\(([-\d.]+)px,([-\d.]+)px\)/);if(!p)return;
+  const d=document.createElement('div');d.className='rip'+(right?' r':'');d.style.left=p[1]+'px';d.style.top=p[2]+'px';
+  playBox.appendChild(d);setTimeout(()=>d.remove(),500);
+}
+function chip(t,on){chipEl.textContent=t||'';chipEl.classList.toggle('on',!!on)}
+function closeAll(){popEl.style.display=menuEl.style.display=subEl.style.display=pickEl.style.display=palEl.style.display=errEl.style.display=dlgEl.style.display='none';ghost.style.display='none'}
+const q2=s=>String(s).includes(' ')||/[^A-Za-z0-9_]/.test(s)?"'"+s+"'":s;
+
+/* ================= API de los pasos ================= */
+function makeS(tok,fast){
+  const chk=()=>{if(tok!==TOK)throw new Cancel()};
+  const S={
+    fast,pace:1,
+    async wait(ms){chk();if(!fast&&ms>0)await new Promise(r=>setTimeout(r,ms*S.pace/speed));while(!fast&&PAUSED){await new Promise(r=>RESUME.push(r));chk()}chk()},
+    say(t){if(!fast)capEl.textContent=t},
+    async go(spec,dur=520,kind){chk();const p=posOf(spec);setCur(p,kind||curEl.dataset.k,fast?0:dur*S.pace/speed);await S.wait(dur+30)},
+    async click(right){if(!fast){ripple(right);await S.wait(130)}},
+    mouse(on){curEl.style.opacity=on?1:0},
+    /* selección */
+    async clickCell(ref){
+      await S.go(ref);await S.click();
+      if(M.edit&&M.edit.text[0]==='='&&/[=+\-*\/^(]$/.test(M.edit.text)){
+        const own=M.tabs[M.edit.ti].name,cur=tabOfM(M).name;
+        M.edit.text+=(cur!==own?q2(cur)+'!':'')+ref;render();await S.wait(500);return;
+      }
+      const p=parse(ref);selectCell(M,p.r,p.c);render();await S.wait(180);
+    },
+    async clickRow(n){await S.go('row:'+n);await S.click();M.sel=[{r1:n,r2:n,c1:1,c2:26,rowFull:true}];M.act={r:n,c:1};render();await S.wait(200)},
+    async drag(a,b){
+      await S.go(a);await S.click();
+      const A=parse(a),B=parse(b),mk=(r,c)=>({r1:Math.min(A.r,r),r2:Math.max(A.r,r),c1:Math.min(A.c,c),c2:Math.max(A.c,c)});
+      M.sel=[mk(A.r,A.c)];M.act={r:A.r,c:A.c};M.head={r:A.r,c:A.c};render();
+      const n=Math.max(Math.abs(B.r-A.r),Math.abs(B.c-A.c));
+      for(let i=1;i<=n;i++){const r=A.r+Math.round((B.r-A.r)*i/n),c=A.c+Math.round((B.c-A.c)*i/n);await S.go(REF(c,r),190);M.sel[0]=mk(r,c);M.head={r,c};render()}
+      await S.wait(200);
+    },
+    /* teclas */
+    async press(t,ms=650){chip(t,true);await S.wait(ms);chip(held||'',!!held)},
+    async lookName(ms=1300){nbEl.classList.add('flash');await S.wait(ms);nbEl.classList.remove('flash')},
+    async lookBar(ms=1300){fvEl.classList.add('flash');await S.wait(ms);fvEl.classList.remove('flash')},
+    async ring(refs,ms=1400){M.rings=refs;render();await S.wait(ms);M.rings=[];render()},
+    /* escribir */
+    async type(ref,text,o={}){
+      if(!o.noclick)await S.clickCell(ref);
+      M.edit={ti:M.ti,ref,text:''};render();
+      for(const ch of text){M.edit.text+=ch;render();if(!fast)await S.wait(o.slow?90:55)}
+      await S.wait(o.slow?350:180);
+      if(o.open)return;
+      await S.commit(o.key,o.ret);
+    },
+    async commit(key,ret){
+      const e=M.edit;if(!e)return;
+      if(key)chip(key,true);
+      const t=M.tabs[e.ti];
+      setCell(M,t,e.ref,e.text);M.edit=null;M.ti=e.ti;
+      const p=parse(e.ref);
+      if(key==='Intro')selectCell(M,p.r+1,ret||p.c);else if(key==='Tab')selectCell(M,p.r,p.c+1);else selectCell(M,p.r,p.c);
+      render();await S.wait(200);if(key){await S.wait(200);chip(held||'',!!held)}
+    },
+    async typeAns(id,text){
+      await S.go('ans:'+id);await S.click();
+      M.ansEdit=id;M.ans[id]='';renderAns();
+      for(const ch of text){M.ans[id]+=ch;renderAns();if(!fast)await S.wait(22)}
+      M.ansEdit=null;renderAns();await S.wait(300);
+    },
+    /* edición de una fórmula: F2 y F4 */
+    async f2(){
+      await S.press('F2',600);
+      const t=tabOfM(M),ref=REF(M.act.c,M.act.r);
+      M.edit={ti:M.ti,ref,text:barText(M,t,ref)};render();await S.wait(800);
+    },
+    async f4k(){await S.press('F4',700);M.edit.text=f4(M.edit.text);render();await S.wait(700)},
+    /* pestañas */
+    async clickTab(i){await S.go('tab:'+i);await S.click();M.ti=i;closeAll();render();await S.wait(300)},
+    /* arrastrar el controlador de relleno hacia una celda (abajo o a la derecha) */
+    async fillDrag(toRef){
+      const g={...lastSel(M)},T=parse(toRef),t=tabOfM(M);
+      const vertical=T.r>g.r2;
+      await S.go('handle',560,'cross');await S.wait(200);
+      M.hideHandle=true;
+      if(vertical){for(let r=g.r2+1;r<=T.r;r++){await S.go(REF(g.c2,r),fast?0:110,'cross');M.pv={r1:g.r1,r2:r,c1:g.c1,c2:g.c2};render();await S.wait(40)}}
+      else{for(let c=g.c2+1;c<=T.c;c++){await S.go(REF(c,g.r2),fast?0:130,'cross');M.pv={r1:g.r1,r2:g.r2,c1:g.c1,c2:c};render();await S.wait(40)}}
+      M.pv=null;M.hideHandle=false;
+      if(vertical){
+        for(let c=g.c1;c<=g.c2;c++){
+          const seeds=[];for(let r=g.r1;r<=g.r2;r++)seeds.push(t.cells[REF(c,r)]);
+          const last=seeds[seeds.length-1];
+          for(let r=g.r2+1;r<=T.r;r++){
+            const k=r-g.r2;let v;
+            if(last&&last.f)v={f:shiftF(last.f,k,0)};else v=seriesAt(seeds,k);
+            if(v===undefined)delete t.cells[REF(c,r)];else t.cells[REF(c,r)]=v;
+          }
+        }
+        M.sel=[{r1:g.r1,r2:T.r,c1:g.c1,c2:g.c2}];
+      }else{
+        for(let r=g.r1;r<=g.r2;r++){
+          const seeds=[];for(let c=g.c1;c<=g.c2;c++)seeds.push(t.cells[REF(c,r)]);
+          const last=seeds[seeds.length-1];
+          for(let c=g.c2+1;c<=T.c;c++){
+            const k=c-g.c2;let v;
+            if(last&&last.f)v={f:shiftF(last.f,0,k)};else v=seriesAt(seeds,k);
+            if(v===undefined)delete t.cells[REF(c,r)];else t.cells[REF(c,r)]=v;
+          }
+        }
+        M.sel=[{r1:g.r1,r2:g.r2,c1:g.c1,c2:T.c}];
+      }
+      render();
+      await S.go(toRef,200,'arrow');await S.wait(400);
+    },
+    /* suma del recuadro */
+    async openSum(){
+      await S.go('sum');await S.click();
+      const st=stats(M);if(!st)return;
+      popEl.innerHTML=[['Suma',st.suma],['Media',st.media],['Mín.',st.min],['Máx.',st.max],['Recuento',st.recuento],['Contar números',st.contar]].map(x=>'<div><span>'+x[0]+'</span><b>'+fmtNum(x[1])+'</b></div>').join('');
+      popEl.style.display='block';await S.wait(600);
+    },
+    /* mover arrastrando por el borde */
+    async moveDrag(a,b){
+      await S.clickCell(a);
+      await S.go('top:'+a,500,'hand');
+      const cw=rc(cellTd(a));
+      ghost.style.display='block';ghost.textContent=disp(M,tabOfM(M),a);ghost.style.height=cw.h+'px';
+      await S.wait(250);
+      await S.go('top:'+b,900,'hand');
+      ghost.style.display='none';
+      const t=tabOfM(M),pb=parse(b);t.cells[b]=t.cells[a];delete t.cells[a];
+      const fl=t.sty[a];if(fl){t.sty[b]=fl;delete t.sty[a]}
+      selectCell(M,pb.r,pb.c);render();
+      await S.go(b,300,'arrow');await S.wait(300);
+    },
+    /* menú del botón derecho en un encabezado de fila o de columna */
+    async headerMenu(spec,items,pick,after){
+      await S.go(spec);await S.click(true);
+      const p=posOf(spec);
+      menuEl.innerHTML=items.map(x=>'<div>'+x+'</div>').join('')+'<small>(menú resumido)</small>';
+      menuEl.style.left=Math.min(p.x+8,stage.clientWidth-250)+'px';menuEl.style.top=(p.y+10)+'px';menuEl.style.display='block';
+      await S.wait(500);
+      await S.go('mi:'+pick,450);menuEl.children[pick].classList.add('on');await S.wait(450);await S.click();
+      menuEl.style.display='none';
+      if(after)await after();
+    },
+    /* menú de una pestaña (para cambiar el nombre) */
+    async tabMenu(i,label,after){
+      await S.go('tab:'+i);await S.click(true);
+      const items=['Eliminar','Duplicar','Cambiar nombre','Cambiar color ›','Mover a la derecha','Mover a la izquierda'];
+      menuEl.innerHTML=items.map(x=>'<div>'+x+'</div>').join('')+'<small>(menú resumido)</small>';
+      const r=rc(tbarEl.querySelector('.tab[data-t="'+i+'"]'));
+      menuEl.style.left=r.x+'px';menuEl.style.top=Math.max(4,r.y-10-items.length*27-24)+'px';menuEl.style.display='block';await S.wait(600);
+      const k=items.findIndex(x=>x.replace(' ›','')===label);
+      await S.go('mi:'+k,420);menuEl.children[k].classList.add('on');await S.wait(400);await S.click();
+      menuEl.style.display='none';
+      if(after)await after();
+    },
+    async rename(i,newName){
+      M.tabEdit={ti:i,text:M.tabs[i].name};render();await S.wait(700);
+      M.tabEdit.text='';render();
+      for(const ch of newName){M.tabEdit.text+=ch;render();if(!fast)await S.wait(110)}
+      await S.wait(300);await S.press('Intro',450);
+      M.tabs[i].name=newName;M.tabEdit=null;render();await S.wait(250);
+    },
+    /* doble clic en la línea entre dos letras: ajustar al contenido */
+    async dblLine(col,width){
+      await S.go('line:'+col,560,'hres');await S.wait(150);await S.click();await S.wait(150);await S.click();
+      tabOfM(M).colW[col]=width;render();
+      await S.go('line:'+col,10,'hres');await S.wait(400);curEl.dataset.k='arrow';
+    },
+    async rowDialog(row,px){
+      dlgEl.innerHTML='<h4>Modificar tamaño de fila</h4><div class="r on" data-d="rad">◉ Especificar el alto de fila <input type="text" data-d="in" value="21" readonly style="width:60px"> píxeles</div><div class="r">○ Ajustar a los datos</div><div class="bt"><span>Cancelar</span><span class="p" data-d="ok">Aceptar</span></div>';
+      dlgEl.style.display='block';await S.wait(900);
+      const inp=dlgEl.querySelector('[data-d="in"]');
+      await S.go('dlg:in',500);await S.click();inp.value='';
+      for(const ch of String(px)){inp.value+=ch;await S.wait(300)}
+      await S.wait(300);
+      await S.go('dlg:ok',500);dlgEl.querySelector('[data-d="ok"]').classList.add('on');await S.wait(300);await S.click();
+      dlgEl.style.display='none';tabOfM(M).rowH[row]=px;render();await S.wait(400);
+    },
+    /* ================= formato de celdas (lección 4) ================= */
+    setSel(rng){const [a,b]=rng.split(':'),A=parse(a),B=parse(b||a);M.sel=[{r1:A.r,r2:B.r,c1:A.c,c2:B.c}];M.act={r:A.r,c:A.c};M.head={r:B.r,c:B.c};render()},
+    /* seleccionar un rango: arrastrando si es corto; clic + Mayús + clic si es largo */
+    async sel(rng,o={}){
+      const [a,b]=rng.split(':');
+      if(!b)return S.clickCell(a);
+      const A=parse(a),B=parse(b),g=lastSel(M);
+      if(M.sel.length===1&&g.r1===A.r&&g.c1===A.c&&g.r2===B.r&&g.c2===B.c&&!g.rowFull&&!g.colFull)return;
+      const n=Math.max(B.r-A.r,B.c-A.c);
+      if(n<=5&&!o.shift)return S.drag(a,b);
+      await S.clickCell(a);
+      chip('Mayús + clic',true);
+      await S.go(b,700);await S.click();
+      S.setSel(rng);
+      await S.wait(250);chip(held||'',!!held);
+    },
+    /* varios rangos a la vez, con Ctrl */
+    async selMulti(list){
+      await S.sel(list[0]);
+      for(const rng of list.slice(1)){
+        const [a,b]=rng.split(':'),A=parse(a),B=parse(b||a);
+        chip('Ctrl',true);held='Ctrl';
+        await S.go(a);await S.click();
+        M.sel.push({r1:A.r,r2:A.r,c1:A.c,c2:A.c});M.act={r:A.r,c:A.c};render();
+        if(b){await S.go(b,800);M.sel[M.sel.length-1]={r1:A.r,r2:B.r,c1:A.c,c2:B.c};M.head={r:B.r,c:B.c};render()}
+        await S.wait(250);
+      }
+      held=null;chip('',false);
+    },
+    /* un botón de la barra de herramientas: id = paint eur pct decm decp more font size bold ital fcol fill border merge halign valign wrap */
+    async btn(id,arg){
+      const tl=$('#tool'),el=tl.querySelector('[data-tb="'+id+'"]');
+      await S.go('tb:'+id,520);
+      tipShow(el);await S.wait(450);await S.click();el.classList.add('press');
+      const DD={font:FONTS,size:SIZES.map(String),border:BORDERS,halign:['Izquierda','Centro','Derecha'],valign:['Arriba','Medio','Abajo'],wrap:['Desbordamiento','Ajuste','Cortar']};
+      const p=rc(el);
+      if(id==='fcol'||id==='fill'){
+        tipHide();
+        palEl.innerHTML=PAL.map(x=>'<i data-c="'+x[0]+'" title="'+x[0]+'" style="background:'+x[1]+'"></i>').join('');
+        palEl.style.cssText='display:flex;width:278px;left:'+Math.max(4,Math.min(p.x-20,stage.clientWidth-290))+'px;top:'+(p.y+p.h+2)+'px';
+        await S.wait(350);
+        await S.go('q:#pal [data-c="'+arg+'"]',520);
+        palEl.querySelector('[data-c="'+arg+'"]').classList.add('on');
+        chip(arg,true);await S.wait(450);await S.click();chip(held||'',!!held);
+        palEl.style.display='none';
+      }else if(DD[id]){
+        const items=DD[id];tipHide();
+        pickEl.innerHTML=items.map(x=>'<div'+(id==='font'?' style="font-family:'+x+'"':'')+'>'+x+'</div>').join('');
+        pickEl.style.left=Math.max(4,Math.min(p.x-6,stage.clientWidth-190))+'px';pickEl.style.top=(p.y+p.h+2)+'px';pickEl.style.display='block';
+        await S.wait(350);
+        const k=items.indexOf(typeof arg==='number'?arg:String(arg)),k2=k>=0?k:items.map(String).indexOf(String(arg));
+        await S.go('pk:'+k2,520);pickEl.children[k2].classList.add('on');await S.wait(400);await S.click();
+        pickEl.style.display='none';
+      }
+      el.classList.remove('press');tipHide();
+      actBtn(M,id,arg);render();await S.wait(300);
+    },
+    /* un menú de la barra (Ver, Formato…): path = ['Formato','Número','Moneda (redondeado)'] */
+    async menu(path,o={}){
+      const top=path[0],bi=MB.indexOf(top),items=MENUS[top];
+      await S.go('mb:'+bi,520);await S.click();
+      const mbEl=mbarEl.children[bi];mbEl.classList.add('on');
+      const p=rc(mbEl);
+      menuEl.innerHTML=items.map(it=>'<div>'+it[0]+(it[1]?'<span class="ar">›</span>':'')+'</div>').join('');
+      menuEl.style.left=p.x+'px';menuEl.style.top=(p.y+p.h)+'px';menuEl.style.display='block';
+      await S.wait(450);
+      const i1=items.findIndex(it=>it[0]===path[1]);
+      await S.go('mi:'+i1,480);menuEl.children[i1].classList.add('on');await S.wait(300);
+      if(path.length>2){
+        const sub=typeof items[i1][1]==='function'?items[i1][1]():items[i1][1];
+        const mr=rc(menuEl),cr=rc(menuEl.children[i1]);
+        subEl.innerHTML=sub.map(x=>'<div>'+x+'</div>').join('');
+        subEl.style.left=(mr.x+mr.w-2)+'px';subEl.style.top=(cr.y-6)+'px';subEl.style.display='block';
+        await S.wait(400);
+        const i2=sub.indexOf(path[2]);
+        await S.go('si:'+i2,480);subEl.children[i2].classList.add('on');await S.wait(350);
+      }else await S.wait(250);
+      await S.click();closeAll();mbEl.classList.remove('on');
+      if(!o.open){menuFx(M,path);render()}
+      await S.wait(200);
+    },
+    /* Formato › Número › Fecha y hora personalizadas: el cuadro con la lista de formatos */
+    async dateDialog(){
+      const F=['5 de agosto de 1930','05/08/1930','5/8/1930','martes, 5 de agosto de 1930','5 de ago. de 1930'];
+      dlgEl.innerHTML='<h4>Fecha y hora personalizadas</h4><div class="r on" data-d="ex">5 de agosto de 1930</div><div class="lst">'+F.map((x,i)=>'<div class="r" data-d="f'+i+'">'+x+'</div>').join('')+'</div><div class="bt"><span>Cancelar</span><span class="p" data-d="ok">Aplicar</span></div>';
+      dlgEl.style.display='block';await S.wait(800);
+      await S.go('dlg:f3',500);await S.click();
+      dlgEl.querySelector('[data-d="f3"]').classList.add('on');dlgEl.querySelector('[data-d="ex"]').textContent=F[3];await S.wait(700);
+      await S.go('dlg:ok',500);dlgEl.querySelector('[data-d="ok"]').classList.add('on');await S.wait(300);await S.click();
+      dlgEl.style.display='none';
+      setSty(tabOfM(M),selRefs(M),{nf:'datel',dec:undefined});render();await S.wait(400);
+    },
+    /* Formato › Colores alternos: panel con Encabezado, estilos y Hecho */
+    async altPanel(){
+      const g=lastSel(M),t=tabOfM(M);
+      t.alt={r1:g.r1,r2:g.r2,c1:g.c1,c2:g.c2,head:true,style:'gris'};render();
+      dlgEl.innerHTML='<h4>Colores alternos</h4><div class="r">Aplicar al rango: <b>'+selName(M)+'</b></div><div class="r" data-d="head">☑ Encabezado</div><div class="r">Estilos predeterminados</div><div class="sw"><i data-d="s0" style="background:linear-gradient(#757575 33%,#fff 33% 66%,#eee 66%)"></i><i data-d="s1" style="background:linear-gradient(#4285f4 33%,#fff 33% 66%,#e8f0fe 66%)"></i></div><div class="bt"><span class="p" data-d="ok">Hecho</span></div>';
+      dlgEl.style.cssText='display:block;left:auto;right:10px;transform:none;top:56px;width:230px';
+      await S.wait(900);
+      await S.go('dlg:s1',520);await S.click();dlgEl.querySelector('[data-d="s1"]').classList.add('on');
+      t.alt.style='azul';render();await S.wait(800);
+      await S.go('dlg:ok',500);dlgEl.querySelector('[data-d="ok"]').classList.add('on');await S.wait(300);await S.click();
+      dlgEl.style.cssText='';dlgEl.style.display='none';await S.wait(300);
+    },
+    /* menú del botón derecho: insertar una fila o una columna */
+    async insertRow(r){
+      const items=['Cortar','Copiar','Pegar','Pegado especial','Insertar 1 fila encima','Insertar 1 fila debajo','Eliminar fila','Borrar fila','Ocultar fila','Modificar tamaño de fila'];
+      await S.headerMenu('row:'+r,items,4,async()=>{insertRowF(M,M.ti,r);M.sel=[{r1:r,r2:r,c1:1,c2:26,rowFull:true}];M.act={r,c:1};render();await S.wait(500)});
+    },
+    async insertCol(col){
+      const items=['Cortar','Copiar','Pegar','Pegado especial','Insertar 1 columna a la izquierda','Insertar 1 columna a la derecha','Eliminar columna','Borrar columna','Ocultar columna','Modificar tamaño de columna'];
+      await S.headerMenu('col:'+col,items,4,async()=>{insertColF(M,M.ti,CI(col));const c=CI(col);M.sel=[{r1:1,r2:200,c1:c,c2:c,colFull:true}];M.act={r:1,c};render();await S.wait(500)});
+    },
+    async colSize(col,px){
+      const items=['Cortar','Copiar','Pegar','Pegado especial','Insertar 1 columna a la izquierda','Insertar 1 columna a la derecha','Eliminar columna','Borrar columna','Ocultar columna','Modificar tamaño de columna'];
+      await S.headerMenu('col:'+col,items,9,()=>S.colDialog(col,px));
+    },
+    async colDialog(col,px){
+      dlgEl.innerHTML='<h4>Modificar tamaño de columna</h4><div class="r on" data-d="rad">◉ Especificar el ancho de columna <input type="text" data-d="in" value="'+colWpx(tabOfM(M),CI(col))+'" readonly style="width:60px"> píxeles</div><div class="r">○ Ajustar a los datos</div><div class="bt"><span>Cancelar</span><span class="p" data-d="ok">Aceptar</span></div>';
+      dlgEl.style.display='block';await S.wait(900);
+      const inp=dlgEl.querySelector('[data-d="in"]');
+      await S.go('dlg:in',500);await S.click();inp.value='';
+      for(const ch of String(px)){inp.value+=ch;await S.wait(300)}
+      await S.wait(300);
+      await S.go('dlg:ok',500);dlgEl.querySelector('[data-d="ok"]').classList.add('on');await S.wait(300);await S.click();
+      dlgEl.style.display='none';tabOfM(M).colW[col]=px;render();await S.wait(400);
+    },
+    /* doble clic en el controlador de relleno: la fórmula baja hasta la última fila con datos al lado */
+    async fillDbl(toRef){
+      const g={...lastSel(M)},T=parse(toRef),t=tabOfM(M);
+      await S.go('handle',560,'cross');await S.wait(200);await S.click();await S.wait(160);await S.click();await S.wait(250);
+      for(let c=g.c1;c<=g.c2;c++){
+        const seeds=[];for(let r=g.r1;r<=g.r2;r++)seeds.push(t.cells[REF(c,r)]);
+        const last=seeds[seeds.length-1],lsty=t.sty[REF(c,g.r2)];
+        for(let r=g.r2+1;r<=T.r;r++){
+          const k=r-g.r2;let v;
+          if(last&&last.f)v={f:shiftF(last.f,k,0)};else v=seriesAt(seeds,k);
+          if(v===undefined)delete t.cells[REF(c,r)];else t.cells[REF(c,r)]=v;
+          if(lsty)t.sty[REF(c,r)]=clone(lsty);
+        }
+      }
+      M.sel=[{r1:g.r1,r2:T.r,c1:g.c1,c2:g.c2}];render();
+      await S.go(toRef,400,'arrow');await S.wait(400);
+    },
+    /* Supr: borra lo escrito, pero no el formato */
+    async del(){
+      await S.press('Supr',650);
+      const t=tabOfM(M);for(const r of selRefs(M))delete t.cells[r];render();await S.wait(300);
+    },
+    /* el rodillo: copia el formato de src a la celda dest */
+    async paint(src,dest){
+      await S.sel(src);
+      await S.btn('paint');
+      const pb=$('#tool [data-tb="paint"]');pb.classList.add('press');
+      const [a,b]=src.split(':'),A=parse(a),B=parse(b||a);
+      M.mq={r1:A.r,r2:B.r,c1:A.c,c2:B.c};render();await S.wait(700);
+      await S.go(dest,800);await S.click();
+      copyFmt(tabOfM(M),src,dest);M.mq=null;pb.classList.remove('press');
+      const D=parse(dest);M.sel=[{r1:D.r,r2:D.r+B.r-A.r,c1:D.c,c2:D.c+B.c-A.c}];M.act={r:D.r,c:D.c};M.head={r:D.r,c:D.c};render();await S.wait(600);
+    },
+    /* bajar por una lista larga: cambia la parte de la lista que se ve */
+    async scrollTo(view,label){
+      chip(label||'Rueda del ratón',true);await S.wait(500);
+      tabOfM(M).view=view;render();await S.wait(900);chip(held||'',!!held);
+    }
+  };
+  return S;
+}
+
+const PASOS={"celda":{"titulo":"¿En qué celda estoy? Ir a una celda","pasos":["Haz clic en una celda y mira el cuadro de nombres: dice su nombre (A5).","Para ir a una celda: escribe su nombre (B6) en el cuadro de nombres e <kbd>Intro</kbd>."]},"deshacer":{"titulo":"Me he equivocado: deshacer y rehacer","pasos":["Pulsa <kbd>Ctrl + Z</kbd> tantas veces como pasos quieras deshacer.","Si te has pasado, <kbd>Ctrl + Y</kbd> lo rehace."]},"pestanas":{"titulo":"Las pestañas: añadir, cambiar nombre, color, mover, eliminar","pasos":["Para añadir una hoja: el botón + de abajo a la izquierda.","Botón derecho en la pestaña › Cambiar nombre, Cambiar color o Eliminar (Google pregunta: Aceptar).","Para moverla, arrástrala, o botón derecho › Mover a la izquierda."]},"configuracion":{"titulo":"La configuración regional: España","pasos":["Archivo › Configuración.","En Configuración regional, elige España.","Si ya ponía España: Cancelar. Si la has cambiado: Guardar y volver a cargar."]},"archivo":{"titulo":"Guardar, mover a una carpeta, hacer una copia, descargar en Excel","pasos":["Carpeta: Archivo › Mover › Todas las ubicaciones › Mi unidad › la carpeta › Mover.","Una copia: Archivo › Hacer una copia.","Un Excel: Archivo › Descargar › Microsoft Excel (.xlsx): va a Descargas."]},"escribir":{"titulo":"Escribir, corregir y vaciar una celda","pasos":["Haz clic en la celda, escribe y pulsa <kbd>Intro</kbd> (o <kbd>Tab</kbd>, o una flecha).","Para cambiar un trozo: doble clic en la celda (o <kbd>F2</kbd>) y corrige.","Para vaciarla: <kbd>Supr</kbd> (en un Chromebook, <kbd>Alt + Retroceso</kbd>)."]},"tipo-dato":{"titulo":"¿Lo ha entendido como número? Mira hacia dónde se pone","pasos":["Escribe el dato e <kbd>Intro</kbd>.","Mira el lado: a la derecha es número (o fecha, u hora); a la izquierda, texto."]},"texto-numero":{"titulo":"Un número que no suma (está a la izquierda)","pasos":["Busca los números que están a la izquierda.","Vuelve a escribir cada uno encima e <kbd>Intro</kbd>.","Si sigue a la izquierda: Formato › Número › Automático, y escríbelo otra vez."]},"ceros":{"titulo":"Los ceros de delante: 07015","pasos":["Escribe un apóstrofo delante: '07015.","O antes de escribir: Formato › Número › Texto sin formato, y después escribe los códigos."]},"fechas":{"titulo":"Fechas y horas (y la fecha larga)","pasos":["Escribe la fecha con barras (15/10/2026) y la hora con dos puntos (8:45).","Fecha larga: Formato › Número › Fecha y hora personalizadas › la que empieza por el día de la semana › Aplicar."]},"seleccionar":{"titulo":"Seleccionar: una fila, una columna, un rango, toda la hoja","pasos":["Una fila: clic en su número. Una columna: clic en su letra. Toda la hoja: <kbd>Ctrl + A</kbd>.","Un rango: clic en la primera celda y arrastra hasta la última (el cuadro de nombres dice B5:D7).","Dos rangos a la vez: el segundo, con Ctrl pulsada."]},"recuadro-suma":{"titulo":"La suma sin escribir fórmula: el recuadro de abajo","pasos":["Selecciona las celdas (o haz clic en la letra de la columna).","Mira abajo a la derecha: Suma.","Haz clic en ella: Media, Mín., Máx., Recuento (cuántas tienen algo) y Contar números."]},"copiar":{"titulo":"Copiar, cortar, pegar, mover y borrar","pasos":["Selecciona, <kbd>Ctrl + C</kbd> (o <kbd>Ctrl + X</kbd>), haz clic donde va y <kbd>Ctrl + V</kbd>.","Mover arrastrando: pon el ratón en el borde de la selección (sale una mano) y arrastra."]},"controlador":{"titulo":"El cuadradito de la esquina: ¿copia o serie?","pasos":["Selecciona la primera celda (o las dos primeras, si son números).","Pon el ratón en el cuadradito de la esquina (sale una cruz) y arrastra."]},"copiar-abajo":{"titulo":"Copiar una fórmula hasta abajo (cientos de filas)","pasos":["Clic en la celda de la fórmula y doble clic en el cuadradito de su esquina (o arrástralo). Si Google propone Autocompletar sugerido, ✓.","Mira que haya llegado al final: clic en la primera celda de la fórmula (D2) y <kbd>Ctrl + ↓</kbd>.","Si no baja: <kbd>Ctrl + C</kbd>, escribe el rango en el cuadro de nombres (Q2:Q2042), <kbd>Intro</kbd> y <kbd>Ctrl + V</kbd>."]},"insertar":{"titulo":"Insertar y eliminar filas y columnas","pasos":["Fila: botón derecho en su número › Insertar 1 fila encima (o debajo) · Eliminar fila.","Columna: botón derecho en su letra › Insertar 1 columna a la izquierda (o a la derecha) · Eliminar columna."]},"ancho":{"titulo":"Una columna estrecha: el ancho y el alto","pasos":["Doble clic en la raya entre su letra y la siguiente: se ajusta sola.","O botón derecho en la letra › Modificar tamaño de columna › Ajustar a los datos › Aceptar.","El alto: botón derecho en el número de la fila › Modificar tamaño de fila."]},"signos":{"titulo":"Una fórmula: el = y los signos","pasos":["Escribe = y la cuenta, e <kbd>Intro</kbd>: la celda enseña el resultado.","Haz clic en la celda: la barra de fórmulas enseña la fórmula."]},"orden":{"titulo":"El orden de las operaciones y los paréntesis","pasos":["Antes de pulsar <kbd>Intro</kbd>, piensa qué hará primero.","Si quieres que reste o sume antes de multiplicar, pon paréntesis."]},"con-celdas":{"titulo":"Fórmulas con celdas, no con números","pasos":["Escribe <code>=</code>, haz clic en la primera celda, escribe el signo, clic en la segunda e <kbd>Intro</kbd>.","Para saber si una celda tiene fórmula: haz clic y mira la barra (empieza por <code>=</code>)."]},"relativa":{"titulo":"Al copiar, la fórmula se adapta sola","pasos":["Escribe la fórmula en la primera fila.","Cópiala con el cuadradito: cada fila usa las suyas."]},"dolar":{"titulo":"Fijar una celda al copiar: el $","pasos":["Mientras escribes la fórmula, con el cursor detrás de H2, pulsa <kbd>F4</kbd>: pasa a $H$2.","Sin <kbd>F4</kbd> (o si hace otra cosa): <kbd>Fn + F4</kbd>; en un Chromebook, la lupa + 4; o escribe los $ a mano (<kbd>Mayús + 4</kbd>).","<kbd>F4</kbd> otra vez: H$2 (solo la fila), $H2 (solo la columna), H2."]},"iva":{"titulo":"El IVA (o un descuento) en una sola celda","pasos":["Escribe el IVA en una celda (H2).","IVA: <code>=D5*$H$2</code> (clic en H2 y <kbd>F4</kbd>). Total: <code>=D5+E5</code>.","Cópialas hacia abajo."]},"otra-pestana":{"titulo":"Traer un dato de otra pestaña","pasos":["Escribe = (o <code>=D5*</code>) y, sin pulsar <kbd>Intro</kbd>, haz clic en la otra pestaña y en la celda.","Pulsa <kbd>Intro</kbd>: Google escribe Tarifas!B3 y te devuelve a tu pestaña."]},"porcentaje":{"titulo":"Qué parte es: el porcentaje de un total","pasos":["Escribe <code>=parte/total</code> (<code>=G5/B5</code>) e <kbd>Intro</kbd>: sale 0,525.","Ponle formato de porcentaje (el botón %): 52,50%. Quita decimales si hace falta."]},"errores":{"titulo":"La celda da error: #VALUE!, #NAME?, #ERROR!","pasos":["Haz clic en la celda y lee el recuadro rojo.","Arregla el dato o la fórmula (no tapes el error escribiendo un número a mano)."]},"suma":{"titulo":"SUMA","pasos":["Escribe <code>=SUMA(</code> y selecciona el rango con el ratón.","Cierra el paréntesis e <kbd>Intro</kbd>. (También: Insertar › Función › SUMA.)"]},"promedio":{"titulo":"PROMEDIO, MAX y MIN: la media, el más alto y el más bajo","pasos":["Escribe <code>=PROMEDIO(</code> (o <code>=MAX(</code> o <code>=MIN(</code> ), selecciona el rango, cierra ) e <kbd>Intro</kbd>.","Mientras escribes <code>=PRO</code>, la lista te propone las funciones: elige la buena."]},"contar":{"titulo":"CONTAR y CONTARA: cuántos, no cuánto","pasos":["Escribe <code>=CONTAR(</code> o <code>=CONTARA(</code>, el rango y cierra.","Cuántos faltan: los de la lista (CONTARA) menos los que tienen número (CONTAR)."]},"si":{"titulo":"SI: la hoja decide una cosa u otra","pasos":["Escribe <code>=SI(</code> y, separadas por punto y coma: la pregunta; lo que pone si es verdad; lo que pone si no. Cierra el paréntesis e <kbd>Intro</kbd>.","Lo que pone puede ser un texto entre comillas (\"Sí\"), un número (0) o una fórmula (B5*Datos!$B$5)."]},"si-dentro-si":{"titulo":"Un SI dentro de otro SI (y la celda vacía primero)","pasos":["El segundo SI va en el sitio del «si no» del primero.","Cierra los dos paréntesis al final: ))."]},"entero":{"titulo":"ENTERO: quitar los decimales (la década)","pasos":["Escribe <code>=ENTERO(C2/10)*10</code> en la primera fila.","Cópiala hasta abajo (doble clic en el cuadradito)."]},"subtotales":{"titulo":"SUBTOTALES: sumar o contar solo lo que se ve","pasos":["Escribe <code>=SUBTOTALES(</code>, el código (103 cuenta, 109 suma), punto y coma, el rango, y cierra.","Pon un filtro: el número cambia con lo que se ve."]},"decimales":{"titulo":"Euros, porcentajes y decimales","pasos":["Selecciona y pulsa € (Formatear como moneda) o % (Formatear como porcentaje).","Reducir decimales y Aumentar decimales: los botones de al lado.","Los demás: Formato › Número (Número, Moneda (redondeado), Fecha, Hora…)."]},"lo-que-vale":{"titulo":"El total no cuadra con lo que veo: los decimales escondidos","pasos":["Haz clic en una celda y mira la barra: ahí está el número entero.","En euros, deja siempre dos decimales (Aumentar decimales)."]},"pegado-porcentaje":{"titulo":"Escribo un número y sale con %","pasos":["Formato › Número › Automático.","Vuelve a escribir el número."]},"letra":{"titulo":"La letra: fuente, tamaño, negrita y colores","pasos":["Selecciona las celdas.","Fuente, Tamaño de fuente, Negrita (<kbd>Ctrl + B</kbd>), Cursiva (<kbd>Ctrl + I</kbd>).","Color del texto (la A subrayada) y Color de relleno (el bote de pintura)."]},"combinar":{"titulo":"Combinar celdas para un título","pasos":["Selecciona las celdas del título (B2:E2).","Combinar celdas (el botón).","Alineación horizontal › Centro."]},"ajuste":{"titulo":"Un texto que no cabe: ajuste y alineación","pasos":["Selecciona las celdas › botón Ajuste de texto › Ajuste: el texto baja de línea y la fila se hace más alta.","Centrar: Alineación horizontal › Centro. En vertical (arriba, medio o abajo): Alineación vertical › Medio."]},"bordes":{"titulo":"Bordes","pasos":["Selecciona la tabla.","Bordes › Todos los bordes.","Para un total: Bordes exteriores o Borde superior."]},"copiar-formato":{"titulo":"Copiar el formato (el rodillo) y borrarlo","pasos":["Selecciona las celdas que ya están bien y pulsa Copiar formato (el rodillo).","Haz un clic donde lo quieras.","Para quitar el formato: Formato › Borrar formato (un %, no: Formato › Número › Automático)."]},"teclado":{"titulo":"Moverse por una tabla grande con el teclado","pasos":["Haz clic en A1 y pulsa <kbd>Ctrl + ↓</kbd>: llegas a la última fila.","<kbd>Ctrl + Inicio</kbd> te devuelve a A1 (sin tecla Inicio: <kbd>Ctrl + ↑</kbd> y <kbd>Ctrl + ←</kbd>)."]},"inmovilizar":{"titulo":"Que los títulos no se vayan al bajar: inmovilizar","pasos":["Ver › Inmovilizar › 1 fila (los títulos).","Ver › Inmovilizar › 2 columnas (el número y el título).","«Hasta la fila 4» depende de la celda en la que estás: haz clic primero en la fila buena."]},"alternos":{"titulo":"Colores alternos: una fila sí y otra no","pasos":["Selecciona la tabla con la cabecera.","Formato › Colores alternos.","Deja marcado Encabezado, elige un estilo y Hecho."]},"ordenar":{"titulo":"Ordenar una tabla sin romper las filas","pasos":["Clic en una celda de la tabla › Datos › Crear un filtro.","Botón del filtro de la columna › Ordenar Z a la A (mayor arriba) o A a la Z.","Para volver al orden de antes: filtro de Nº › Ordenar A a la Z."]},"ordenar-dos":{"titulo":"Ordenar por dos columnas (si empatan…)","pasos":["Clic en la tabla y <kbd>Ctrl + A</kbd> (toda la tabla).","Datos › Ordenar intervalo › Opciones avanzadas de ordenación de intervalos.","Marca la fila de encabezado, elige la primera columna, Añadir otra columna para ordenar, la segunda, Ordenar."]},"filtrar":{"titulo":"Filtrar: ver solo unas filas","pasos":["Datos › Crear un filtro (si no está).","Botón del filtro › Filtrar por valores › Borrar (quita todas las marcas).","Escribe lo que buscas, márcalo y Aceptar."]},"filtro-condicion":{"titulo":"Filtrar por condición: mayor que, menor que…","pasos":["Botón del filtro › Filtrar por condición.","Elige la condición (Mayor o igual que), escribe el número y Aceptar.","Los filtros de varias columnas se suman."]},"quitar-filtro":{"titulo":"Quitar el filtro y dejar la tabla como estaba","pasos":["Filtro de Nº › Ordenar A a la Z (el orden de antes).","Datos › Quitar filtro: vuelven todas las filas."]}};
+/* ================= Recordatorio · las fichas animadas con el motor de las lecciones 1 a 4 =================
+   Cada ficha: ESC['id'] = {book, active, file, check, pasos:[{tip, run(S)}]}. El texto de cada paso NO va aquí:
+   sale de fichas.py (PASOS), para que la ficha y la animación digan lo mismo. Mismo número de pasos que la ficha.
+   Los datos, de las hojas de práctica de cada lección (las mismas cifras que el PDF). */
+const sf=(sty,refs,f)=>{for(const r of refs)sty[r]=Object.assign(sty[r]||{},f)};
+const ESC={};
+/* el recuadro de la suma (abajo a la derecha), como en Google: con el formato de las celdas (25,50 · 3.660 · 41,34 €)
+   y la flechita ▾. El motor lo escribe sin formato; aquí se reescribe después de dibujar, con el formato de la
+   primera celda con número de la selección. */
+{const r0=render;render=function(){r0();
+  if(!M||sumEl.classList.contains('off'))return;const st=stats(M);if(!st)return;
+  const t=tabOfM(M);let ref0=null;
+  for(const ref in t.cells){const {r,c}=parse(ref);if(!M.sel.some(g=>inR(g,r,c)))continue;
+    const v=t.cells[ref];if(v===''||v===undefined)continue;if(numOf(M,t,ref)!==null){ref0=ref;break}}
+  let txt=fmtNum(st.suma);
+  if(ref0){const sv=t.cells[ref0];t.cells[ref0]=st.suma;try{txt=disp(M,t,ref0)}finally{t.cells[ref0]=sv}}
+  sumEl.textContent='Suma: '+txt+' ▾';
+}}
+
+/* ---------- L3 · Paso a paso 2: el coste de las fotocopias (pestaña «1 y 2 Copias») ---------- */
+const COP=[['Administración',1250,980,1430],['Comercio',860,1120,740],['Informática',430,390,510],['Idiomas',1540,1310,1180],['Orientación',220,260,190]];
+DEFS['1 y 2 Copias']=()=>{
+  const cells={G2:'Precio por copia (€):',H2:0.03,A4:'Departamento',B4:'Octubre',C4:'Noviembre',D4:'Diciembre',E4:'Total',F4:'Coste (€)'},sty={};
+  COP.forEach((c,i)=>{const r=5+i;cells['A'+r]=c[0];cells['B'+r]=c[1];cells['C'+r]=c[2];cells['D'+r]=c[3];cells['E'+r]={f:'=SUMA(B'+r+':D'+r+')'}});
+  sf(sty,['G2'],{b:1,r:1});sf(sty,['H2'],{e:1});sf(sty,rg('A4:F4'),{h:1});sf(sty,rg('B5:D9'),{i:1});
+  sf(sty,rg('E5:E9'),{y:1,i:1});sf(sty,rg('F5:F9'),{y:1,e:1});
+  return{cells,sty,colW:{A:104,B:58,C:70,D:64,E:52,F:66,G:124,H:46},rowH:{4:30},nCols:8,rows:()=>[2,0,4,5,6,7,8,9],act:{r:5,c:6}};
+};
+ESC['dolar']={book:['1 y 2 Copias'],file:'L3 - Hoja de práctica',
+  ok:m=>{const t=tabOfM(m);return !m.edit&&t.cells.F9&&t.cells.F9.f==='=E9*$H$2'&&t.cells.F5.f==='=E5*$H$2'},
+  check:'F9 dice <code>=E9*$H$2</code>: la E ha cambiado (relativa) y <code>$H$2</code> no (fija).',
+  pasos:[
+    {tip:'Sin $, al copiar H2 pasa a H3, H4… (vacías) y sale 0.',async run(S){
+      S.say('En F5, el coste: =E5*H2 (en H2 está el precio de una copia)');
+      await S.type('F5','=E5*H2',{open:true});
+      S.say('Con el cursor justo detrás de H2, pulsa F4');await S.f4k();
+      S.say('H2 ha pasado a $H$2: fija. Intro');await S.commit('Intro');
+      S.say('Cópiala hasta F9 con el cuadradito de la esquina');await S.clickCell('F5');await S.fillDrag('F9');
+      S.say('F9 dice =E9*$H$2: la E ha bajado, $H$2 no');await S.clickCell('F9');await S.lookBar(1900);
+    }},
+    {async run(S){
+      S.say('¿F4 sube el volumen o el brillo? Entonces es Fn + F4');await S.press('Fn + F4',1700);
+      S.say('En un Chromebook: la lupa + 4');await S.press('Lupa + 4',1700);
+      S.say('O escribe los $ a mano: el $ es Mayús + 4');await S.press('Mayús + 4',1700);
+    }},
+    {async run(S){
+      S.say('Para cambiarla: clic en F5 y F2 (en un Chromebook, doble clic)');await S.clickCell('F5');await S.f2();
+      S.say('F4: H$2 (solo la fila fija)');await S.f4k();
+      S.say('F4: $H2 (solo la columna fija)');await S.f4k();
+      S.say('F4: H2 (sin $)');await S.f4k();
+      S.say('F4 otra vez: vuelve a $H$2');await S.f4k();
+      S.say('Esc: la dejas como estaba');await S.press('Esc',600);M.edit=null;render();await S.wait(700);
+    }},
+  ]};
+
+/* ---------- L1 · Paso a paso 5: el pedido de material de Secretaría (pestaña «5 Pedido») ---------- */
+const MAT=[['Paquete de folios A4 (500 hojas)',5,4.25],['Caja de bolígrafos azules (50)',2,12.9],['Archivadores de palanca',12,3.4],
+  ['Carpetas de gomas',20,0.95],['Grapas (caja de 1.000)',4,1.8],['Tóner para la impresora',1,68.5]];
+DEFS['5 Pedido']=()=>{
+  const cells={A3:'Artículo',B3:'Unidades',C3:'Precio unidad (€)',D3:'Importe (€)',A10:'Total'},sty={};
+  MAT.forEach((x,i)=>{const r=4+i;cells['A'+r]=x[0];cells['B'+r]=x[1];cells['C'+r]=x[2];cells['D'+r]={f:'=B'+r+'*C'+r}});
+  sf(sty,rg('A3:D3'),{h:1});sf(sty,rg('C4:C9'),{nf:'num',dec:2});sf(sty,rg('D4:D10'),{y:1,nf:'num',dec:2});sf(sty,['A10','D10'],{b:1});
+  return{cells,sty,colW:{A:206,B:66,C:84,D:80},rowH:{3:32},nCols:4,rows:()=>[3,4,5,6,7,8,9,10],act:{r:10,c:4}};
+};
+ESC['suma']={book:['5 Pedido'],file:'L1 - Hoja de práctica',
+  ok:m=>{const t=tabOfM(m);return disp(m,t,'D10')==='182,55'&&t.cells.D10.f==='=SUMA(D4:D9)'},
+  check:'D10 dice <b>182,55</b> y la barra, <code>=SUMA(D4:D9)</code>.',
+  pasos:[
+    {async run(S){
+      S.say('Clic en D10 y escribe =SUMA(');await S.type('D10','=SUMA(',{open:true});
+      S.say('Clic en D4 y, sin soltar, arrastra hasta D9');
+      await S.go('D4');await S.click();M.edit.text='=SUMA(D4';render();await S.wait(300);
+      for(let r=5;r<=9;r++){await S.go('D'+r,220);M.edit.text='=SUMA(D4:D'+r;render()}
+      S.say('D4:D9 quiere decir «de D4 hasta D9»');await S.wait(1200);
+    }},
+    {tip:'Si añades filas al final, el rango no llega: haz clic en el total y mira hasta qué fila suma.',async run(S){
+      if(!M.edit){M.edit={ti:M.ti,ref:'D10',text:'=SUMA(D4:D9'};render()}
+      S.say('Cierra el paréntesis');M.edit.text+=')';render();await S.wait(800);
+      S.say('Intro');await S.commit('Intro');
+      S.say('182,55. Clic en el total: la barra dice hasta dónde suma');await S.clickCell('D10');await S.lookBar(1900);
+    }},
+  ]};
+
+/* ===== esc-a-celdas.js ===== */
+{
+/* ================= Recordatorio · «Seleccionar, copiar y rellenar» y «Fórmulas y referencias» (motor de las lecciones 1 a 4) =================
+   Fichas: seleccionar, recuadro-suma, copiar, controlador, insertar, ancho, signos, orden, con-celdas, relativa, iva, otra-pestana.
+   Los datos: los de las hojas de práctica (L1 «4 Fórmulas»; L2 «2 Mover», «4 Pedido»; L3 «3 Presupuesto», «4 Factura», «Tarifas»)
+   y, cuando la ficha tiene su propio dibujo (seleccionar, recuadro-suma, controlador), los de ese dibujo.
+   Este archivo va dentro de un bloque { }: sus constantes son suyas. */
+/* los menús del botón derecho, resumidos (el de verdad es más largo: no cabría junto a una fila de abajo) */
+const ROWMENU=['Insertar 1 fila encima','Insertar 1 fila debajo','Eliminar fila','Modificar tamaño de fila'];
+const COLMENU=['Insertar 1 columna a la izquierda','Insertar 1 columna a la derecha','Eliminar columna','Modificar tamaño de columna'];
+/* escribir dentro de una fórmula que ya está abierta (después de un clic en una celda) */
+const typ=async(S,s)=>{for(const ch of s){M.edit.text+=ch;render();await S.wait(70)}await S.wait(200)};
+/* clic en la letra de una columna: toda la columna */
+const selCol=async(S,col)=>{await S.go('col:'+col);await S.click();const c=CI(col);M.sel=[{r1:1,r2:1000,c1:c,c2:c,colFull:true}];M.act={r:1,c};M.head={r:1,c};render();await S.wait(250)};
+/* el borde discontinuo de lo copiado o cortado */
+const marca=rng=>{const [a,b]=rng.split(':'),A=parse(a),B=parse(b||a);M.mq={r1:A.r,r2:B.r,c1:A.c,c2:B.c};render()};
+const ultFila=t=>{let mx=13;for(const k in t.cells){const r=parse(k).r;if(r>mx)mx=r}return mx};
+const L2='L2 - Hoja de práctica',L1F='L1 - Hoja de práctica',L3F='L3 - Hoja de práctica';
+
+/* ---------- el dibujo de la ficha «seleccionar» ---------- */
+DEFS['Ventas']=()=>{
+  const cells={B4:'Lun',C4:'Mar',D4:'Mié'},sty={};
+  [['Folios',4,6,3],['Clips',2,5,1],['Gomas',7,0,2],['Celo',1,3,4]].forEach((x,i)=>{const r=5+i;cells['A'+r]=x[0];cells['B'+r]=x[1];cells['C'+r]=x[2];cells['D'+r]=x[3]});
+  sf(sty,rg('A4:D4'),{h:1});
+  return{cells,sty,colW:{A:96,B:70,C:70,D:70},rowH:{4:28},nCols:4,rows:()=>[4,5,6,7,8],act:{r:5,c:2}};
+};
+ESC['seleccionar']={book:['Ventas'],file:L2,
+  ok:m=>{const s=m.sel;return s.length===2&&s[0].r1===5&&s[0].r2===8&&s[0].c1===2&&s[0].c2===2&&s[1].r1===5&&s[1].r2===8&&s[1].c1===4&&s[1].c2===4},
+  check:'el cuadro de nombres (arriba a la izquierda) dice lo que has seleccionado: <b>6:6</b>, <b>C:C</b>, <b>B5:D7</b>…',
+  pasos:[
+    {async run(S){
+      S.say('Una fila: clic en su número (el 6)');await S.clickRow(6);
+      S.say('El cuadro de nombres dice 6:6');await S.lookName(1100);
+      S.say('Una columna: clic en su letra (la C)');await selCol(S,'C');
+      S.say('Dice C:C');await S.lookName(1100);
+      S.say('Toda la hoja: Ctrl + A');await S.press('Ctrl + A',700);
+      M.sel=[{r1:1,r2:1000,c1:1,c2:26}];M.act={r:1,c:1};M.head={r:1,c:1};render();await S.lookName(1300);
+    }},
+    {async run(S){
+      S.say('Un rango: clic en B5 y, sin soltar, arrastra hasta D7');await S.drag('B5','D7');
+      S.say('El cuadro de nombres dice B5:D7');await S.lookName(1500);
+    }},
+    {tip:'Si sueltas la tecla Ctrl antes de tiempo, el primer rango se pierde.',async run(S){
+      S.say('Dos rangos a la vez: el primero (B5:B8), y el segundo con Ctrl pulsada (D5:D8)');
+      await S.selMulti(['B5:B8','D5:D8']);
+      S.say('Los dos quedan marcados');await S.wait(1300);
+    }},
+  ]};
+
+/* ---------- el dibujo de la ficha «recuadro-suma» ---------- */
+DEFS['Gastos']=()=>{
+  const cells={A4:'Concepto',B4:'Uds.',C4:'Precio',D4:'Importe'},sty={};
+  [['Sobres',4,3.1],['Grapas',1,8.45],['Tinta',3,6.83]].forEach((x,i)=>{const r=5+i;cells['A'+r]=x[0];cells['B'+r]=x[1];cells['C'+r]=x[2];cells['D'+r]={f:'=B'+r+'*C'+r}});
+  sf(sty,rg('A4:D4'),{h:1});sf(sty,rg('C5:D7'),{e:1});
+  return{cells,sty,colW:{A:96,B:56,C:70,D:80},rowH:{4:28},nCols:4,rows:()=>[4,5,6,7],act:{r:5,c:1}};
+};
+ESC['recuadro-suma']={book:['Gastos'],file:L2,
+  ok:m=>{const st=stats(m);return!!st&&Math.abs(st.suma-41.34)<1e-9&&st.contar===3&&popEl.style.display==='block'},
+  check:'abajo a la derecha: <b>Suma: 41,34</b>; al hacer clic, la media, el mínimo, el máximo y cuántas hay.',
+  pasos:[
+    {async run(S){
+      S.say('Selecciona D5:D7 (o clic en la letra D)');await S.drag('D5','D7');await S.wait(500);
+    }},
+    {async run(S){
+      S.say('Mira abajo a la derecha: Suma: 41,34');await S.go('sum');
+      sumEl.style.outline='3px solid #e8710a';await S.wait(1700);sumEl.style.outline='';
+    }},
+    {tip:'Recuento cuenta las celdas con algo (también texto); Contar números, solo las de números.',async run(S){
+      S.say('Clic en ella: Media, Mín., Máx., Recuento y Contar números');await S.openSum();await S.wait(2200);
+    }},
+  ]};
+
+/* ---------- L2 · Paso a paso 2: la agenda de la sala de reuniones (pestaña «2 Mover») ---------- */
+DEFS['2 Mover']=()=>{
+  const cells={C1:'Agenda',A4:'Día',B4:'Mañana',C4:'Tarde',
+    A5:'Lunes',B5:'Claustro',C5:'Tutorías',A6:'Martes',B6:'Reunión de departamento',A7:'Miércoles',B7:'Consejo escolar',C7:'Libre',
+    A9:'Viernes',B9:'Libre',C9:'Libre',A13:'Jueves',B13:'Reunión de departamento',C13:'Tutorías',E7:'¡Esta celda sobra!'},sty={};
+  sf(sty,['C1'],{ttl:1});sf(sty,rg('A4:C4'),{h:1});
+  return{cells,sty,colW:{A:90,B:176,C:96,D:24,E:210},rowH:{1:28},nCols:5,rows:()=>[1,0,4,5,6,7,8,9,0,13],act:{r:5,c:3}};
+};
+ESC['copiar']={book:['2 Mover'],file:L2,
+  ok:m=>{const c=tabOfM(m).cells;return c.C6==='Tutorías'&&c.A8==='Jueves'&&c.C8==='Tutorías'&&c.A13===undefined&&c.C5==='Tutorías'&&
+    typeof c.A1==='string'&&c.C1===undefined&&!m.mq},
+  check:'C6 dice Tutorías (y C5 también: era copiar); el jueves está en la fila 8 y la 13 ha quedado vacía (era cortar); el título, en A1.',
+  pasos:[
+    {tip:'Ctrl + C deja el original; Ctrl + X lo quita al pegar.',async run(S){
+      S.say('Copiar: clic en C5 y Ctrl + C');await S.clickCell('C5');await S.press('Ctrl + C',700);marca('C5');await S.wait(500);
+      S.say('Clic en C6 y Ctrl + V: C5 se queda');await S.clickCell('C6');await S.press('Ctrl + V',650);
+      tabOfM(M).cells.C6='Tutorías';render();await S.wait(500);
+      S.say('Esc quita el borde discontinuo');await S.press('Esc',600);M.mq=null;render();await S.wait(300);
+      S.say('Cortar: selecciona A13:C13 y Ctrl + X');await S.drag('A13','C13');await S.press('Ctrl + X',700);marca('A13:C13');await S.wait(500);
+      S.say('Clic en A8 y Ctrl + V: la fila 13 se vacía');await S.clickCell('A8');await S.press('Ctrl + V',650);
+      const t=tabOfM(M);for(const c of 'ABC'){t.cells[c+'8']=t.cells[c+'13'];delete t.cells[c+'13']}
+      M.mq=null;M.sel=[{r1:8,r2:8,c1:1,c2:3}];render();await S.wait(1000);
+    }},
+    {async run(S){
+      S.say('Mover: el título está en C1. Ratón en el borde de la celda: sale una mano');
+      await S.moveDrag('C1','A1');
+      S.say('Arrastrado hasta A1');await S.wait(1000);
+    }},
+  ]};
+
+/* ---------- el dibujo de la ficha «controlador» (pestaña «3 Series» de la L2) ---------- */
+DEFS['3 Series']=()=>{
+  const cells={A3:'Número',B3:'Mes',C3:'Pedido',D3:'Texto',A4:1,A5:2,B4:'enero',C4:'Pedido 1',D4:'X'},sty={};
+  sf(sty,rg('A3:D3'),{h:1});
+  return{cells,sty,colW:{A:80,B:90,C:90,D:80},rowH:{3:28},nCols:4,rows:()=>[3,4,5,6,7,8],act:{r:4,c:1}};
+};
+ESC['controlador']={book:['3 Series'],file:L2,
+  ok:m=>{const c=tabOfM(m).cells;return c.A7===4&&c.B7==='abril'&&c.C7==='Pedido 4'&&c.D7==='X'},
+  check:'A7 dice 4, B7 abril, C7 Pedido 4 y D7 X: la X se copia porque no acaba en número.',
+  pasos:[
+    {tip:'Con un 1 solo, sale 1, 1, 1: para contar, escribe 1 y 2 y selecciona los dos.',async run(S){
+      S.say('Son números: selecciona los dos primeros, A4 y A5');await S.drag('A4','A5');await S.wait(600);
+    }},
+    {async run(S){
+      S.say('Ratón en el cuadradito de la esquina (sale una cruz) y arrastra hasta la fila 7');await S.fillDrag('A7');
+      S.say('1, 2, 3, 4: una serie');await S.wait(900);
+      S.say('El mes, el pedido y la X: selecciona B4:D4 y el mismo cuadradito');await S.drag('B4','D4');await S.fillDrag('D7');
+      S.say('enero → abril y Pedido 1 → Pedido 4; la X, copiada');await S.ring(['B7','C7','D7'],1500);
+    }},
+  ]};
+
+/* ---------- L2 · Paso a paso 4: el pedido de Secretaría (pestaña «4 Pedido») ---------- */
+const PED2=[['Paquete de folios A4',6,4.25],['Bolígrafos azules (caja de 50)',2,12.9],['Archivadores de palanca',10,3.4],
+  ['Carpetas de gomas',15,0.95],['Tóner para la impresora',1,68.5],['Tóner para la impresora',1,68.5]];
+DEFS['4 Pedido']=()=>{
+  const cells={A1:'Paso a paso 4 · El pedido de Secretaría',A13:'Artículo',B13:'Unidades',C13:'Precio (€)',D13:'Importe (€)',E13:'Notas internas',
+    A20:'Total',D20:{f:'=SUMA(D14:D19)'}},sty={};
+  PED2.forEach((x,i)=>{const r=14+i;cells['A'+r]=x[0];cells['B'+r]=x[1];cells['C'+r]=x[2];cells['D'+r]={f:'=B'+r+'*C'+r}});
+  sf(sty,['A1'],{ttl:1});sf(sty,rg('A13:E13'),{h:1});sf(sty,rg('C14:D20'),{e:1});sf(sty,['A20','D20'],{b:1});
+  return{cells,sty,colW:{A:112,B:72,C:24,D:84,E:140},rowH:{13:22},nCols:5,merges:[{r1:1,c1:1,r2:1,c2:4}],
+    rows:t=>[1,0,...range(13,ultFila(t)+4)],act:{r:14,c:1}};
+};
+ESC['insertar']={book:['4 Pedido'],file:L2,
+  pre:m=>{const t=m.tabs[0];t.colW.A=210;t.colW.C=74},
+  ok:m=>{const t=tabOfM(m),c=t.cells;return t.nCols===4&&c.A17===undefined&&c.A20==='Total'&&c.D20&&c.D20.f==='=SUMA(D14:D19)'&&c.D18&&c.D18.f==='=B18*C18'&&c.E13===undefined},
+  check:'la fila 17 está vacía y el total, en D20, dice <code>=SUMA(D14:D19)</code>; la columna de las notas ya no está.',
+  pasos:[
+    {tip:'La fila nueva sale vacía y las de debajo bajan; la SUMA se ensancha sola si la fila está dentro del rango.',async run(S){
+      S.say('Botón derecho en el número 17 › Insertar 1 fila encima');
+      await S.headerMenu('row:17',ROWMENU,0,async()=>{insertRowF(M,M.ti,17);M.sel=[{r1:17,r2:17,c1:1,c2:26,rowFull:true}];M.act={r:17,c:1};M.head={r:17,c:1};render();await S.wait(600)});
+      S.say('Las de debajo bajan. El total, ahora en D21');await S.clickCell('D21');
+      S.say('La SUMA se ha ensanchado sola: D14:D20');await S.lookBar(1700);
+      S.say('El tóner está repetido: botón derecho en el 20 › Eliminar fila');
+      await S.headerMenu('row:20',ROWMENU,2,async()=>{const t=tabOfM(M);deleteRow(t,20);t.cells.D20={f:'=SUMA(D14:D19)'};selectCell(M,20,4);render();await S.wait(700)});
+      S.say('Se va la fila entera y las de debajo suben');await S.ring(['D20'],1300);
+    }},
+    {async run(S){
+      S.say('Columna: botón derecho en la letra E (las notas)');
+      await S.headerMenu('col:E',COLMENU,2,async()=>{deleteCol(tabOfM(M),5);selectCell(M,14,4);render();await S.wait(700)});
+      S.say('Eliminar columna: se va entera (Insertar 1 columna está en el mismo menú)');await S.wait(1300);
+    }},
+  ]};
+
+/* «Ajustar a los datos»: el texto más largo de la columna (sin el título combinado, que ocupa varias) */
+const fitData=(t,c)=>{let w=0;for(const ref in t.cells){const p=parse(ref);if(p.c!==c||(t.merges||[]).some(g=>g.r1===p.r&&g.c1===c&&g.c2>g.c1))continue;
+  const fl=flag(t,ref);w=Math.max(w,tw(disp(M,t,ref),!!fl.b||!!fl.h,12))}return Math.ceil(w)+14};
+/* el cuadro «Modificar tamaño de columna» con «Ajustar a los datos» */
+const ajustarDatos=async(S,col)=>{
+  const t=tabOfM(M),c=CI(col);
+  dlgEl.innerHTML='<h4>Modificar tamaño de columna</h4><div class="r on" data-d="esp">◉ Especificar el ancho de columna <input type="text" value="'+colWpx(t,c)+'" readonly style="width:60px"> píxeles</div><div class="r" data-d="aj">○ Ajustar a los datos</div><div class="bt"><span>Cancelar</span><span class="p" data-d="ok">Aceptar</span></div>';
+  dlgEl.style.display='block';await S.wait(900);
+  await S.go('dlg:aj',500);await S.click();
+  const esp=dlgEl.querySelector('[data-d="esp"]'),aj=dlgEl.querySelector('[data-d="aj"]');
+  esp.classList.remove('on');esp.firstChild.textContent='○ Especificar el ancho de columna ';aj.classList.add('on');aj.textContent='◉ Ajustar a los datos';
+  await S.wait(700);
+  await S.go('dlg:ok',500);dlgEl.querySelector('[data-d="ok"]').classList.add('on');await S.wait(300);await S.click();
+  dlgEl.style.display='none';t.colW[col]=fitData(t,c);render();await S.wait(400);
+};
+ESC['ancho']={book:['4 Pedido'],file:L2,
+  ok:m=>{const t=tabOfM(m);return t.colW.C>=fitWidth(m,t,3)-1&&t.colW.A>=fitData(t,1)-1&&t.rowH[13]===40},
+  check:'en la columna C se lee 4,25 entero; la A enseña los artículos enteros; la fila 13 es más alta.',
+  pasos:[
+    {tip:'Un número cortado parece otro: 4,25 se ve «4,2».',async run(S){
+      S.say('La columna C es estrecha: 4,25 no se ve entero');await S.ring(['C14','C15'],1400);
+      S.say('Doble clic en la raya entre la C y la D');await S.dblLine('C',fitWidth(M,tabOfM(M),3));
+      S.say('Se ajusta sola: 4,25');await S.wait(900);
+    }},
+    {async run(S){
+      S.say('O botón derecho en la letra A › Modificar tamaño de columna');
+      await S.headerMenu('col:A',COLMENU,3,async()=>{S.say('Ajustar a los datos › Aceptar');await ajustarDatos(S,'A')});
+      S.say('La A, a la medida del artículo más largo');await S.wait(1000);
+    }},
+    {async run(S){
+      S.say('El alto: botón derecho en el número 13 › Modificar tamaño de fila');
+      await S.headerMenu('row:13',ROWMENU,3,async()=>{S.say('Especificar el alto: 40 › Aceptar');await S.rowDialog(13,40)});
+      S.say('La fila 13, más alta');await S.wait(900);
+    }},
+  ]};
+
+/* ---------- L1 · Paso a paso 4: las primeras fórmulas (pestaña «4 Fórmulas») ---------- */
+const OPS=[['Sumar','=8400+5'],['Restar','=25-10'],['Multiplicar','=12*2'],['Dividir','=14/7'],['Porcentaje: el 6 % de 10','=10*6%'],
+  ['Potencia: 4 elevado a 2','=4^2'],['Varias operaciones','=100-20*2+3^2'],['Las mismas, con paréntesis','=(100-20)*2+3^2']];
+DEFS['4 Fórmulas']=()=>{
+  const cells={A1:'Paso a paso 4 · Las primeras fórmulas',A4:'Núm.',B4:'Qué hace',C4:'Fórmula',D4:'Escríbela aquí'},sty={};
+  OPS.forEach((x,i)=>{const r=5+i;cells['A'+r]=i+1;cells['B'+r]=x[0];cells['C'+r]=x[1]});
+  sf(sty,['A1'],{ttl:1});sf(sty,rg('A4:D4'),{h:1});sf(sty,rg('D5:D12'),{y:1});
+  return{cells,sty,colW:{A:44,B:182,C:130,D:130},rowH:{4:28},nCols:4,rows:()=>[1,0,...range(4,12)],act:{r:5,c:4}};
+};
+ESC['signos']={book:['4 Fórmulas'],file:L1F,
+  ok:m=>{const t=tabOfM(m),c=t.cells;return c.D5&&c.D5.f==='=8400+5'&&disp(m,t,'D5')==='8405'&&disp(m,t,'D7')==='24'&&disp(m,t,'D8')==='2'&&m.act.r===5&&m.act.c===4},
+  check:'D5 enseña <b>8405</b> y, al hacer clic, la barra dice <code>=8400+5</code>.',
+  pasos:[
+    {tip:'Sin el =, 8400+5 es texto: se queda a la izquierda y no calcula.',async run(S){
+      S.say('En D5: = y la cuenta, e Intro');await S.type('D5','=8400+5',{key:'Intro'});
+      S.say('La celda enseña el resultado: 8405');await S.ring(['D5'],1100);
+      S.say('Restar, multiplicar, dividir: igual');
+      await S.type('D6','=25-10',{key:'Intro',noclick:true});await S.type('D7','=12*2',{key:'Intro',noclick:true});await S.type('D8','=14/7',{key:'Intro',noclick:true});
+      await S.ring(['D6','D7','D8'],1000);
+    }},
+    {async run(S){
+      S.say('Clic en D5: la barra de fórmulas enseña la fórmula');await S.clickCell('D5');await S.lookBar(1800);
+    }},
+  ]};
+ESC['orden']={book:['4 Fórmulas'],file:L1F,
+  ok:m=>{const t=tabOfM(m);return disp(m,t,'D11')==='69'&&disp(m,t,'D12')==='169'&&t.cells.D12.f==='=(100-20)*2+3^2'},
+  check:'D11 da <b>69</b> y D12, con el paréntesis, <b>169</b>.',
+  pasos:[
+    {tip:'El orden: los %, las potencias (^), multiplicar y dividir, sumar y restar.',async run(S){
+      S.say('En D11: =100-20*2+3^2. Antes de Intro, piensa');await S.type('D11','=100-20*2+3^2',{open:true});
+      S.say('1.º la potencia: 3^2 = 9');await S.wait(1500);
+      S.say('2.º multiplicar: 20*2 = 40');await S.wait(1500);
+      S.say('3.º restar y sumar: 100 - 40 + 9 = 69');await S.wait(1500);
+      await S.commit('Intro');S.say('69');await S.ring(['D11'],1100);
+    }},
+    {async run(S){
+      S.say('Que reste antes de multiplicar: paréntesis');await S.type('D12','=(100-20)*2+3^2',{open:true,noclick:true});
+      S.say('Primero el paréntesis: 100 - 20 = 80; después 80*2 + 9');await S.wait(1800);
+      await S.commit('Intro');S.say('169: los mismos números, otro resultado');await S.ring(['D11','D12'],1600);
+      S.say('Clic en D12: la barra enseña el paréntesis');await S.clickCell('D12');await S.lookBar(1500);
+    }},
+  ]};
+
+/* ---------- L1 · Paso a paso 5: el pedido (la pestaña «5 Pedido» ya está en esc-a.js) ---------- */
+ESC['con-celdas']={book:['5 Pedido'],file:'L1 - Hoja de práctica',
+  pre:m=>{delete m.tabs[0].cells.D4},
+  ok:m=>{const t=tabOfM(m);return t.cells.D4&&t.cells.D4.f==='=B4*C4'&&disp(m,t,'D4')==='21,25'},
+  check:'D4 enseña <b>21,25</b> y la barra, <code>=B4*C4</code>; si cambias las unidades, el importe cambia solo.',
+  pasos:[
+    {tip:'=5*4,25 da lo mismo hoy, pero no cambia cuando cambia el dato.',async run(S){
+      S.say('Clic en D4 y escribe =');await S.type('D4','=',{open:true});
+      S.say('Clic en B4 (las unidades)');await S.clickCell('B4');
+      S.say('El signo: *');await typ(S,'*');
+      S.say('Clic en C4 (el precio) e Intro');await S.clickCell('C4');await S.commit('Intro');
+      S.say('21,25');await S.ring(['D4'],1100);
+    }},
+    {async run(S){
+      S.say('Clic en C4: es un dato; la barra dice 4,25, sin =');await S.clickCell('C4');await S.lookBar(1400);
+      S.say('Clic en D4: es una fórmula; la barra empieza por =');await S.clickCell('D4');await S.lookBar(1700);
+    }},
+  ]};
+
+/* ---------- L3 · Paso a paso 1: la referencia relativa (la pestaña «1 y 2 Copias» ya está en esc-a.js) ---------- */
+ESC['relativa']={book:['1 y 2 Copias'],file:L3F,
+  pre:m=>{const t=m.tabs[0];for(let r=5;r<=9;r++)delete t.cells['E'+r]},
+  ok:m=>{const c=tabOfM(m).cells;return c.E5&&c.E5.f==='=SUMA(B5:D5)'&&c.E6&&c.E6.f==='=SUMA(B6:D6)'&&c.E9&&c.E9.f==='=SUMA(B9:D9)'},
+  check:'E9 dice <code>=SUMA(B9:D9)</code>: cada fila suma las suyas.',
+  pasos:[
+    {async run(S){
+      S.say('En E5, el total de la primera fila: =SUMA(B5:D5)');await S.type('E5','=SUMA(B5:D5)',{key:'Intro'});await S.wait(500);
+    }},
+    {tip:'Si la fórmula usa una celda que no se tiene que mover, le falta el $.',async run(S){
+      S.say('Cópiala con el cuadradito hasta E9');await S.clickCell('E5');await S.fillDrag('E9');
+      S.say('Clic en E9: =SUMA(B9:D9). Ha bajado sola');await S.clickCell('E9');await S.lookBar(1900);
+    }},
+  ]};
+
+/* ---------- L3 · Paso a paso 3: el presupuesto del aula nueva (pestaña «3 Presupuesto») ---------- */
+const PRESUP=[['Silla de oficina',12,45],['Mesa de trabajo',6,89],['Armario con llave',2,150],['Pizarra blanca',1,65],['Papelera',6,7.5]];
+DEFS['3 Presupuesto']=()=>{
+  const cells={A1:'Paso 3 · Presupuesto de material para el aula nueva',G2:'IVA:',A4:'Artículo',B4:'Unidades',C4:'Precio sin IVA (€)',D4:'Base (€)',E4:'IVA (€)',F4:'Total (€)'},sty={};
+  PRESUP.forEach((c,i)=>{const r=5+i;cells['A'+r]=c[0];cells['B'+r]=c[1];cells['C'+r]=c[2];cells['D'+r]={f:'=B'+r+'*C'+r}});
+  sf(sty,['A1'],{ttl:1});sf(sty,['G2'],{b:1,r:1});sf(sty,['H2'],{nf:'pct',dec:0});sf(sty,rg('A4:F4'),{h:1,w:1});
+  sf(sty,rg('C5:C9'),{e:1});sf(sty,rg('D5:F9'),{y:1,e:1});
+  return{cells,sty,colW:{A:126,B:66,C:86,D:76,E:72,F:78,G:40,H:46},rowH:{1:28,4:36},nCols:8,rows:()=>[1,2,0,...range(4,9)],act:{r:5,c:4}};
+};
+ESC['iva']={book:['3 Presupuesto'],file:L3F,
+  ok:m=>{const t=tabOfM(m),c=t.cells;return c.H2===0.21&&c.E9&&c.E9.f==='=D9*$H$2'&&c.F9&&c.F9.f==='=D9+E9'&&disp(m,t,'F5')==='653,40'},
+  check:'E9 dice <code>=D9*$H$2</code> y F9, <code>=D9+E9</code>. Si el IVA cambia, solo cambias H2.',
+  pasos:[
+    {async run(S){
+      S.say('El IVA, en una sola celda: en H2 escribe 21%');await S.type('H2','21%',{open:true});
+      await S.commit('Intro');tabOfM(M).cells.H2=0.21;render();
+      S.say('Todas las fórmulas lo cogerán de aquí');await S.ring(['H2'],1300);
+    }},
+    {tip:'Sin el $, al copiar H2 pasa a H3, H4… (vacías) y el IVA sale 0.',async run(S){
+      S.say('IVA: en E5 escribe =D5* y clic en H2');await S.type('E5','=D5*',{open:true});await S.clickCell('H2');
+      S.say('F4: H2 pasa a $H$2');await S.f4k();
+      await S.commit('Intro');
+      S.say('Total: en F5, =D5+E5');await S.type('F5','=D5+E5',{key:'Intro'});await S.wait(500);
+    }},
+    {async run(S){
+      S.say('Selecciona E5:F5 y cópialas hasta la fila 9');await S.drag('E5','F5');await S.fillDrag('F9');
+      S.say('Clic en E9: =D9*$H$2. La D ha bajado; $H$2, no');await S.clickCell('E9');await S.lookBar(1900);
+    }},
+  ]};
+
+/* ---------- L3 · Paso a paso 4: la factura y la pestaña Tarifas ---------- */
+const TARIFAS=[['Copia en blanco y negro',0.03,900],['Copia en color',0.2,150],['Encuadernación',1.5,12],['Plastificación',0.8,25]];
+DEFS['4 Factura']=()=>{
+  const cells={A1:'Paso 4 · Factura de la reprografía · octubre',A4:'Servicio',B4:'Cantidad',C4:'Precio (€)',D4:'Importe (€)',E4:'IVA (€)',F4:'Total (€)',A9:'Total'},sty={};
+  TARIFAS.forEach((c,i)=>{cells['A'+(5+i)]=c[0];cells['B'+(5+i)]=c[2]});
+  sf(sty,['A1'],{ttl:1});sf(sty,rg('A4:F4'),{h:1});sf(sty,rg('B5:B8'),{i:1});sf(sty,rg('C5:F8'),{y:1,e:1});sf(sty,['A9'],{b:1});
+  return{cells,sty,colW:{A:168,B:66,C:74,D:76,E:66,F:72},rowH:{1:28},nCols:6,rows:()=>[1,0,...range(4,9)],act:{r:5,c:3}};
+};
+DEFS['Tarifas']=()=>{
+  const cells={A1:'Tarifas de la reprografía (precios sin IVA)',A2:'Servicio',B2:'Precio (€)',A8:'IVA',B8:0.21},sty={};
+  TARIFAS.forEach((c,i)=>{cells['A'+(3+i)]=c[0];cells['B'+(3+i)]=c[1]});
+  sf(sty,['A1'],{ttl:1});sf(sty,['A2','B2'],{h:1});sf(sty,rg('B3:B6'),{e:1});sf(sty,['A8'],{b:1});sf(sty,['B8'],{p:1});
+  return{cells,sty,colW:{A:196,B:96},rowH:{1:28},nCols:2,rows:()=>[1,2,3,4,5,6,0,8],act:{r:3,c:2}};
+};
+ESC['otra-pestana']={book:['4 Factura','Tarifas'],active:'4 Factura',file:L3F,
+  ok:m=>{const t=m.tabs[0];return m.ti===0&&!m.edit&&t.cells.C5&&t.cells.C5.f==='=Tarifas!B3'&&disp(m,t,'C5')==='0,03'},
+  check:'estás otra vez en 4 Factura; C5 enseña <b>0,03</b> y la barra, <code>=Tarifas!B3</code>.',
+  pasos:[
+    {tip:'No escribas «Tarifas!» a mano: Google lo escribe al hacer clic en la pestaña.',async run(S){
+      S.say('En 4 Factura, clic en C5 y escribe =');await S.type('C5','=',{open:true});
+      S.say('Sin pulsar Intro, clic en la pestaña Tarifas (abajo)');await S.clickTab(1);
+      S.say('Y clic en B3 (0,03): la barra dice =Tarifas!B3');await S.clickCell('B3');await S.lookBar(1500);
+    }},
+    {async run(S){
+      if(!M.edit){M.edit={ti:0,ref:'C5',text:'=Tarifas!B3'};M.ti=1;render()}
+      S.say('Intro: Google te devuelve a 4 Factura');await S.commit('Intro');
+      S.say('C5 dice 0,03');await S.ring(['C5'],1100);
+      S.say('Clic en C5: la barra dice =Tarifas!B3');await S.clickCell('C5');await S.lookBar(1800);
+    }},
+  ]};
+
+}
+
+/* ===== esc-a-formato.js ===== */
+{
+/* ================= Recordatorio · Formato (lección 4), con el motor de las lecciones 1 a 4 =================
+   Fichas: decimales, lo-que-vale, pegado-porcentaje, letra, combinar, ajuste, bordes, copiar-formato, alternos.
+   Los datos: los de las pestañas de la hoja de práctica de la L4 (1 Números, 2 Lo que ves, 6 Ventas) o, si la ficha
+   tiene su dibujo, los del dibujo (Presupuesto, Proveedores, Material, Tarifa). Empresas inventadas, como en la lección. */
+const F4L='L4 - Hoja de práctica';
+const sty=(m,ref)=>tabOfM(m).sty[ref]||{};
+
+/* La cursiva: el motor no la dibuja (el botón I no hace nada). Aquí se marca con «it» y se pinta encima. */
+if(!render.__it){
+  const r0=render;
+  render=function(){r0();const t=M&&tabOfM(M);if(!t)return;
+    for(const ref in t.sty)if(t.sty[ref].it){const td=inner.querySelector('td[data-ref="'+ref+'"]');if(td)td.style.fontStyle='italic'}};
+  render.__it=true;
+}
+
+/* ---------- 1 Números (L4, Paso a paso 1): el mismo número con formatos distintos ---------- */
+DEFS['1 Números']=()=>{
+  const cells={A4:'Formato',B4:'El número'},sty={};
+  [['Número',1234.5],['Moneda',1234.5],['Moneda redondeada',1234.5],['Porcentaje',0.21],['Porcentaje sin decimales',0.075],['Fecha',46307],['Hora',0.75]]
+    .forEach((f,i)=>{cells['A'+(5+i)]=f[0];cells['B'+(5+i)]=f[1]});
+  sf(sty,['A4','B4'],{h:1});
+  return{cells,sty,merges:[],colW:{A:190,B:110,C:90},rowH:{4:28},nCols:3,rows:()=>[4,5,6,7,8,9,10,11],act:{r:5,c:2}};
+};
+ESC['decimales']={book:['1 Números'],file:F4L,
+  ok:m=>{const t=tabOfM(m);return disp(m,t,'B6')==='1.234,50 €'&&disp(m,t,'B7')==='1.235 €'&&disp(m,t,'B5')==='1.234,50'&&
+    sty(m,'B9').nf==='pct'&&disp(m,t,'B10')==='12/10/2026'&&barText(m,t,'B7')==='1234,5'},
+  check:'B7 se ve <b>1.235 €</b>, pero la barra dice <b>1234,5</b>: el formato cambia lo que ves, no el número.',
+  pasos:[
+    {async run(S){
+      S.say('Clic en B6 y pulsa € (Formatear como moneda)');await S.clickCell('B6');await S.btn('eur');
+      S.say('Se ve 1.234,50 €');await S.ring(['B6'],1000);
+      S.say('Clic en B9 (0,075) y pulsa % (Formatear como porcentaje)');await S.clickCell('B9');await S.btn('pct');
+      S.say('Se ve 7,50%');await S.ring(['B9'],1000);
+    }},
+    {tip:'Quitar decimales no redondea el número: la barra de fórmulas sigue diciendo 7,5%.',async run(S){
+      S.say('Con B9: dos veces Reducir decimales');await S.clickCell('B9');await S.btn('decm');await S.btn('decm');
+      S.say('Se ve 8%, pero la barra dice 7,5%');await S.lookBar(1500);
+      S.say('Aumentar decimales: vuelve a salir un decimal');await S.btn('decp');
+      S.say('7,5%');await S.ring(['B9'],1000);
+    }},
+    {async run(S){
+      S.say('Clic en B5 y abre Formato › Número › Número');await S.clickCell('B5');await S.menu(['Formato','Número','Número']);
+      S.say('B7: Formato › Número › Moneda (redondeado)');await S.clickCell('B7');await S.menu(['Formato','Número','Moneda (redondeado)']);
+      S.say('Se ve 1.235 €, pero la barra sigue diciendo 1234,5');await S.lookBar(1500);
+      S.say('B10: Formato › Número › Fecha. El 46307 es el 12/10/2026');await S.clickCell('B10');await S.menu(['Formato','Número','Fecha']);
+      await S.ring(['B10'],1100);
+    }},
+  ]};
+
+/* ---------- 2 Lo que ves (L4, Paso a paso 2): los decimales que el formato esconde ---------- */
+DEFS['2 Lo que ves']=()=>{
+  const cells={A4:'Albarán de la papelería',B4:'Importe (€)',A10:'Total',B10:{f:'=SUMA(B5:B9)'}},sty={};
+  [['Caja de bolígrafos',12.40],['Archivadores',8.45],['Grapas',3.49],['Notas adhesivas',5.45],['Cartucho de tinta',20.49]]
+    .forEach((f,i)=>{cells['A'+(5+i)]=f[0];cells['B'+(5+i)]=f[1]});
+  sf(sty,['A4','B4','A10','B10'],{b:1});sf(sty,rg('B5:B10'),{nf:'eur',dec:0});
+  return{cells,sty,merges:[],colW:{A:170,B:100,C:90},rowH:{},nCols:3,rows:()=>[4,5,6,7,8,9,10],act:{r:10,c:2}};
+};
+ESC['lo-que-vale']={book:['2 Lo que ves'],file:F4L,
+  ok:m=>{const t=tabOfM(m);return disp(m,t,'B10')==='50,28 €'&&disp(m,t,'B5')==='12,40 €'},
+  check:'B10 dice <b>50,28 €</b>, y la suma de lo que ves cuadra.',
+  pasos:[
+    {async run(S){
+      S.say('Lo que ves: 12 + 8 + 3 + 5 + 20 = 48');await S.ring(['B5','B6','B7','B8','B9'],1800);
+      S.say('Pero el total dice 50 €');await S.ring(['B10'],1200);
+      S.say('Clic en B5 y mira la barra: 12,4. Ahí está el número entero');await S.clickCell('B5');await S.lookBar(1600);
+      S.say('La hoja suma 12,40 + 8,45 + 3,49 + 5,45 + 20,49 = 50,28');await S.clickCell('B10');await S.lookBar(1400);
+    }},
+    {tip:'Quitar decimales «para que quede limpio» hace que el total parezca mal sumado.',async run(S){
+      S.say('Selecciona B5:B10 y dos veces Aumentar decimales');await S.sel('B5:B10');await S.btn('decp');await S.btn('decp');
+      S.say('Ahora lo que ves es lo que se suma: 50,28 €');await S.ring(['B10'],1400);
+    }},
+  ]};
+
+/* ---------- 6 Ventas (L4, Paso a paso 6): copiar el formato a otra tabla, borrarlo y la celda que se queda en % ---------- */
+const V1=[['Enero',12450,6380,7920],['Febrero',11870,5940,7310],['Marzo',13620,6810,8150],['Abril',14280,7150,8640],['Mayo',15930,7720,9380],['Junio',17460,8240,10270]];
+const V2=[['Julio',19850,9120,11640],['Agosto',21340,9870,12510],['Septiembre',15120,7430,8960],['Octubre',13980,6920,8290],['Noviembre',12760,6450,7840],['Diciembre',16890,8310,9970]];
+DEFS['6 Ventas']=()=>{
+  const cells={},sty={};
+  const tabla=(f0,titulo,datos)=>{
+    cells['A'+f0]=titulo;['Mes','Tienda Palma','Tienda Inca','Tienda Manacor','Total'].forEach((x,i)=>cells[L(i+1)+(f0+1)]=x);
+    datos.forEach((f,i)=>{const k=f0+2+i;cells['A'+k]=f[0];cells['B'+k]=f[1];cells['C'+k]=f[2];cells['D'+k]=f[3];cells['E'+k]={f:'=SUMA(B'+k+':D'+k+')'}});
+    const ft=f0+2+datos.length;cells['A'+ft]='Total';
+    for(const c of 'BCDE')cells[c+ft]={f:'=SUMA('+c+(f0+2)+':'+c+(ft-1)+')'};
+  };
+  tabla(3,'Ventas del primer semestre (€)',V1);tabla(15,'Ventas del segundo semestre (€)',V2);
+  /* la tabla de arriba, ya con su formato (el Paso a paso 6 lo pone antes de copiarlo) */
+  sf(sty,['A3'],{b:1,fs:12});
+  sf(sty,rg('A4:E4'),{b:1,al:'c',bg:'azul oscuro 3',fc:'blanco'});
+  sf(sty,rg('B5:E11'),{nf:'eur',dec:0});
+  sf(sty,rg('A11:E11'),{b:1,bd:'t'});
+  cells.G4='Datos de la empresa';cells.G5='Número de tiendas:';cells.H5=0.15;sf(sty,['H5'],{nf:'pct',dec:2});
+  cells.G7='Notas de una compañera';sf(sty,['G4','G7'],{b:1});
+  ['Revisar marzo','Llamar a Inca','Cerrar junio','Pedir datos de julio'].forEach((x,i)=>{cells['G'+(8+i)]=x;
+    sf(sty,['G'+(8+i)],{ff:'Comic Sans MS',fs:13,fc:'#c00000',bg:'#ffff00',bd:'tblr'})});
+  return{cells,sty,merges:[],colW:{A:70,B:84,C:78,D:108,E:80,F:12,G:138,H:52},rowH:{},nCols:8,
+    rows:()=>[3,4,5,6,7,8,9,10,11,0,15,16,17,18,0,23],act:{r:3,c:1}};
+};
+ESC['pegado-porcentaje']={book:['6 Ventas'],file:F4L,
+  pre:m=>{const t=tabOfM(m);t.cells.H5=0.03},            // alguien hizo Supr y escribió 3: la celda se quedó en %
+  ok:m=>{const t=tabOfM(m);return t.cells.H5===3&&!sty(m,'H5').nf&&disp(m,t,'H5')==='3'},
+  check:'H5 dice <b>3</b> (sin %) y la barra, <b>3</b>.',
+  pasos:[
+    {tip:'Supr y Formato › Borrar formato no lo quitan: es Formato › Número › Automático.',async run(S){
+      S.say('En H5 van las tiendas: se escribió 3 y sale 3,00%');await S.clickCell('H5');await S.lookBar(1500);
+      S.say('Formato › Número › Automático');await S.menu(['Formato','Número','Automático']);
+      S.say('El % se ha ido: se ve 0,03 (lo que se guardó)');await S.ring(['H5'],1300);
+    }},
+    {async run(S){
+      S.say('Vuelve a escribir el número: 3');await S.type('H5','3',{key:'Intro'});
+      S.say('Ahora sí: 3');await S.clickCell('H5');await S.lookBar(1300);
+    }},
+  ]};
+/* el cursor, a la celda de verdad aunque su texto se salga a las de la derecha (el motor apunta al centro de todo) */
+const enCol=async(S,ref,dur)=>{const r=rc(cellTd(ref)),h=rc(inner.querySelector('th[data-col="'+ref.match(/^[A-Z]+/)[0]+'"]'));
+  setCur({x:h.x+h.w/2,y:r.y+r.h/2},curEl.dataset.k,S.fast?0:dur*S.pace/speed);await S.wait(dur+30)};
+ESC['copiar-formato']={book:['6 Ventas'],file:F4L,
+  ok:m=>{const t=tabOfM(m);return sty(m,'A16').bg==='azul oscuro 3'&&sty(m,'B17').nf==='eur'&&sty(m,'A23').b===1&&!sty(m,'G8').ff&&disp(m,t,'E23')==='207.250 €'},
+  check:'la tabla de abajo se ve igual que la de arriba; las notas de G8:G11, normales.',
+  pasos:[
+    {async run(S){
+      const pb=$('#tool [data-tb="paint"]');pb.classList.remove('press');
+      S.say('La tabla de arriba ya está bien: selecciona A3:E11');await S.sel('A3:E11');
+      S.say('Pulsa Copiar formato (el rodillo)');await S.btn('paint');pb.classList.add('press');
+      M.mq={r1:3,r2:11,c1:1,c2:5};render();await S.wait(1000);
+    }},
+    {tip:'Un clic en la primera celda: si haces clic en A16 en lugar de A15, todo queda una fila más abajo.',async run(S){
+      const pb=$('#tool [data-tb="paint"]');
+      if(!M.mq){M.mq={r1:3,r2:11,c1:1,c2:5};pb.classList.add('press');render()}
+      S.say('Un clic en A15, donde empieza la otra tabla');await enCol(S,'A15',800);await S.click();
+      copyFmt(tabOfM(M),'A3:E11','A15');M.mq=null;pb.classList.remove('press');
+      M.sel=[{r1:15,r2:23,c1:1,c2:5}];M.act={r:15,c:1};M.head={r:15,c:1};render();
+      S.say('La tabla de abajo queda igual que la de arriba');await S.wait(1400);
+    }},
+    {async run(S){
+      S.say('Las notas de G8:G11: selecciónalas y Formato › Borrar formato');await S.sel('G8:G11');await S.menu(['Formato','Borrar formato']);
+      S.say('Quita letra, colores y bordes; lo escrito se queda');await S.wait(1200);
+      S.say('Un % no se va así: eso es Formato › Número › Automático');await S.ring(['H5'],1500);
+    }},
+  ]};
+
+/* ---------- Presupuesto (el dibujo de la ficha «combinar»): combinar y la letra ---------- */
+const PRE=[['Folios A4 (500 hojas)',4.25,5],['Bolígrafos azules',1.30,20],['Carpetas de gomas',0.70,50],['Archivadores',2.25,12]];
+DEFS['Presupuesto']=()=>{
+  const cells={B2:'PRESUPUESTO DE MATERIAL',B4:'Artículo',C4:'Precio',D4:'Uds.',E4:'Importe'},sty={};
+  PRE.forEach((f,i)=>{const k=5+i;cells['B'+k]=f[0];cells['C'+k]=f[1];cells['D'+k]=f[2];cells['E'+k]={f:'=C'+k+'*D'+k}});
+  sf(sty,['B2'],{b:1,fs:12});sf(sty,rg('C5:C8'),{nf:'eur',dec:2});sf(sty,rg('E5:E8'),{nf:'eur',dec:2});
+  return{cells,sty,merges:[],colW:{A:30,B:170,C:80,D:56,E:88},rowH:{2:30},nCols:5,rows:()=>[1,2,3,4,5,6,7,8,9],act:{r:2,c:2}};
+};
+ESC['combinar']={book:['Presupuesto'],file:F4L,
+  ok:m=>{const t=tabOfM(m);return(t.merges||[]).some(g=>g.r1===2&&g.c1===2&&g.r2===2&&g.c2===5)&&sty(m,'B2').al==='c'},
+  check:'B2:E2 es una sola celda y el título está en el centro, encima de la tabla.',
+  pasos:[
+    {async run(S){S.say('Selecciona las celdas del título: B2:E2');await S.sel('B2:E2');await S.wait(500)}},
+    {async run(S){
+      S.say('Pulsa Combinar celdas');await S.sel('B2:E2');await S.btn('merge');
+      S.say('Clic fuera: las cuatro celdas son ahora una sola, sin rayas');await S.clickCell('C8');await S.ring(['B2'],1600);
+    }},
+    {tip:'Si el título aún no cabe, ensancha la columna (Modificar tamaño de columna).',async run(S){
+      S.say('Clic en el título y Alineación horizontal › Centro');await S.clickCell('B2');await S.btn('halign','Centro');
+      S.say('El título queda en el centro, encima de la tabla');await S.ring(['B2'],1300);
+    }},
+  ]};
+ESC['letra']={book:['Presupuesto'],file:F4L,
+  ok:m=>{const f=sty(m,'C4');return f.ff==='Verdana'&&f.fs===11&&f.b===1&&f.it===1&&f.fc==='blanco'&&f.bg==='azul oscuro 3'},
+  check:'la cabecera (B4:E4) está en Verdana 11, negrita y cursiva, con la letra blanca sobre azul.',
+  pasos:[
+    {tip:'Lo que no está seleccionado no cambia: mira el cuadro de nombres.',async run(S){
+      S.say('Selecciona la cabecera: B4:E4');await S.sel('B4:E4');
+      S.say('El cuadro de nombres dice B4:E4');await S.lookName(1200);
+    }},
+    {async run(S){
+      if(selName(M)!=='B4:E4')S.setSel('B4:E4');
+      S.say('Fuente: Verdana');await S.btn('font','Verdana');
+      S.say('Tamaño de fuente: 11');await S.btn('size',11);
+      S.say('Negrita: el botón B (o Ctrl + B)');await S.btn('bold');
+      S.say('Cursiva con el teclado: Ctrl + I (o el botón I)');await S.press('Ctrl + I',900);
+      setSty(tabOfM(M),selRefs(M),{it:1});render();await S.wait(700);
+    }},
+    {async run(S){
+      if(selName(M)!=='B4:E4')S.setSel('B4:E4');
+      S.say('Color del texto (la A subrayada): blanco');await S.btn('fcol','blanco');
+      S.say('Color de relleno (el bote de pintura): azul oscuro 3');await S.btn('fill','azul oscuro 3');
+      S.say('Haz clic fuera para verlo bien');await S.clickCell('B9');await S.ring(['B4','C4','D4','E4'],1200);
+    }},
+  ]};
+
+/* ---------- Proveedores (el dibujo de la ficha «ajuste»): un texto que no cabe ---------- */
+DEFS['Proveedores']=()=>{
+  const cells={},sty={};
+  ['Código','Proveedor','Población','C. P.','Reparto','Observaciones','Pedidos'].forEach((x,i)=>cells[L(i+1)+'4']=x);
+  [['0012','Papelería del Puerto','Palma','07015','Martes','Entrega por la tarde, llamar antes',14],
+   ['0045','Muebles Inca','Inca','07300','Jueves','Montaje incluido en los pedidos grandes',3],
+   ['0103','Informática Llevant','Manacor','07500','Lunes','Revisa las impresoras cada trimestre',6]]
+    .forEach((f,i)=>f.forEach((v,j)=>cells[L(j+1)+(5+i)]=v));
+  sf(sty,rg('A4:G4'),{b:1});sf(sty,rg('A4:G7'),{va:'b'});   // como en Google: abajo de la celda
+  return{cells,sty,merges:[],colW:{A:52,B:140,C:70,D:50,E:60,F:150,G:62},rowH:{},nCols:7,rows:()=>[3,4,5,6,7,8,9],act:{r:5,c:6}};
+};
+ESC['ajuste']={book:['Proveedores'],file:F4L,
+  ok:m=>sty(m,'F5').w===1&&sty(m,'F7').w===1&&sty(m,'A4').al==='c'&&sty(m,'G7').va==='m',
+  check:'las observaciones se leen enteras, en dos líneas; la cabecera, centrada, y todo, en el medio de la fila.',
+  pasos:[
+    {tip:'Un texto largo se corta si la celda de la derecha tiene algo: ponle Ajuste.',async run(S){
+      S.say('El texto de F5 se corta: en G5 hay algo');await S.ring(['F5'],1300);
+      S.say('Selecciona F5:F7 › Ajuste de texto › Ajuste');await S.sel('F5:F7');await S.btn('wrap','Ajuste');
+      S.say('El texto baja de línea y la fila se hace más alta');await S.wait(1300);
+    }},
+    {async run(S){
+      S.say('La cabecera, A4:G4: Alineación horizontal › Centro');await S.sel('A4:G4');await S.btn('halign','Centro');
+      S.say('Toda la tabla, A4:G7: Alineación vertical › Medio');await S.sel('A4:G7');await S.btn('valign','Medio');
+      S.say('Cada dato queda en el medio de su fila');await S.clickCell('C9');await S.wait(1000);
+    }},
+  ]};
+
+/* ---------- Material (el dibujo de la ficha «bordes») ---------- */
+DEFS['Material']=()=>{
+  const cells={B4:'Artículo',C4:'Uds.',D4:'Importe',B5:'Folios',C5:5,D5:21.25,B6:'Clips',C6:10,D6:8.5,C7:'Total',D7:{f:'=SUMA(D5:D6)'}},sty={};
+  sf(sty,rg('B4:D4'),{b:1});sf(sty,rg('D5:D7'),{nf:'eur',dec:2});sf(sty,['C7','D7'],{b:1});
+  return{cells,sty,merges:[],colW:{A:40,B:130,C:70,D:96},rowH:{},nCols:5,rows:()=>[2,3,4,5,6,7,8,9],act:{r:4,c:2}};
+};
+const BD=(m,ref)=>sty(m,ref).bd||'';
+ESC['bordes']={book:['Material'],file:F4L,
+  ok:m=>rg('B4:D6').every(r=>['t','b','l','r'].every(x=>BD(m,r).includes(x)))&&BD(m,'C7').includes('l')&&BD(m,'D7').includes('r')&&BD(m,'D7').includes('b'),
+  check:'cada celda de B4:D6 tiene sus cuatro líneas; el total, una caja alrededor.',
+  pasos:[
+    {tip:'Sin bordes, la tabla impresa o enviada no tiene líneas: la cuadrícula gris no sale.',async run(S){
+      S.say('Selecciona la tabla: B4:D6');await S.sel('B4:D6');await S.wait(400);
+    }},
+    {async run(S){
+      if(selName(M)!=='B4:D6')S.setSel('B4:D6');
+      S.say('Bordes › Todos los bordes');await S.btn('border','Todos los bordes');
+      S.say('Cada celda, con sus cuatro líneas');await S.clickCell('B9');await S.wait(1100);
+    }},
+    {async run(S){
+      S.say('Para el total: selecciona C7:D7');await S.sel('C7:D7');
+      S.say('Bordes › Bordes exteriores (o Borde superior)');await S.btn('border','Bordes exteriores');
+      S.say('Una caja alrededor del total');await S.clickCell('B9');await S.wait(1100);
+    }},
+  ]};
+
+/* ---------- Tarifa (el dibujo de la ficha «alternos») ---------- */
+DEFS['Tarifa']=()=>{
+  const cells={A1:'Tarifa de la papelería',A4:'Producto',B4:'Precio'},sty={};
+  [['Bolígrafo',0.45],['Grapadora',6.90],['Archivador',3.20],['Tijeras',2.75]].forEach((f,i)=>{cells['A'+(5+i)]=f[0];cells['B'+(5+i)]=f[1]});
+  sf(sty,['A1'],{ttl:1});sf(sty,rg('B5:B8'),{nf:'eur',dec:2});
+  return{cells,sty,merges:[],colW:{A:170,B:96,C:80},rowH:{1:28},nCols:3,rows:()=>[1,2,3,4,5,6,7,8,9],act:{r:4,c:1}};
+};
+/* el panel de Colores alternos, como lo abre el motor (S.altPanel), pero en dos pasos: abrirlo y elegir */
+const altAbre=()=>{const g=lastSel(M),t=tabOfM(M);
+  if(!t.alt)t.alt={r1:g.r1,r2:g.r2,c1:g.c1,c2:g.c2,head:true,style:'gris'};render();
+  dlgEl.innerHTML='<h4>Colores alternos</h4><div class="r">Aplicar al rango: <b>'+selName(M)+'</b></div><div class="r" data-d="head">☑ Encabezado</div><div class="r">Estilos predeterminados</div><div class="sw"><i data-d="s0" style="background:linear-gradient(#757575 33%,#fff 33% 66%,#eee 66%)"></i><i data-d="s1" style="background:linear-gradient(#4285f4 33%,#fff 33% 66%,#e8f0fe 66%)"></i></div><div class="bt"><span class="p" data-d="ok">Hecho</span></div>';
+  dlgEl.style.cssText='display:block;left:auto;right:10px;transform:none;top:56px;width:230px'};
+ESC['alternos']={book:['Tarifa'],file:F4L,
+  ok:m=>{const a=tabOfM(m).alt;return!!a&&a.head&&a.r1===4&&a.r2===8&&a.c1===1&&a.c2===2&&a.style==='azul'},
+  check:'la cabecera sale de otro color y las filas, una sí y otra no.',
+  pasos:[
+    {tip:'Selecciona también la cabecera (la fila 4): así sale de otro color.',async run(S){
+      S.say('Selecciona la tabla con la cabecera: A4:B8');await S.sel('A4:B8');await S.wait(400);
+    }},
+    {async run(S){
+      if(selName(M)!=='A4:B8')S.setSel('A4:B8');
+      S.say('Formato › Colores alternos');await S.menu(['Formato','Colores alternos'],{open:true});
+      closeAll();altAbre();S.say('A la derecha se abre el panel, y la tabla ya sale con colores');await S.wait(1500);
+    }},
+    {async run(S){
+      if(selName(M)!=='A4:B8')S.setSel('A4:B8');
+      if(dlgEl.style.display!=='block')altAbre();
+      S.say('Deja marcado Encabezado');await S.go('dlg:head',520);await S.wait(500);
+      S.say('Elige un estilo');await S.go('dlg:s1',520);await S.click();dlgEl.querySelector('[data-d="s1"]').classList.add('on');
+      tabOfM(M).alt.style='azul';render();await S.wait(800);
+      S.say('Y pulsa Hecho');await S.go('dlg:ok',500);dlgEl.querySelector('[data-d="ok"]').classList.add('on');await S.wait(300);await S.click();
+      dlgEl.style.cssText='';dlgEl.style.display='none';await S.wait(300);
+      S.say('Una fila sí y otra no; la cabecera, de otro color');await S.clickCell('C9');await S.wait(1100);
+    }},
+  ]};
+
+}
+
+/* ===== esc-a-ventana.js ===== */
+{
+/* ================= Recordatorio · «La ventana y el archivo» y «Escribir datos» (motor de las lecciones 1 a 4) =================
+   Fichas: celda, deshacer, pestanas, configuracion, archivo, escribir, tipo-dato, ceros, fechas.
+   Las pestañas son las de la hoja de práctica de la L1: «1 Ventana» (los departamentos y sus extensiones) y «3 Datos»
+   (los catorce datos de «¿qué tipo de dato es?»). El texto de cada paso sale de fichas.py.
+   Lo que este motor no dibuja (el menú Archivo, el botón +, el color de una pestaña, deshacer, las horas), se añade
+   aquí, sin tocar el motor: el menú Archivo resumido, el + solo en las fichas que lo piden (M.plus), deshacer con
+   copias de la hoja y la hora escrita como 8:45 (a la derecha, como la enseña la L1). */
+const V1='1 Ventana',D3='3 Datos',FILE1='L1 - Hoja de práctica';
+DEFS[V1]=()=>{
+  const cells={A1:'Paso a paso 1 · Conoce la ventana',A3:'Departamento',B3:'Extensión',C3:'Planta'},sty={};
+  [['Conserjería',100,'Baja'],['Secretaría',201,'Baja'],['Jefatura de estudios',305,'Primera'],['Orientación',310,'Primera'],['Biblioteca',120,'Baja']]
+    .forEach((f,i)=>{const r=4+i;cells['A'+r]=f[0];cells['B'+r]=f[1];cells['C'+r]=f[2]});
+  sf(sty,['A1'],{b:1});sf(sty,rg('A3:C3'),{h:1});
+  return{cells,sty,colW:{A:150,B:74,C:74,D:64,E:64},rowH:{3:28},nCols:5,rows:()=>[1,0,3,4,5,6,7,8,9,10],act:{r:1,c:1}};
+};
+const DATOS3=['Carpetas de gomas','40','7,25','7.25','1.500','15/10/2026','31/11/2026','8:45','8.45','30 €','07015',"'07015",'5*3','=5*3'];
+DEFS[D3]=()=>{
+  const cells={A1:'Paso a paso 3 · ¿Qué tipo de dato es?',A4:'Núm.',B4:'Escribe exactamente esto…',C4:'…aquí'},sty={};
+  DATOS3.forEach((d,i)=>{const r=5+i;cells['A'+r]=i+1;cells['B'+r]=d});
+  sf(sty,['A1'],{b:1});sf(sty,rg('A4:C4'),{h:1});sf(sty,rg('C5:C18'),{y:1});
+  return{cells,sty,colW:{A:44,B:178,C:132,D:64},rowH:{4:30},nCols:4,rows:()=>[1,0,4,...range(5,18)],act:{r:5,c:3}};
+};
+/* las filas que se ven en cada ficha (las demás, «⋮») */
+const soloFilas=(name,rows)=>m=>{const t=m.tabs.find(x=>x.name===name);t.rows=()=>rows};
+
+/* ---- lo que el motor no trae ---- */
+const addMenu=(top,items)=>{const cur=MENUS[top]||(MENUS[top]=[]);for(const it of items)if(!cur.some(x=>x[0]===it[0]))cur.push(it)};
+addMenu('Archivo',[['Nuevo'],['Abrir'],['Importar'],['Hacer una copia'],['Compartir'],['Correo electrónico'],
+  ['Descargar',['Microsoft Excel (.xlsx)','Documento OpenDocument (.ods)','PDF (.pdf)','Valores separados por comas (.csv)']],
+  ['Cambiar nombre'],['Mover'],['Mover a la papelera'],['Historial de versiones'],['Configuración'],['Imprimir']]);
+{const r0=render;render=function(){r0();if(M&&M.plus&&!tbarEl.querySelector('.plus'))tbarEl.insertAdjacentHTML('afterbegin','<span class="plus" title="Añadir hoja">+</span>')}}
+const dlg=html=>{dlgEl.innerHTML=html;dlgEl.style.display='block'};
+const dq=s=>dlgEl.querySelector('[data-d="'+s+'"]');
+async function dlgClick(S,d,ms=480){await S.go('dlg:'+d,ms);dq(d).classList.add('on');await S.wait(280);await S.click()}
+async function aviso(S,a,b,ms=1700){popEl.innerHTML='<div><span>'+a+'</span><b>'+b+'</b></div>';popEl.style.display='block';await S.wait(ms);popEl.style.display='none'}
+/* escribir una hora (8:45): a la derecha, como en la L1; el motor no entiende las horas */
+async function typeHora(S,ref,text){
+  await S.type(ref,text,{open:true});chip('Intro',true);
+  const t=tabOfM(M),[h,mi]=text.split(':'),p=parse(ref);
+  t.cells[ref]={n:(+h*60+ +mi)/1440,show:text};M.edit=null;selectCell(M,p.r+1,p.c);render();
+  await S.wait(400);chip('',false);
+}
+const val=(m,name,ref)=>m.tabs.find(x=>x.name===name).cells[ref];
+/* una tecla que hace algo enseguida: se ve la tecla y, a la vez, el efecto */
+async function tecla(S,k,fx,ms=900){chip(k,true);fx();render();await S.wait(ms);chip('',false)}
+
+/* ---------- L1 · Filas, columnas y celdas: el cuadro de nombres ---------- */
+ESC['celda']={book:[V1],file:FILE1,
+  ok:m=>tabOfM(m).name===V1&&m.act.r===6&&m.act.c===2&&m.pendingName==null,
+  check:'el cuadro de nombres dice <b>B6</b> y la celda marcada es la del <b>305</b>.',
+  pasos:[
+    {async run(S){
+      S.say('Clic en la celda donde pone Secretaría');await S.clickCell('A5');
+      S.say('El cuadro de nombres, arriba a la izquierda, dice A5: columna A, fila 5');await S.lookName(1800);
+    }},
+    {tip:'Primero la letra y después el número: B6, nunca «6B».',async run(S){
+      S.say('Clic en el cuadro de nombres y escribe B6');
+      await S.go('name');await S.click();M.pendingName='';render();
+      for(const ch of 'B6'){M.pendingName+=ch;render();await S.wait(240)}
+      await S.wait(300);await S.press('Intro',500);
+      M.pendingName=null;selectCell(M,6,2);render();await S.wait(300);
+      S.say('La hoja te lleva a B6: la extensión de Jefatura de estudios');await S.ring(['B6'],1500);
+    }},
+  ]};
+
+/* ---------- L1 · Deshacer y rehacer ---------- */
+const snap=()=>clone(tabOfM(M).cells),setCells=c=>{tabOfM(M).cells=clone(c);render()};
+ESC['deshacer']={book:[V1],file:FILE1,
+  ok:m=>{const c=tabOfM(m).cells;return c.A9==='Comedor'&&c.B4===100&&c.B5===201&&c.B6===305},
+  check:'vuelven a estar las extensiones <b>100, 201 y 305</b>, y <b>Comedor</b> sigue en A9.',
+  pasos:[
+    {async run(S){
+      M.hist=[snap()];
+      S.say('Escribes Comedor en A9');await S.type('A9','Comedor',{key:'Intro'});M.hist.push(snap());
+      S.say('Y, sin querer, seleccionas las extensiones y pulsas Supr');await S.drag('B4','B6');await S.del();await S.wait(700);
+      S.say('Ctrl + Z: vuelven las extensiones');M.red=[snap()];await tecla(S,'Ctrl + Z',()=>{setCells(M.hist[1]);S.setSel('B4:B6')});await S.ring(['B4','B5','B6'],1300);
+      S.say('Ctrl + Z otra vez: deshace un paso más (se va Comedor)');M.red.push(snap());await tecla(S,'Ctrl + Z',()=>{setCells(M.hist[0]);selectCell(M,9,1)},1300);
+    }},
+    {tip:'Ctrl + Y solo rehace lo que acabas de deshacer.',async run(S){
+      S.say('Te has pasado: Ctrl + Y rehace lo último que has deshecho');await tecla(S,'Ctrl + Y',()=>{setCells(M.red.pop());selectCell(M,9,1)});
+      S.say('Comedor vuelve a A9, y las extensiones siguen ahí');await S.ring(['A9'],1600);
+    }},
+  ]};
+
+/* ---------- L1 · Las pestañas: +, botón derecho, mover ---------- */
+const VERDE='#188038';
+function addTab(name){
+  const at=M.ti+1,d={cells:{},sty:{},colW:{},rowH:{},nCols:5,rows:()=>range(1,10),act:{r:1,c:1}};
+  M.tabs.splice(at,0,Object.assign({name,color:null,sel:[{r1:1,r2:1,c1:1,c2:1}],act:{r:1,c:1},head:{r:1,c:1}},d));M.ti=at;render();
+}
+const ti=n=>M.tabs.findIndex(x=>x.name===n);
+ESC['pestanas']={book:[V1,'5 Pedido'],active:'5 Pedido',file:FILE1,pre:m=>{m.plus=1},
+  ok:m=>m.tabs.map(x=>x.name).join('|')==='Prueba|1 Ventana|5 Pedido'&&m.tabs[0].color===VERDE,
+  check:'abajo quedan <b>Prueba</b> (con la raya verde), <b>1 Ventana</b> y <b>5 Pedido</b>, en este orden; <b>Hoja 2</b> ya no está.',
+  pasos:[
+    {async run(S){
+      S.say('El botón +, abajo a la izquierda');await S.go('q:.tbar .plus');await S.click();addTab('Hoja 1');
+      S.say('Una hoja nueva, Hoja 1, al lado de la que tenías abierta');await S.wait(1300);
+      S.say('Otra vez +: Hoja 2');await S.go('q:.tbar .plus',450);await S.click();addTab('Hoja 2');await S.wait(1100);
+    }},
+    {tip:'Botón derecho = tocar con dos dedos en un Chromebook (o Alt + clic).',async run(S){
+      S.say('Botón derecho en Hoja 1 › Cambiar nombre');
+      await S.tabMenu(ti('Hoja 1'),'Cambiar nombre',async()=>{S.say('Escribe Prueba e Intro');await S.rename(ti('Hoja 1'),'Prueba')});
+      S.say('Botón derecho en Prueba › Cambiar color');
+      await S.tabMenu(ti('Prueba'),'Cambiar color',async()=>{
+        const i=ti('Prueba'),cols=[['rojo','#d93025'],['amarillo','#f9ab00'],['verde',VERDE],['azul','#1a73e8'],['morado','#a142f4'],['gris','#5f6368']];
+        palEl.innerHTML=cols.map(c=>'<i data-c="'+c[0]+'" title="'+c[0]+'" style="background:'+c[1]+'"></i>').join('');
+        const r=rc(tbarEl.querySelector('.tab[data-t="'+i+'"]'));
+        palEl.style.cssText='display:flex;width:120px;left:'+r.x+'px;top:'+Math.max(4,r.y-96)+'px';await S.wait(450);
+        S.say('El verde');await S.go('q:#pal [data-c="verde"]',460);palEl.querySelector('[data-c="verde"]').classList.add('on');await S.wait(300);await S.click();
+        palEl.style.display='none';M.tabs[i].color=VERDE;render();
+        S.say('El color sale como una raya debajo del nombre');await S.wait(1100);
+      });
+      S.say('Botón derecho en Hoja 2 › Eliminar');
+      await S.tabMenu(ti('Hoja 2'),'Eliminar',async()=>{
+        dlg('<h4>Eliminar hoja</h4><div class="r">¿Seguro que quieres eliminar «Hoja 2»?</div><div class="bt"><span>Cancelar</span><span class="p" data-d="ok">Aceptar</span></div>');
+        S.say('Google pregunta: Aceptar');await S.wait(1000);await dlgClick(S,'ok');closeAll();
+        const i=ti('Hoja 2');M.tabs.splice(i,1);M.ti=ti('Prueba');render();await S.wait(700);
+      });
+    }},
+    {async run(S){
+      const i=ti('Prueba');
+      S.say('Arrástrala: clic en la pestaña y, sin soltar, hacia la izquierda');
+      await S.go('tab:'+i,520,'hand');await S.click();await S.go('tab:'+(i-1),900,'hand');
+      const t=M.tabs.splice(i,1)[0];M.tabs.splice(i-1,0,t);M.ti=i-1;render();await S.go('tab:'+(i-1),250,'arrow');await S.wait(700);
+      S.say('O botón derecho › Mover a la izquierda');
+      await S.tabMenu(ti('Prueba'),'Mover a la izquierda',async()=>{
+        const k=ti('Prueba'),x=M.tabs.splice(k,1)[0];M.tabs.splice(k-1,0,x);M.ti=k-1;render();await S.wait(500);
+      });
+      S.say('Prueba ya es la primera');await S.wait(1200);
+    }},
+  ]};
+
+/* ---------- L1 · Archivo › Configuración: la configuración regional ---------- */
+function cfgDlg(){
+  dlg('<h4>Configuración de esta hoja de cálculo</h4><div class="r" data-d="loc">Configuración regional: <b data-d="lv">España (catalán)</b> ▾</div>'+
+    '<div class="lst" data-d="lst" style="display:none"><div class="r" data-d="o0">Ecuador</div><div class="r" data-d="o1">España</div>'+
+    '<div class="r" data-d="o2">España (catalán)</div><div class="r" data-d="o3">Estados Unidos</div><small style="color:#80868b;font-size:10px;padding:0 6px">(lista resumida)</small></div>'+
+    '<div class="r">Zona horaria: (GMT+01:00) Madrid</div><div class="bt"><span data-d="can">Cancelar</span>'+
+    '<span class="p" data-d="ok" style="background:'+VERDE+';border-color:'+VERDE+'">Guardar configuración</span></div>');
+}
+function cfgEspana(){dq('lv').textContent='España';dq('lst').style.display='none';dq('ok').textContent='Guardar y volver a cargar';M.region='España'}
+ESC['configuracion']={book:[V1],file:FILE1,
+  ok:m=>m.region==='España'&&dlgEl.style.display==='none',
+  check:'en <i>Configuración regional</i> pone <b>España</b>, no «España (catalán)».',
+  pasos:[
+    {async run(S){
+      S.say('Menú Archivo › Configuración');await S.menu(['Archivo','Configuración'],{open:true});
+      cfgDlg();S.say('Mira la configuración regional: aquí pone España (catalán)');await S.wait(400);
+      dq('loc').classList.add('on');await S.wait(1600);dq('loc').classList.remove('on');
+    }},
+    {tip:'España, no «España (catalán)».',async run(S){
+      if(dlgEl.style.display!=='block')cfgDlg();
+      S.say('Clic en la lista de la configuración regional');await S.go('dlg:loc',480);await S.click();dq('lst').style.display='block';await S.wait(600);
+      S.say('Elige España');await dlgClick(S,'o1',520);cfgEspana();
+      S.say('El botón verde dice ahora «Guardar y volver a cargar»');await S.wait(1500);
+    }},
+    {async run(S){
+      if(dlgEl.style.display!=='block'){cfgDlg();cfgEspana()}
+      S.say('Si ya ponía España, bastaba con Cancelar');await S.go('dlg:can',520);await S.wait(1400);
+      S.say('La has cambiado: Guardar y volver a cargar');await dlgClick(S,'ok',520);closeAll();
+      inner.style.opacity=.15;await S.wait(450);inner.style.opacity='';await S.wait(300);
+      S.say('La hoja se vuelve a cargar, ya en castellano');await S.wait(900);
+    }},
+  ]};
+
+/* ---------- L1 · Guardar el trabajo: mover, hacer una copia, descargar ---------- */
+ESC['archivo']={book:[V1],file:FILE1,
+  ok:m=>!!(m.moved&&m.copied&&m.dl),
+  check:'tu hoja está en la carpeta <b>Hoja de cálculo</b> de Mi unidad, y en Descargas hay <b>'+FILE1+'.xlsx</b>.',
+  pasos:[
+    {tip:'Mover el archivo a tu carpeta no estropea una tarea del Classroom: es el mismo archivo.',async run(S){
+      S.say('Menú Archivo › Mover');await S.menu(['Archivo','Mover'],{open:true});
+      dlg('<h4>Mover «'+esc(M.file)+'»</h4><div class="r" data-d="all">Todas las ubicaciones</div><div class="r" data-d="mi" style="display:none">Mi unidad</div>'+
+        '<div data-d="list"></div><div class="bt"><span>Cancelar</span><span class="p" data-d="mv" style="opacity:.4">Mover</span></div>');
+      await S.wait(500);S.say('Todas las ubicaciones');await dlgClick(S,'all');dq('mi').style.display='block';await S.wait(300);
+      S.say('Mi unidad');await dlgClick(S,'mi');
+      dq('list').innerHTML='<div class="r">▸ Classroom</div><div class="r" data-d="hc">▸ Hoja de cálculo</div>';await S.wait(600);
+      S.say('La carpeta: Hoja de cálculo');await dlgClick(S,'hc');dq('mv').style.opacity=1;await S.wait(400);
+      S.say('Mover');await dlgClick(S,'mv');closeAll();M.moved=1;
+      await aviso(S,'Movido a','Hoja de cálculo');
+    }},
+    {async run(S){
+      S.say('Menú Archivo › Hacer una copia');await S.menu(['Archivo','Hacer una copia'],{open:true});
+      dlg('<h4>Copiar documento</h4><div class="r">Nombre<input readonly value="Copia de '+esc(M.file)+'"></div>'+
+        '<div class="r">Carpeta: <b>Hoja de cálculo</b></div><div class="bt"><span>Cancelar</span><span class="p" data-d="ok">Hacer una copia</span></div>');
+      S.say('Se llama «Copia de…»: le puedes cambiar el nombre');await S.wait(1500);
+      await dlgClick(S,'ok');closeAll();M.copied=1;
+      await aviso(S,'La copia se abre','en otra pestaña');
+    }},
+    {tip:'Lo que descargas es una copia: si la cambias, el archivo de Drive no cambia.',async run(S){
+      S.say('Menú Archivo › Descargar › Microsoft Excel (.xlsx)');await S.menu(['Archivo','Descargar','Microsoft Excel (.xlsx)'],{open:true});M.dl=1;
+      S.say('Va a la carpeta Descargas del ordenador, con .xlsx al final');await aviso(S,'⬇ Descargas',esc(M.file)+'.xlsx',2200);
+    }},
+  ]};
+
+/* ---------- L1 · Escribir, corregir y vaciar ---------- */
+ESC['escribir']={book:[V1],file:FILE1,
+  ok:m=>{const c=tabOfM(m).cells;return !m.edit&&c.A9==='Comedor'&&c.B9===undefined&&c.C9===undefined},
+  check:'A9 dice <b>Comedor</b> (bien escrito) y B9 y C9 están vacías.',
+  pasos:[
+    {async run(S){
+      S.say('Clic en A9, escribe Comedor (se cuela una errata) y Tab: pasa a la derecha');await S.type('A9','Comedr',{key:'Tab'});
+      S.say('130 y Tab');await S.type('B9','130',{key:'Tab',noclick:true});
+      S.say('Baja e Intro');await S.type('C9','Baja',{key:'Intro',noclick:true});await S.wait(500);
+    }},
+    {tip:'Si escribes encima sin doble clic, sustituyes todo lo que había.',async run(S){
+      S.say('Para corregir un trozo: doble clic en A9 (o F2)');
+      await S.go('A9');await S.click();await S.wait(120);await S.click();selectCell(M,9,1);
+      M.edit={ti:M.ti,ref:'A9',text:'Comedr'};render();await S.wait(700);
+      S.say('Borras la r y acabas la palabra');await tecla(S,'Retroceso',()=>{M.edit.text='Comed'},700);
+      for(const ch of 'or'){M.edit.text+=ch;render();await S.wait(120)}
+      await S.wait(300);await S.commit('Intro');
+    }},
+    {async run(S){
+      S.say('Para vaciar una celda: clic y Supr');await S.clickCell('B9');await S.del();await S.wait(500);
+      S.say('En un Chromebook: Alt + Retroceso');await S.clickCell('C9');await tecla(S,'Alt + Retroceso',()=>{delete tabOfM(M).cells.C9},1400);
+    }},
+  ]};
+
+/* ---------- L1 · ¿Qué tipo de dato es? (el lado) ---------- */
+ESC['tipo-dato']={book:[D3],file:FILE1,pre:soloFilas(D3,[1,0,4,0,7,8,9,0,11,12,0,17,18]),
+  ok:m=>{const c=v=>val(m,D3,v),t=m.tabs.find(x=>x.name===D3);
+    return c('C7')===7.25&&c('C8')==='7.25'&&c('C9')&&c('C9').n===1500&&c('C11')==='31/11/2026'&&c('C12')&&c('C12').show==='8:45'&&c('C17')==='5*3'
+      &&['C7','C9','C12'].every(r=>isRight(m,t,r))&&!['C8','C11','C17'].some(r=>isRight(m,t,r))},
+  check:'a la derecha, <b>7,25 · 1.500 · 8:45</b>; a la izquierda (texto), <b>7.25 · 31/11/2026 · 5*3</b>.',
+  pasos:[
+    {async run(S){
+      S.say('Escribe 7,25 e Intro');await S.type('C7','7,25',{key:'Intro'});
+      S.say('7.25, con punto, e Intro');await S.type('C8','7.25',{key:'Intro',noclick:true});
+      S.pace=.7;
+      S.say('1.500 e Intro');await S.type('C9','1.500',{key:'Intro',noclick:true});
+      S.say('31/11/2026 e Intro');await S.type('C11','31/11/2026',{key:'Intro'});
+      S.say('8:45 e Intro');await typeHora(S,'C12','8:45');
+      S.say('5*3 e Intro');await S.type('C17','5*3',{key:'Intro'});
+      S.pace=1;await S.wait(500);
+    }},
+    {tip:'Los decimales van con coma (7,25). El punto es de los miles (1.500).',async run(S){
+      S.say('A la derecha: número (7,25 y 1.500) u hora (8:45)');await S.ring(['C7','C9','C12'],2200);
+      S.say('A la izquierda: texto. 7.25 con punto, el 31 de noviembre (no existe) y 5*3 sin =');await S.ring(['C8','C11','C17'],2600);
+      S.say('Clic en 1.500: en la barra, 1500');await S.clickCell('C9');await S.lookBar(1600);
+    }},
+  ]};
+
+/* ---------- L1 · El cero de delante (07015) ---------- */
+ESC['ceros']={book:[D3],file:FILE1,pre:soloFilas(D3,[1,0,4,0,15,16]),
+  ok:m=>{const t=m.tabs.find(x=>x.name===D3);return t.cells.C15==='07015'&&(t.sty.C15||{}).nf==='text'&&t.cells.C16==='07015'&&!!(t.ap&&t.ap.C16)},
+  check:'C15 y C16 dicen <b>07015</b>, a la izquierda; en la barra, C16 dice <b>\'07015</b>.',
+  pasos:[
+    {async run(S){
+      S.say('Sin nada delante: 07015 e Intro');await S.type('C15','07015',{key:'Intro'});
+      S.say('Se ha comido el cero: 7015, a la derecha (un número)');await S.ring(['C15'],1700);
+      S.say('Con un apóstrofo delante: \'07015 e Intro');await S.type('C16',"'07015",{key:'Intro'});
+      S.say('Se queda el cero, a la izquierda (texto). El apóstrofo solo se ve en la barra');await S.clickCell('C16');await S.lookBar(1900);
+    }},
+    {tip:'El formato no recupera un cero que ya se ha perdido: hay que volver a escribirlo.',async run(S){
+      S.say('Antes de escribir: clic en la celda y Formato › Número › Texto sin formato');
+      await S.clickCell('C15');await S.menu(['Formato','Número','Texto sin formato']);
+      S.say('Ahora escribe el código: 07015 e Intro');await S.type('C15','07015',{key:'Intro',noclick:true});
+      S.say('Con su cero, a la izquierda. Clic en C15: en la barra, sin apóstrofo');await S.clickCell('C15');await S.lookBar(1900);
+    }},
+  ]};
+
+/* ---------- L1 y L4 · Fechas y horas, y la fecha larga ---------- */
+ESC['fechas']={book:[D3],file:FILE1,pre:soloFilas(D3,[1,0,4,...range(5,18)]),   // entera: el submenú de Número es largo y tiene que caber
+  ok:m=>{const t=m.tabs.find(x=>x.name===D3);return !!(t.cells.C10&&t.cells.C10.d!==undefined)&&(t.sty.C10||{}).nf==='datel'&&t.cells.C12&&t.cells.C12.show==='8:45'&&t.cells.C13==='8.45'},
+  check:'C10 dice <b>jueves, 15 de octubre de 2026</b>, entera; 8:45 a la derecha y 8.45 a la izquierda.',
+  pasos:[
+    {async run(S){
+      S.say('La fecha, con barras: 15/10/2026 e Intro');await S.type('C10','15/10/2026',{key:'Intro'});
+      S.say('La hora, con dos puntos: 8:45 e Intro');await typeHora(S,'C12','8:45');
+      S.say('Las dos, a la derecha');await S.ring(['C10','C12'],1500);
+      S.say('Con punto, 8.45 no es una hora: texto, a la izquierda');await S.type('C13','8.45',{key:'Intro',noclick:true});await S.ring(['C13'],1500);
+    }},
+    {tip:'Si se ve cortada, ensancha la columna: doble clic en la raya de su letra.',async run(S){
+      S.say('Clic en la fecha y Formato › Número › Fecha y hora personalizadas');
+      await S.clickCell('C10');await S.menu(['Formato','Número','Fecha y hora personalizadas'],{open:true});
+      S.say('La que empieza por el día de la semana, y Aplicar');await S.dateDialog();
+      S.say('Se ve cortada: doble clic en la raya de la C');await S.dblLine('C',214);
+      S.say('jueves, 15 de octubre de 2026');await S.ring(['C10'],1600);
+    }},
+  ]};
+
+}
+
+/* ================= interfaz del recordatorio (sale de ui.js de la L3) =================
+   Una ficha = una «pestaña» del motor (SC), sin pestañas a la vista: la elige la dirección (#dolar).
+   Al abrirla, se ve entera seguida (todos sus pasos); un número de la lista repite solo ese paso. */
+const SC=Object.keys(ESC).filter(id=>PASOS[id]).map(id=>{
+  const e=ESC[id],p=PASOS[id];
+  if(e.pasos.length!==p.pasos.length)throw new Error(id+': la animación tiene '+e.pasos.length+' pasos y la ficha '+p.pasos.length);
+  return{id,tab:id,title:p.titulo,intro:'',file:e.file||'Hoja de cálculo',book:e.book,active:e.active||e.book[0],pre:e.pre,
+    check:e.check||'',steps:e.pasos.map((s,k)=>({t:p.pasos[k],tip:s.tip||'',run:s.run}))};
+});
+let T=0,curStep=0,ALL=0;
+const side=$('#side');
+function fresh(){M=newModel(SC[T]);if(SC[T].pre)SC[T].pre(M);closeAll();chip('',false);held=null;capEl.innerHTML='&nbsp;';curEl.style.opacity=1;render()}
+function setTab(i){
+  TOK++;ALL++;T=i;curStep=0;
+  const tb=SC[i];
+  document.title=tb.title+' · animado';
+  side.innerHTML='<h2>'+tb.title+'</h2><ol class="steps">'+tb.steps.map((s,k)=>'<li data-k="'+(k+1)+'"><span>'+s.t+'</span>'+
+    (s.tip?'<div class="tip"><b>Ojo:</b> '+s.tip+'</div>':'')+'</li>').join('')+'</ol><div class="chk" id="chk">'+
+    (tb.check?'<b>Comprueba:</b> '+tb.check:'')+'<div class="fin">✔ Ya está. Ahora hazlo tú en tu hoja.</div></div>';
+  side.querySelectorAll('li').forEach(li=>li.onclick=()=>{ALL++;play(+li.dataset.k)});
+  fresh();placeCur();mark();
+}
+function placeCur(){const r=rc(inner);setCur({x:Math.max(20,r.x+Math.min(r.w,stage.clientWidth)-70),y:r.y+Math.min(r.h,180)-30},'arrow',0)}
+function mark(){
+  const n=SC[T].steps.length;
+  side.querySelectorAll('li').forEach(li=>{const k=+li.dataset.k;li.classList.toggle('act',k===curStep);li.classList.toggle('done',k<curStep||fin)});
+  $('#chk').classList.toggle('ok',fin);
+  $('#bPrev').disabled=curStep<=1&&!fin;$('#bNext').disabled=curStep>=n;
+  $('#pos').textContent=curStep?'Paso '+curStep+' de '+n:n+(n===1?' paso':' pasos');
+}
+let running=false,fin=false;
+const ICO_PLAY='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>',
+  ICO_PAUSE='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.5h4v15H6zM14 4.5h4v15h-4z"/></svg>',
+  ICO_AGAIN='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>';
+function btnPlay(){
+  const b=$('#bPlay'),on=running&&!PAUSED,again=!running&&fin;
+  b.innerHTML=on?ICO_PAUSE:again?ICO_AGAIN:ICO_PLAY;const t=on?'Pausa':again?'Otra vez':'Reproducir';b.setAttribute('aria-label',t);b.title=t;
+}
+/* un solo paso (con los anteriores hechos en rápido) */
+async function play(n){
+  const tb=SC[T],tok=++TOK;
+  setPaused(false);running=true;fin=false;btnPlay();
+  fresh();curStep=n;mark();
+  try{
+    for(let i=1;i<n;i++)await tb.steps[i-1].run(makeS(tok,true));
+    if(n>0){closeAll();chip('',false);held=null;M.hideHandle=false;placeCur();await tb.steps[n-1].run(makeS(tok,false))}
+    if(tok===TOK&&n===tb.steps.length){fin=true;mark()}
+  }catch(e){if(!(e instanceof Cancel))throw e}
+  finally{if(tok===TOK){running=false;setPaused(false);btnPlay()}}
+}
+/* todos los pasos seguidos, desde «from», sin volver a empezar entre uno y otro */
+async function playAll(from){
+  const tb=SC[T],tok=++TOK,my=++ALL;from=from||1;
+  setPaused(false);running=true;fin=false;btnPlay();
+  fresh();curStep=from;mark();
+  try{
+    for(let i=1;i<from;i++)await tb.steps[i-1].run(makeS(tok,true));
+    closeAll();chip('',false);held=null;M.hideHandle=false;placeCur();
+    for(let k=from;k<=tb.steps.length;k++){
+      curStep=k;mark();
+      const S=makeS(tok,false);
+      await tb.steps[k-1].run(S);
+      if(k<tb.steps.length){chip('',false);await S.wait(900)}
+    }
+    if(tok===TOK&&my===ALL){fin=true;mark()}
+  }catch(e){if(!(e instanceof Cancel))throw e}
+  finally{if(tok===TOK){running=false;setPaused(false);btnPlay()}}
+}
+$('#bNext').onclick=()=>{ALL++;play(curStep+1)};
+$('#bPrev').onclick=()=>{ALL++;play(fin&&curStep===SC[T].steps.length?curStep:Math.max(1,curStep-1))};
+$('#bPlay').onclick=()=>{
+  if(running){setPaused(!PAUSED);btnPlay()}
+  else playAll(fin||!curStep?1:Math.min(curStep+1,SC[T].steps.length));
+};
+document.querySelectorAll('.speed button').forEach(b=>b.onclick=()=>{
+  speed=parseFloat(b.dataset.v);
+  document.querySelectorAll('.speed button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'))
+});
+document.addEventListener('keydown',e=>{
+  if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||''))return;
+  if(e.key===' '){e.preventDefault();$('#bPlay').click()}
+  else if(e.key==='ArrowRight'&&!$('#bNext').disabled)$('#bNext').click();
+  else if(e.key==='ArrowLeft'&&!$('#bPrev').disabled)$('#bPrev').click();
+});
+window.addEventListener('resize',()=>{if(M)render()});
+const idx=id=>SC.findIndex(s=>s.id===id);
+window.__anim={SC,setTab,play,playAll,idx,
+  get T(){return T},get M(){return M},get running(){return running},get fin(){return fin},
+  set speed(v){speed=v},
+  ok(id){const e=ESC[id];return e&&e.ok?!!e.ok(M):true},
+  /* para las pruebas: la ficha entera en rápido; devuelve el modelo */
+  async fast(id){setTab(idx(id));const tok=++TOK;for(const s of SC[T].steps)await s.run(makeS(tok,true));return M},
+  cell(ref){const t=tabOfM(M);return{v:disp(M,t,ref),f:barText(M,t,ref)}}
+};
+/* #dolar = la ficha y la ve entera · #dolar.2 = solo su paso 2 · sin nada (o #-), la primera, quieta */
+function applyHash(){
+  const h=decodeURIComponent((location.hash||'').slice(1)),m=/^([\w-]+?)(?:\.(\d+))?$/.exec(h),i=m?idx(m[1]):-1;
+  if(i<0){setTab(0);return}
+  setTab(i);
+  if(m[2])play(Math.min(+m[2],SC[i].steps.length));else playAll(1);
+}
+applyHash();
+window.addEventListener('hashchange',applyHash);
+})();
+</script>
+</body>
+</html>
