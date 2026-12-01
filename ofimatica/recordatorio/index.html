@@ -602,6 +602,9 @@ $$('.chips button').forEach(b => b.addEventListener('click', () => {
 window.addEventListener('beforeprint', () => $$('article.fi').forEach(a => { a.hidden = false; obre(a, true); }));
 pinta();
 if (location.hash && fitxes[location.hash.slice(1)]) { const a = fitxes[location.hash.slice(1)]; obre(a, true);
-  setTimeout(() => a.scrollIntoView({block: 'start'}), 50); }
+  // el navegador pot tornar a la posició d'una visita anterior: s'hi torna a posar en acabar de carregar
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const ves = () => a.scrollIntoView({block: 'start'});
+  setTimeout(ves, 50); window.addEventListener('load', () => setTimeout(ves, 50)); }
 </script>
 </body></html>
