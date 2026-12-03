@@ -207,8 +207,13 @@ body.escena #crom{display:block;position:fixed;left:50%;top:50%;width:var(--w);h
 #crom .temps.fi{background:var(--vermell);color:#fff}
 #crom .hora{font-variant-numeric:tabular-nums;opacity:.8}
 /* 30-11 · l'hora prevista de la pantalla (horari), al costat de la real: discreta; si vas 5 min o més tard, una mica més visible */
-#crom .prev{font-variant-numeric:tabular-nums;opacity:.38;font-weight:600}
-#crom .prev.tard{opacity:.8;text-decoration:underline dotted;text-underline-offset:.25em}
+#crom .rell{display:inline-flex;gap:.55em;align-items:baseline}
+#crom .rell.amb{border:.1em solid currentColor;border-radius:99em;padding:.12em .75em;opacity:.62;font-weight:500}
+#crom .rell.amb .hora{opacity:1}
+#crom .rell.amb .hora::before{content:"ahora ";font-weight:500}
+#crom .rell b,#crom .rell.amb .hora{font-weight:800;font-variant-numeric:tabular-nums}
+#crom .rell.amb .prev::after{content:"·";margin-left:.55em;opacity:.6}
+#crom .prev.tard b{text-decoration:underline dotted;text-underline-offset:.25em}
 #crom button{pointer-events:auto;cursor:pointer;border:.12em solid currentColor;background:transparent;border-radius:.5em;width:2.1em;height:1.7em;font-weight:800;opacity:.7}
 #crom button:hover{opacity:1}
 
@@ -259,8 +264,8 @@ body.guio-m main,body.pres-m main,body.guio-m #crom,body.pres-m #crom,body.guio-
 .pr header .t{font-size:1.9em;font-weight:800;color:var(--groc);font-variant-numeric:tabular-nums}
 .pr header .t.fi{color:#ff8a7f}
 .pr header .e{flex:1}
-.pr header .pv{font-size:1.3em;opacity:.5;font-variant-numeric:tabular-nums}
-.pr header .pv.tard{opacity:.9;text-decoration:underline dotted}
+.pr header .pv{font-size:1.3em;opacity:.6;font-variant-numeric:tabular-nums}
+.pr header .pv.tard b{text-decoration:underline dotted}
 .pr .dos{display:grid;grid-template-columns:2fr 1fr;gap:1.5em;padding:1.2em;overflow:auto}
 .pr .k{font-size:.8em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--groc);margin:0}
 .pr h1{font-size:1.9em;line-height:1.1;margin:.15em 0 .5em}
@@ -726,16 +731,398 @@ a.taula:hover{background:rgba(42,102,209,.18)}
 <section class="d to-nit t-vot" id="d4" data-sec="2 · Consulta" data-tema="3.5 · Consulta · &lt;b&gt;Libro, pág. 68&lt;/b&gt;"><div class="cap"><span class="sec">2 · Consulta</span><span>3.5 · Consulta · <b>Libro, pág. 68</b></span></div><div class="cos"><div class="txt"><p class="kicker">Libro, pág. 77 · actividad final 3.14 · si se hizo el lunes, sáltala (↓)</p><h2>¿Te tienen que preguntar?</h2><p class="lead cas">La empresa va a cambiar los guantes de protección. ¿Tiene que consultar a la plantilla?</p><div class="ops"><button type="button" class="op"><i>A</i><span>Sí, y tiene que hacer lo que diga la mayoría</span><small>Consultar no es votar: la empresa decide</small></button><button type="button" class="op"><i>B</i><span>Basta con avisar cuando ya los ha cambiado</span><small>Eso es informar, no consultar</small></button><button type="button" class="op ok"><i>C</i><span>Sí, antes de decidir, aunque no tiene que hacer lo que digan</span><small>Obligatoria y antes de decidir, pero no obliga a hacer lo que se diga</small></button><button type="button" class="op"><i>D</i><span>No: los equipos de protección los decide la empresa</span><small>También se consulta: afecta a la seguridad</small></button></div><div class="sol" data-pas data-etq="Respuesta: C · Sí, antes de decidir, aunque no tiene que hacer lo que digan"></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#f-3-10" target="_blank" rel="noopener">Libro · pág. 68 · 3.5 y figura 3.10 ↗</a><span class="xip llei">LPRL · art. 33</span></div></div></div></section>
 <section class="d to-paper t-idea" id="d5" data-sec="2 · Consulta" data-tema="3.5 · Consulta · &lt;b&gt;Libro, pág. 68&lt;/b&gt;"><span class="cinta">★ Entra en el examen</span><div class="cap"><span class="sec">2 · Consulta</span><span>3.5 · Consulta · <b>Libro, pág. 68</b></span></div><div class="cos"><div class="txt"><p class="kicker"><a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#f-3-10" target="_blank" rel="noopener">Figura 3.10</a> · la consulta, paso a paso: arriba, la pregunta</p><h2>La consulta: preguntar antes de decidir</h2><div class="lnw"><ol class="ln" style="--n:4"><li class="ln-i"><span class="ln-q">La empresa quiere cambiar algo</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 00-5 5L4 17l3 3 5.500-5.5a4 4 0 005-5L15 12l-3-3z"/></svg></span></span><div class="ln-r pas" data-pas data-etq="La empresa quiere cambiar algo → ¿Afecta a tu seguridad? Tiene que consultar"><b>¿Afecta a tu seguridad? Tiene que consultar</b><span>equipos, tecnología, organización, formación…</span></div></li><li class="ln-i"><span class="ln-q">¿Cuándo y a quién?</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></span><div class="ln-r pas" data-pas data-etq="¿Cuándo y a quién? → Antes de decidir"><b>Antes de decidir</b><span>a los delegados de prevención; si no hay representantes, a la plantilla</span></div></li><li class="ln-i"><span class="ln-q">Los delegados contestan</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M5 21v-3a7 7 0 0114 0v3"/></svg></span></span><div class="ln-r pas" data-pas data-etq="Los delegados contestan → Dan su informe"><b>Dan su informe</b><span>si no contestan en el plazo, la empresa puede seguir adelante</span></div></li><li class="ln-i c-vermell"><span class="ln-q">¿Quién decide?</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 20h12M5 8h14M5 8l-2.500 6a2.500 2.500 0 005 0zM19 8l-2.500 6a2.500 2.500 0 005 0z"/></svg></span></span><div class="ln-r pas" data-pas data-etq="¿Quién decide? → La empresa: no tiene que hacer caso"><b>La empresa: no tiene que hacer caso</b><span>si dice no a lo que propone un delegado, explica por qué</span></div></li></ol><p class="ln-torna pas" data-pas data-etq="Preceptiva, pero no vinculante: hay que preguntar; no hay que hacer caso"><i>↺</i>Preceptiva, pero no vinculante: hay que preguntar; no hay que hacer caso</p></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#f-3-10" target="_blank" rel="noopener">Libro · pág. 68 · figura 3.10 ↗</a><span class="xip llei">LPRL · arts. 33 y 36</span></div></div></div></section>
 <section class="d to-nit t-obre" id="d6" data-sec="3 · Delegados y comité" data-tema="3.6 · Participación · &lt;b&gt;Libro, págs. 68-69&lt;/b&gt;" data-min="14"><div class="cap"><span class="sec">3 · Delegados y comité</span><span>3.6 · Participación · <b>Libro, págs. 68-69</b></span></div><div class="cos"><div class="txt"><p class="num">3</p><p class="kicker">De qué hablamos</p><h2>¿Quién habla por la plantilla en prevención?</h2><ul class="llista"><li>Si en tu empresa hay un problema de seguridad, ¿a quién se lo dices?</li><li>¿Quién te representa?</li></ul></div></div></section>
-<section class="d to-paper t-idea" id="d7" data-sec="3 · Delegados y comité" data-tema="3.6 · Participación · &lt;b&gt;Libro, págs. 68-69&lt;/b&gt;"><span class="cinta">★ Entra en el examen</span><div class="cap"><span class="sec">3 · Delegados y comité</span><span>3.6 · Participación · <b>Libro, págs. 68-69</b></span></div><div class="cos"><div class="txt"><p class="kicker"><a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-11" target="_blank" rel="noopener">Tablas 3.11</a> a <a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-13" target="_blank" rel="noopener">3.13</a> · dos órganos; abajo, cuántos según la plantilla</p><h2>Quién te representa en prevención</h2><div class="tapes" style="--cols:2"><div class="tapa" data-pas data-etq="Delegados de prevención → Los representantes del personal, por y entre ellos" tabindex="0"><span class="n">1</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M5 21v-3a7 7 0 0114 0v3"/></svg></span><span class="t">Delegados de prevención</span><span class="q">¿Quién los elige?</span><span class="r">Los representantes del personal, por y entre ellos</span><span class="x">los delegados de personal o el comité de empresa, que vota la plantilla</span></div><div class="tapa" data-pas data-etq="Comité de seguridad y salud → Con 50 o más: delegados y empresa, a partes iguales" tabindex="0"><span class="n">2</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg></span><span class="t">Comité de seguridad y salud</span><span class="q">¿Cuándo hay y quién lo forma?</span><span class="r">Con 50 o más: delegados y empresa, a partes iguales</span><span class="x">se reúne cada trimestre y cuando lo pida una de las partes</span></div></div><div class="esc" data-viu="escala"><script type="application/json">{"trams": [{"fins": 30, "r": "Hasta 30: el delegado de personal · sin comité", "x": "el delegado de personal hace también de delegado de prevención", "figures": [{"n": 1, "t": "Delegado de prevención"}]}, {"fins": 49, "r": "1 delegado · sin comité", "x": "de 31 a 49, uno, elegido por y entre los delegados de personal", "figures": [{"n": 1, "t": "Delegado de prevención"}]}, {"fins": 100, "r": "2 delegados · y hay comité", "x": "desde 50, comité de seguridad y salud: los delegados y la empresa, a partes iguales", "figures": [{"n": 2, "t": "Delegados de prevención"}, {"n": 2, "c": "blau", "t": "+ la empresa, en el comité"}]}, {"fins": 500, "r": "3 delegados · y hay comité", "x": "de 101 a 500, tres; en el comité, delegados y empresa, a partes iguales", "figures": [{"n": 3, "t": "Delegados de prevención"}, {"n": 3, "c": "blau", "t": "+ la empresa, en el comité"}]}], "nusos": [1, 30, 49, 100, 500], "lineal": false, "val": 20, "cond0": false, "et": {"si": "Puede", "no": "No puede", "obl": "Obligatorio", "neutre": "No hace falta"}, "u": "personas", "u1": "persona"}</script><div class="esc-ctl"><div class="esc-cap"><span class="esc-t">Personas en la plantilla</span><b class="esc-v">20</b><span class="esc-u"></span></div><input class="esc-in" type="range" min="0" max="1000" step="1" aria-label="Personas en la plantilla"><div class="esc-tk"><span style="left:0.00%">1</span><span style="left:25.00%">30</span><span style="left:50.00%">49</span><span style="left:75.00%">100</span><span style="left:100.00%">500</span></div><div class="esc-pr"><span>Prueba con</span><button type="button" class="esc-p pas" data-pas data-v="30" data-etq="30">30</button><button type="button" class="esc-p pas" data-pas data-v="49" data-etq="49">49</button><button type="button" class="esc-p pas" data-pas data-v="50" data-etq="50">50</button><button type="button" class="esc-p pas" data-pas data-v="101" data-etq="101">101</button></div></div><div class="esc-out"><div class="figs"></div><div class="esc-r"><b></b><span></span></div></div></div><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · págs. 68-69 · tablas 3.11 a 3.13</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-11" target="_blank" rel="noopener">tabla 3.11 ↗</a><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-13" target="_blank" rel="noopener">tabla 3.13 ↗</a><span class="xip llei">LPRL · arts. 35, 36 y 38 · ET, art. 62.1</span></div></div></div></section>
-<section class="d to-groc t-feina" id="d8" data-sec="3 · Delegados y comité" data-tema="3.6 · Participación · &lt;b&gt;Libro, pág. 69&lt;/b&gt;" data-min="6"><div class="cap"><span class="sec">3 · Delegados y comité</span><span>3.6 · Participación · <b>Libro, pág. 69</b></span></div><div class="cos"><div class="txt"><p class="kicker">Cada uno solo · seis minutos · con la <a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-13" target="_blank" rel="noopener">tabla 3.13</a></p><h2>Tres empresas</h2><div class="fitxes"><div><b>1 · Un centro de 120</b><span>¿Cuántos delegados? ¿Hay comité, y de cuántos? Dos cosas que puede hacer el comité. <small>(Caso 3.6, pág. 69)</small></span></div><div><b>2 · Diseño gráfico, 10</b><span>¿Delegado de prevención? ¿Comité? <small>(Final 3.15, pág. 78)</small></span></div><div><b>3 · Un taller de 35</b><span>¿Cuántos delegados, y quién los elige? ¿Comité? <small>(Caso inventado)</small></span></div></div><div class="feina-g"><ol class="passos"><li>Para cada una: <b>cuántos delegados</b> y <b>si hay comité</b>.</li><li>En la 1, además, <b>dos cosas</b> que puede hacer el comité.</li></ol><div class="crono" title="Clic o tecla T: empieza la cuenta atrás"><div><b>6:00</b><span>minutos</span></div></div></div><p class="nota">En la libreta o en el móvil. Hoy no cuenta.</p><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-13" target="_blank" rel="noopener">Libro · pág. 69 · tabla 3.13 ↗</a></div></div></div></section>
-<section class="d to-nit t-idea" id="d9" data-sec="3 · Delegados y comité" data-tema="3.6 · Participación · &lt;b&gt;Libro, pág. 69&lt;/b&gt;"><div class="cap"><span class="sec">3 · Delegados y comité</span><span>3.6 · Participación · <b>Libro, pág. 69</b></span></div><div class="cos"><div class="txt"><p class="kicker">Corrección · a la de tres</p><h2>Las tres empresas</h2><div class="esc tapat" data-viu="escala"><script type="application/json">{"trams": [{"fins": 5, "r": "Ninguno · sin comité", "x": "no hay representantes: la empresa consulta a la plantilla directamente", "figures": [{"n": 0, "t": "Delegados de prevención"}]}, {"fins": 10, "r": "El delegado de personal, si lo hay · sin comité", "x": "de 6 a 10 personas, solo hay delegado de personal si la plantilla lo decide por mayoría", "figures": [{"n": 1, "c": "gris", "t": "Delegado de prevención (si lo eligen)"}]}, {"fins": 30, "r": "1: el delegado de personal · sin comité", "x": "hasta 30, el delegado de personal hace también de delegado de prevención", "figures": [{"n": 1, "t": "Delegado de prevención"}]}, {"fins": 49, "r": "1 delegado · sin comité", "x": "de 31 a 49, uno, elegido por y entre los delegados de personal", "figures": [{"n": 1, "t": "Delegado de prevención"}]}, {"fins": 100, "r": "2 delegados · comité de 4", "x": "desde 50, comité de seguridad y salud: los 2 delegados y 2 de la empresa", "figures": [{"n": 2, "t": "Delegados de prevención"}, {"n": 2, "c": "blau", "t": "+ la empresa, en el comité"}]}, {"fins": 500, "r": "3 delegados · comité de 6", "x": "de 101 a 500, tres; en el comité, 3 + 3 de la empresa", "figures": [{"n": 3, "t": "Delegados de prevención"}, {"n": 3, "c": "blau", "t": "+ la empresa, en el comité"}]}], "nusos": [1, 5, 10, 30, 49, 100, 500], "lineal": false, "val": 1, "cond0": false, "et": {"si": "Puede", "no": "No puede", "obl": "Obligatorio", "neutre": "No hace falta"}, "u": "personas", "u1": "persona"}</script><div class="esc-ctl"><div class="esc-cap"><span class="esc-t">Personas en la plantilla</span><b class="esc-v">1</b><span class="esc-u"></span></div><input class="esc-in" type="range" min="0" max="1000" step="1" aria-label="Personas en la plantilla"><div class="esc-tk"><span style="left:0.00%">1</span><span style="left:16.67%">5</span><span style="left:33.33%">10</span><span style="left:50.00%">30</span><span style="left:66.67%">49</span><span style="left:83.33%">100</span><span style="left:100.00%">500</span></div><div class="esc-pr"><span>Corrige</span><button type="button" class="esc-p pas" data-pas data-v="120" data-etq="1 · Centro de 120">1 · Centro de 120</button><button type="button" class="esc-p pas" data-pas data-v="10" data-etq="2 · Diseño gráfico, 10">2 · Diseño gráfico, 10</button><button type="button" class="esc-p pas" data-pas data-v="35" data-etq="3 · Taller de 35">3 · Taller de 35</button></div></div><div class="esc-out"><div class="figs"></div><div class="esc-r"><b></b><span></span></div></div></div><div class="idea pas" data-pas data-etq="Y en el centro de 120, el comité puede…: visitar el centro, ver los documentos y los daños, e informar la memoria anual del servicio de prevención."><b>Y en el centro de 120, el comité puede…</b><span>visitar el centro, ver los documentos y los daños, e informar la memoria anual del servicio de prevención.</span></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-13" target="_blank" rel="noopener">Libro · pág. 69 · tabla 3.13 · pág. 78 · actividad final 3.15 ↗</a><span class="xip llei">LPRL · arts. 35, 38 y 39</span><span class="xip llei">Estatuto de los Trabajadores · art. 62.1</span></div></div></div></section>
-<section class="d to-nit t-obre" id="d10" data-sec="4 · Formación" data-tema="3.7 · Formación · &lt;b&gt;Libro, págs. 70-71&lt;/b&gt;" data-min="8"><div class="cap"><span class="sec">4 · Formación</span><span>3.7 · Formación · <b>Libro, págs. 70-71</b></span></div><div class="cos"><div class="txt"><p class="num">4</p><p class="kicker">De qué hablamos</p><h2>¿Qué te tienen que explicar y enseñar?</h2><ul class="llista"><li>¿Qué tiene que saber alguien el primer día en un puesto nuevo?</li><li>¿En qué horario, y quién lo paga?</li></ul></div></div></section>
-<section class="d to-nit t-vot" id="d11" data-sec="4 · Formación" data-tema="3.7 · Formación · &lt;b&gt;Libro, pág. 71&lt;/b&gt;"><div class="cap"><span class="sec">4 · Formación</span><span>3.7 · Formación · <b>Libro, pág. 71</b></span></div><div class="cos"><div class="txt"><p class="kicker">Libro, pág. 71 · caso práctico propuesto 3.7 · a la de tres</p><h2>¿Qué falló con Marta?</h2><p class="lead cas">Todos reciben un curso general; a <b>Marta</b> (otra Marta) nadie le explica los riesgos de su puesto. Meses después, se accidenta con uno de ellos.</p><div class="ops"><button type="button" class="op"><i>A</i><span>Nada: ya tuvo formación, como todos</span><small>La general no basta</small></button><button type="button" class="op ok"><i>B</i><span>Le faltó la formación de su puesto, desde que entró</span><small>Específica de su puesto, desde que entró</small></button><button type="button" class="op"><i>C</i><span>Era ella quien tenía que pedir la información de su puesto</span><small>La da la empresa; ella la sigue</small></button><button type="button" class="op"><i>D</i><span>Faltaba un cartel de aviso en su puesto</span><small>La señal no sustituye a la formación</small></button></div><div class="sol" data-pas data-etq="Respuesta: B · Le faltó la formación de su puesto, desde que entró"></div><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · págs. 70-71 · 3.7</span><span class="xip llei">LPRL · art. 19.1</span></div></div></div></section>
-<section class="d to-paper t-idea" id="d12" data-sec="4 · Formación" data-tema="3.7 · Formación · &lt;b&gt;Libro, págs. 70-71&lt;/b&gt;"><span class="cinta">★ Entra en el examen</span><div class="cap"><span class="sec">4 · Formación</span><span>3.7 · Formación · <b>Libro, págs. 70-71</b></span></div><div class="cos"><div class="txt"><p class="kicker"><a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-14" target="_blank" rel="noopener">Tablas 3.14</a> y <a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-15" target="_blank" rel="noopener">3.15</a> · la vida de un puesto: ¿cuándo te toca formación?</p><h2>La formación que te toca</h2><div class="lnw"><ol class="ln" style="--n:4"><li class="ln-i c-verd"><span class="ln-q">Tu primer día</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M5 21v-3a7 7 0 0114 0v3"/></svg></span></span><div class="ln-r pas" data-pas data-etq="Tu primer día → La de tu puesto"><b>La de tu puesto</b><span>teórica y práctica: la general no basta</span></div></li><li class="ln-i"><span class="ln-q">Te cambian de funciones</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 00-5 5L4 17l3 3 5.500-5.5a4 4 0 005-5L15 12l-3-3z"/></svg></span></span><div class="ln-r pas" data-pas data-etq="Te cambian de funciones → Otra vez"><b>Otra vez</b><span>para lo nuevo que haces</span></div></li><li class="ln-i"><span class="ln-q">Llega un equipo o tecnología nueva</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.500 10.900c.5.4.5 1 .5 1.600h6c0-.6 0-1.200.5-1.600A6 6 0 0012 3z"/></svg></span></span><div class="ln-r pas" data-pas data-etq="Llega un equipo o tecnología nueva → Otra vez"><b>Otra vez</b><span>para lo que cambia</span></div></li><li class="ln-i"><span class="ln-q">Pasa el tiempo</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></span><div class="ln-r pas" data-pas data-etq="Pasa el tiempo → Se repite, si hace falta"><b>Se repite, si hace falta</b><span>los riesgos también cambian</span></div></li></ol></div><div class="tapes" style="--cols:3"><div class="tapa" data-pas data-etq="¿Horario y coste? → En la jornada, si se puede; la paga la empresa" tabindex="0"><span class="n">1</span><span class="t">¿Horario y coste?</span><span class="q">¿Fuera de horas? ¿La pagas tú?</span><span class="r">En la jornada, si se puede; la paga la empresa</span><span class="x">si es fuera de horas, ese tiempo se descuenta de la jornada</span></div><div class="tapa" data-pas data-etq="¿Derecho o deber? → Las dos cosas" tabindex="0"><span class="n">2</span><span class="t">¿Derecho o deber?</span><span class="q">¿Te puedes negar?</span><span class="r">Las dos cosas</span><span class="x">la empresa la da y tú la sigues</span></div><div class="tapa" data-pas data-etq="¿Y la información? → Los riesgos, las medidas y qué hacer en una emergencia" tabindex="0"><span class="n">3</span><span class="t">¿Y la información?</span><span class="q">¿Qué te tienen que contar?</span><span class="r">Los riesgos, las medidas y qué hacer en una emergencia</span><span class="x">los de tu puesto, a ti directamente</span></div></div><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · págs. 70-71 · tablas 3.14 y 3.15</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-14" target="_blank" rel="noopener">tabla 3.14 ↗</a><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-15" target="_blank" rel="noopener">tabla 3.15 ↗</a><span class="xip llei">LPRL · arts. 18, 19 y 29</span></div></div></div></section>
-<section class="d to-paper t-idea" id="d13" data-sec="✂ 5 · Para leer" data-tema="3.6 · Participación · &lt;b&gt;Libro, págs. 68-69&lt;/b&gt;" data-min="2"><div class="cap"><span class="sec">✂ 5 · Para leer</span><span>3.6 · Participación · <b>Libro, págs. 68-69</b></span></div><div class="cos"><div class="txt"><p class="kicker">Para leer, no entra en el examen</p><h2>Qué pueden hacer</h2><div class="fitxes"><div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M5 21v-3a7 7 0 0114 0v3"/></svg></span><b>Los delegados (<a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-11" target="_blank" rel="noopener">tabla 3.11</a>)</b><span>Acompañar a los técnicos cuando evalúan y a la Inspección, ver la documentación y saber los daños que se produzcan.</span></div><div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg></span><b>El comité (<a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-12" target="_blank" rel="noopener">tabla 3.12</a>)</b><span>Visitar el centro, conocer los documentos y los daños, e informar la memoria anual del servicio de prevención.</span></div></div><div class="on"><span class="xip llei">LPRL · arts. 36.2 y 39.2</span></div></div></div></section>
-<section class="d to-vermell t-tanca" id="d14" data-sec="Salida"><div class="cap"><span class="sec">Salida</span></div><div class="cos"><div class="txt"><p class="kicker">Para salir</p><h2>El viernes 11: tu salud y quién responde</h2><p class="lead">Hoy, tus derechos en la prevención. El viernes 11 (15.05), si te pueden obligar a un reconocimiento médico y quién responde si hay un accidente (págs. 71-75). Cierra la unidad.</p><div class="progres"><p class="pc">Unidad 3 · lo que llevamos del temario</p><div class="pb"><i style="width:90%"></i></div><p class="pt"><b>90 %</b> · Falta: vigilancia de la salud y responsabilidades. Al 100 %, el examen de la unidad.</p></div></div></div></section>
-<section class="d to-nit t-obre" id="d15" data-sec="➕ Salud" data-tema="3.8 · Vigilancia de la salud · &lt;b&gt;Libro, pág. 71&lt;/b&gt;" data-extra><span class="cinta">➕ Si sobra tiempo · el comienzo del viernes 11</span><div class="cap"><span class="sec">➕ Salud</span><span>3.8 · Vigilancia de la salud · <b>Libro, pág. 71</b></span></div><div class="cos"><div class="txt"><p class="kicker">De qué hablamos</p><h2>¿Te pueden obligar a pasar el reconocimiento médico?</h2><ul class="llista"><li>¿Para qué sirve?</li><li>¿Lo puede pedir la empresa cuando quiera?</li></ul></div></div></section>
-<section class="d to-nit t-vot" id="d16" data-sec="➕ Salud" data-tema="3.8 · Vigilancia de la salud · &lt;b&gt;Libro, pág. 71&lt;/b&gt;" data-extra><span class="cinta">➕ Si sobra tiempo · el comienzo del viernes 11</span><div class="cap"><span class="sec">➕ Salud</span><span>3.8 · Vigilancia de la salud · <b>Libro, pág. 71</b></span></div><div class="cos"><div class="txt"><p class="kicker">Un caso real · Tribunal Constitucional, 2004 · a la de tres</p><h2>¿Podían hacerle ese análisis?</h2><p class="lead cas">Ibiza, 1999: en el reconocimiento médico, a una trabajadora de Iberia le buscan drogas en la orina sin decírselo. Sale «no apta» y la despiden.</p><div class="ops"><button type="button" class="op"><i>A</i><span>Sí: ella dio la muestra sin protestar</span><small>Dar la muestra no es aceptar esa prueba</small></button><button type="button" class="op"><i>B</i><span>Sí: la empresa solo supo «no apta»</span><small>El problema es que no la informaron</small></button><button type="button" class="op ok"><i>C</i><span>No: tenían que avisarla de esa prueba, y ella, aceptarla</span><small>Se vulneró su intimidad: despido nulo</small></button><button type="button" class="op"><i>D</i><span>No: a una trabajadora temporal no la pueden despedir</span><small>El contrato no era el problema: fue la prueba sin avisar</small></button></div><div class="sol" data-pas data-etq="Respuesta: C · No: tenían que avisarla de esa prueba, y ella, aceptarla"></div><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · pág. 71 · 3.8 · caso real: STC 196/2004</span></div></div></div></section>
+<section class="d to-nit t-idea" id="d7" data-sec="3 · Delegados y comité" data-tema="3.6 · Participación · &lt;b&gt;Libro, págs. 68-69&lt;/b&gt;" data-min="5"><div class="cap"><span class="sec">3 · Delegados y comité</span><span>3.6 · Participación · <b>Libro, págs. 68-69</b></span></div><div class="cos"><div class="txt"><p class="kicker">Caso simulado · un almacén de 72 personas · cada → es una escena</p><h2>¿De dónde salen los delegados y el comité?</h2><style>
+/* 03-12-2026 · «¿De dónde salen los delegados y el comité?» (IPO I, U3, sesión 3): pixel art en siete escenas.
+   A la izquierda, el almacén (canvas 256×128, se escala sin suavizar); a la derecha, la pregunta, la respuesta y la leyenda.
+   Cada → de la presentación destapa un marcador oculto (.rep-m, data-pas) y la escena siguiente se juega sola. */
+.rep{display:grid;grid-template-columns:minmax(0,1fr) 16.2em;gap:1em;flex:1 1 auto;min-height:0;margin:.15em 0 .2em}
+.rep-st{position:relative;min-width:0;min-height:0;background:#05080f;border-radius:.6em;padding:.3em;box-shadow:0 .45em 1.2em rgba(0,0,0,.35)}
+.rep-cv{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges}
+.rep-otra{position:absolute;right:.45em;bottom:.4em;width:1.7em;height:1.7em;border-radius:50%;border:.1em solid rgba(255,255,255,.35);background:rgba(5,8,15,.7);color:#fff;font-size:.8em;line-height:1;cursor:pointer;opacity:.55}
+.rep-otra:hover{opacity:1}
+.rep-pn{display:flex;flex-direction:column;gap:.6em;min-width:0;min-height:0}
+.rep-pips{display:flex;gap:.28em;list-style:none;margin:0;padding:0}
+.rep-pips li{flex:1;height:1.55em;border-radius:.3em;display:grid;place-items:center;font-weight:800;font-size:.72em;background:rgba(255,255,255,.09);color:#8b97ae}
+.rep-pips li.fet{background:#2a3a5e;color:#fff}
+.rep-pips li.ara{background:var(--groc);color:var(--nit)}
+.rep-r{margin:0;font-size:1em;line-height:1.3;min-height:6.6em;transition:opacity .45s}
+.rep-r.amagat{opacity:0}
+.rep-r b{color:var(--groc)}
+.rep-r small{display:block;margin-top:.35em;font-size:.72em;color:#aab6c8}
+.rep-q{margin:0;border:.14em solid var(--groc);border-radius:.6em;padding:.45em .65em .5em;font-weight:800;font-size:.98em;line-height:1.25;transition:border-color .3s}
+.rep-q small{display:block;font-size:.6em;letter-spacing:.14em;text-transform:uppercase;color:var(--groc);margin-bottom:.15em}
+.rep-q.ves{border-color:rgba(255,255,255,.25);font-weight:600}
+.rep-q.ves small{color:#aab6c8}
+.rep-ll{display:flex;flex-direction:column;gap:.2em;margin-top:auto;font-size:.74em;line-height:1.15;color:#aab6c8}
+.rep-ll span{display:grid;grid-template-columns:1.2em 1fr;align-items:center;gap:.55em;opacity:.22;transition:opacity .4s}
+.rep-ll span.on{opacity:1;color:#fff}
+.rep-ll canvas{width:1em;height:2em;image-rendering:pixelated;image-rendering:crisp-edges}
+.rep-ctl{display:none;gap:.5em}
+.rep-ctl button{flex:1;border:.1em solid currentColor;border-radius:99em;background:none;padding:.35em .6em;font-weight:800;cursor:pointer}
+.rep-m{display:none}
+body.lectura .rep{grid-template-columns:1fr;gap:.7em}
+body.lectura .rep-st{aspect-ratio:2/1}
+body.lectura .rep-ctl{display:flex}
+body.lectura .rep-r{min-height:0}
+</style>
+<div class="rep" id="rep-almacen">
+<div class="rep-st"><canvas class="rep-cv" width="256" height="128" role="img" aria-label="Animación en pixel art. Un almacén de 72 personas vota a su comité de empresa; esos cinco eligen, de entre ellos, a dos delegados de prevención; con dos personas de la empresa forman el comité de seguridad y salud, que se reúne cada trimestre y cuando lo pide una de las partes. Al final, los dos comités comparados y una tienda de 20 personas."></canvas><button type="button" class="rep-otra" title="Repetir esta escena" aria-label="Repetir esta escena">↺</button></div>
+<div class="rep-pn">
+<ol class="rep-pips"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li></ol>
+<p class="rep-r"></p>
+<p class="rep-q"><small>Pregunta</small><span></span></p>
+<div class="rep-ll"><span data-d="0"><canvas width="7" height="14" data-f="plantilla"></canvas>La plantilla</span><span data-d="0"><canvas width="7" height="14" data-f="empresa"></canvas>La empresa</span><span data-d="1"><canvas width="7" height="14" data-f="rep"></canvas>Representante (comité de empresa)</span><span data-d="2"><canvas width="7" height="14" data-f="del"></canvas>Delegado de prevención</span></div>
+<div class="rep-ctl"><button type="button" data-k="-1">◀ Anterior</button><button type="button" data-k="1">Siguiente ▶</button></div>
+</div>
+<i class="rep-m" data-pas data-etq="1 · Elecciones: la plantilla vota (cada 4 años); con 50 o más, comité de empresa: aquí, 5"></i>
+<i class="rep-m" data-pas data-etq="2 · Los 5, por y entre ellos, eligen 2 delegados de prevención (Óscar y Fátima): la plantilla no vuelve a votar"></i>
+<i class="rep-m" data-pas data-etq="3 · Comité de seguridad y salud: 2 delegados + 2 de la empresa, mitad y mitad; desde 50"></i>
+<i class="rep-m" data-pas data-etq="4 · Se reúne cada trimestre y siempre que lo pida una de las partes"></i>
+<i class="rep-m" data-pas data-etq="5 · Consulta: antes de decidir; opinan los delegados, decide la empresa"></i>
+<i class="rep-m" data-pas data-etq="6 · Dos comités: el de empresa (solo trabajadores, todo lo laboral) y el de seguridad y salud (mitad y mitad, solo prevención)"></i>
+<i class="rep-m" data-pas data-etq="7 · Tienda de 20: la delegada de personal es también la de prevención; sin comité (menos de 50)"></i>
+</div>
+<script>
+/* Las cifras, comprobadas en el BOE (texto consolidado) el 03-12-2026: ET arts. 62.1 (delegados de personal), 63.1 (comité de
+   empresa desde 50), 66.1 (de 50 a 100, 5 miembros) y 67.3 (mandato de 4 años); LPRL arts. 35.2 (designados por y entre los
+   representantes; de 50 a 100, 2; hasta 30, el delegado de personal) y 38.2-38.3 (comité desde 50, en número igual,
+   trimestralmente y siempre que lo solicite alguna de las representaciones). Empresa y personas: inventadas. */
+(function(){
+'use strict';
+var root=document.getElementById('rep-almacen');if(!root)return;
+var cv=root.querySelector('.rep-cv');if(!cv||!cv.getContext)return;
+var G=cv.getContext('2d'),ctx=G,W=256,H=128;
+function tots(s){return Array.prototype.slice.call(root.querySelectorAll(s))}
+var marks=tots('.rep-m'),N=marks.length,sec=root.closest('section')||document.body;
+var quiet=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+var elR=root.querySelector('.rep-r'),elQ=root.querySelector('.rep-q'),elQk=elQ.querySelector('small'),elQs=elQ.querySelector('span');
+var pips=tots('.rep-pips li'),llegenda=tots('.rep-ll span');
+
+/* ───── colores ───── */
+var C={paret:'#17223a',paret2:'#1c2946',terra:'#1f293e',terra2:'#252f47',vora:'#2c3a5c',nit:'#05080f',
+  pal:'#3a6ea5',pal2:'#2b5585',biga:'#e8742a',biga2:'#a8521a',caixa:'#b98a52',caixa2:'#946a3c',cinta:'#e2c48a',palet:'#6b4f2e',
+  suro:'#8a6a43',suro2:'#5a4129',paper:'#e8ecf2',ofi:'#2b3550',vidre:'#1d4a6b',vidre2:'#8fd3ff',porta:'#5a4129',fusta:'#8a6640',fusta2:'#5a4129',
+  groc:'#ffc21a',blanc:'#ffffff',verm:'#ff5a4a',verd:'#4fdc8b',blau:'#6cc4ff',gris:'#8b97ae',fosc:'rgba(5,8,15,.84)',
+  polo:'#2fb3a6',polo2:'#22897f',pant:'#2a3350',sabata:'#0b0f18',ull:'#141414',casc:'#f4f4ee',casc2:'#c9c9c0',armilla:'#ffcf1f',refl:'#e9eef5',
+  cordo:'#ff4b3a',jaq:'#5068a8',jaq2:'#3c4f86',corb:'#8fd3ff',pantE:'#1e2640',carr:'#f2a71b',carr2:'#b97a0e',mastil:'#8a96a8'};
+var PELL=['#f3c9a5','#e0a97e','#c68642','#8d5524','#f1d3b8','#b77b55'];
+var CABELL=['#2b1b12','#5a3520','#111318','#c79a4b','#7a4a2a','#3b2a20','#a33a1e','#9a9ea6'];
+
+/* ───── utilidades ───── */
+function R(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
+function cl(v,a,b){return v<a?a:(v>b?b:v)}
+function ease(t){t=cl(t,0,1);return t*t*(3-2*t)}
+function lerp(a,b,t){return a+(b-a)*t}
+function hash(a,b){var h=Math.sin(a*127.1+b*311.7)*43758.5453;return h-Math.floor(h)}
+function alfa(a,f){var v=ctx.globalAlpha;ctx.globalAlpha=v*cl(a,0,1);f();ctx.globalAlpha=v}
+function linia(x0,y0,x1,y1,c,pas){var n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0))|0||1;for(var k=0;k<=n;k++){if(pas&&(k%pas))continue;R(x0+(x1-x0)*k/n,y0+(y1-y0)*k/n,1,1,c)}}
+
+/* ───── letra de 3×5 píxeles ───── */
+var F={A:['.#.','#.#','###','#.#','#.#'],B:['##.','#.#','##.','#.#','##.'],C:['.##','#..','#..','#..','.##'],D:['##.','#.#','#.#','#.#','##.'],
+E:['###','#..','##.','#..','###'],F:['###','#..','##.','#..','#..'],G:['.##','#..','#.#','#.#','.##'],H:['#.#','#.#','###','#.#','#.#'],
+I:['###','.#.','.#.','.#.','###'],J:['..#','..#','..#','#.#','.#.'],K:['#.#','#.#','##.','#.#','#.#'],L:['#..','#..','#..','#..','###'],
+M:['#...#','##.##','#.#.#','#...#','#...#'],N:['#..#','##.#','#.##','#..#','#..#'],O:['.#.','#.#','#.#','#.#','.#.'],P:['##.','#.#','##.','#..','#..'],
+Q:['.#.','#.#','#.#','##.','.##'],R:['##.','#.#','##.','#.#','#.#'],S:['.##','#..','.#.','..#','##.'],T:['###','.#.','.#.','.#.','.#.'],
+U:['#.#','#.#','#.#','#.#','###'],V:['#.#','#.#','#.#','#.#','.#.'],W:['#...#','#...#','#.#.#','##.##','#...#'],X:['#.#','#.#','.#.','#.#','#.#'],
+Y:['#.#','#.#','.#.','.#.','.#.'],Z:['###','..#','.#.','#..','###'],
+'0':['###','#.#','#.#','#.#','###'],'1':['.#.','##.','.#.','.#.','###'],'2':['##.','..#','.#.','#..','###'],'3':['##.','..#','.#.','..#','##.'],
+'4':['#.#','#.#','###','..#','..#'],'5':['###','#..','##.','..#','##.'],'6':['.##','#..','###','#.#','###'],'7':['###','..#','.#.','.#.','.#.'],
+'8':['###','#.#','###','#.#','###'],'9':['###','#.#','###','..#','##.'],
+'?':['##.','..#','.#.','...','.#.'],'!':['.#.','.#.','.#.','...','.#.'],'+':['...','.#.','###','.#.','...'],'=':['...','###','...','###','...'],
+'-':['...','...','###','...','...'],'·':['...','...','.#.','...','...'],':':['...','.#.','...','.#.','...'],'.':['...','...','...','...','.#.'],' ':['...','...','...','...','...']};
+var ACC={'Á':'A','É':'E','Í':'I','Ó':'O','Ú':'U'};
+/* la M, la N y la W son más anchas: en 3 píxeles, la M parecía una H */
+function gl(ch){return F[ACC[ch]||ch]||F[' ']}
+function tw(s){var w=-1;for(var i=0;i<s.length;i++)w+=gl(s[i])[0].length+1;return w}
+function text(s,x,y,c){ctx.fillStyle=c;x=Math.round(x);y=Math.round(y);for(var i=0,ox=x;i<s.length;i++){var g=gl(s[i]),w=g[0].length;
+  for(var r=0;r<5;r++)for(var q=0;q<w;q++)if(g[r][q]==='#')ctx.fillRect(ox+q,y+r,1,1);if(ACC[s[i]])ctx.fillRect(ox+w-1,y-2,1,1);ox+=w+1}}
+/* un rótulo centrado en cx, con caja oscura (la caja deja sitio arriba para las tildes) */
+function rotul(s,cx,y,c,o){o=o||{};var w=tw(s),x=Math.round(cx-w/2);if(o.caixa!==false){R(x-2,y-3,w+4,10,o.fons||C.fosc);if(o.vora){R(x-2,y-3,w+4,1,o.vora);R(x-2,y+6,w+4,1,o.vora)}}text(s,x,y,c)}
+/* dos líneas en una caja */
+function rotul2(a,b,cx,y,ca,cb,o){o=o||{};var w=Math.max(tw(a),tw(b)),x=Math.round(cx-w/2);R(x-3,y-3,w+6,17,o.fons||C.fosc);if(o.vora){R(x-3,y-3,w+6,1,o.vora);R(x-3,y+13,w+6,1,o.vora)}
+  text(a,cx-tw(a)/2,y,ca);text(b,cx-tw(b)/2,y+7,cb)}
+
+/* ───── personas: 7×14 (pies en x,y) y figuritas de 4×7 para la plantilla ───── */
+var PERS={s:['..HHH..','.HHHHH.','.HSSSH.','.SESES.','..SSS..','.CCCCC.','cCCCCCc','cCCCCCc','S.CCC.S','.PPPPP.','.PP.PP.','.PP.PP.','.PP.PP.','.BB.BB.'],
+  l:['..HHH..','.HHHHH.','HHSSSHH','HSESESH','H.SSS.H','HCCCCCH','cCCCCCc','cCCCCCc','S.CCC.S','.PPPPP.','.PP.PP.','.PP.PP.','.PP.PP.','.BB.BB.']};
+function canvia(r,m){var a=r.split('');for(var k in m)if(a[k]!=='.')a[k]=m[k];return a.join('')}
+function persona(x,y,o){
+  var st=o.st==='l'?'l':'s',rows=PERS[st].slice();
+  if(o.st==='b')rows[4]='..HHH..';
+  if(o.mira>0)rows[3]=st==='l'?'HSSESEH':'.SSESE.';else if(o.mira<0)rows[3]=st==='l'?'HESESSH':'.ESESS.';
+  if(o.casc){rows[0]='..KKK..';rows[1]='.KKKKK.';rows[2]='kKKKKKk'}
+  if(o.vestit){rows[5]=rows[5][0]+'JWTWJ'+rows[5][6];rows[6]='jJWTWJj';rows[7]='jJJTJJj';rows[8]='S.JJJ.S'}
+  if(o.arm){rows[5]=canvia(rows[5],{1:'V',2:'V',4:'V',5:'V'});rows[6]=canvia(rows[6],{1:'V',2:'V',4:'V',5:'V'});rows[7]=canvia(rows[7],{1:'R',2:'R',4:'R',5:'R'});rows[8]=canvia(rows[8],{2:'V',4:'V'})}
+  if(o.cordo){rows[5]=canvia(rows[5],{2:'L',4:'L'});rows[6]=canvia(rows[6],{3:'L'});rows[7]=canvia(rows[7],{3:'W'})}
+  if(o.pas===1){rows[12]='.PP.BB.';rows[13]='.BB....'}else if(o.pas===2){rows[12]='.BB.PP.';rows[13]='....BB.'}
+  var col={H:o.cab,S:o.pell,E:C.ull,C:C.polo,c:C.polo2,P:o.vestit?C.pantE:C.pant,B:C.sabata,K:C.casc,k:C.casc2,V:C.armilla,R:C.refl,L:C.cordo,W:C.blanc,J:C.jaq,j:C.jaq2,T:C.corb};
+  var x0=Math.round(x)-3,y0=Math.round(y)-14-(o.salt||0);
+  if(o.ombra!==false)R(x0+1,Math.round(y),5,1,'rgba(0,0,0,.35)');
+  for(var r=0;r<14;r++)for(var q=0;q<7;q++){var ch=rows[r][q];if(ch!=='.'&&col[ch])R(x0+q,y0+r,1,1,col[ch])}
+}
+var MINI=['.HH.','.SS.','CCCC','CCCC','.CC.','.PP.','.PP.'];
+function mini(x,y,o){var col={H:o.cab,S:o.pell,C:C.polo,P:C.pant},x0=Math.round(x)-2,y0=Math.round(y)-7-(o.salt||0);
+  for(var r=0;r<7;r++)for(var q=0;q<4;q++){var ch=MINI[r][q];if(ch!=='.')R(x0+q,y0+r,1,1,col[ch])}
+  if(o.cordo){R(x0+1,y0+2,1,1,C.cordo);R(x0+2,y0+3,1,1,C.blanc)}}
+
+/* ───── el reparto ───── */
+var GENT=[];
+(function(){for(var r=0;r<6;r++)for(var c=0;c<12;c++)GENT.push({x:9+c*8+(r%2)*3,y:84+r*7,pell:PELL[Math.floor(hash(c,r)*6)],cab:CABELL[Math.floor(hash(r+2,c+7)*7)],fase:hash(c+3,r+5)*7})})();
+var A={oscar:{pell:PELL[1],cab:'#2b1b12',st:'b',slot:5*12+10},fatima:{pell:PELL[2],cab:'#111318',st:'l',slot:4*12+11},
+  carmen:{pell:PELL[0],cab:'#7a4a2a',st:'s',slot:5*12+8},dani:{pell:PELL[4],cab:'#c79a4b',st:'s',slot:3*12+11},
+  noelia:{pell:PELL[3],cab:'#2b1b12',st:'l',slot:4*12+9},pilar:{pell:PELL[4],cab:'#5a3520',st:'l',vestit:1},raul:{pell:PELL[1],cab:'#a9adb5',st:'s',vestit:1}};
+var REPS=['oscar','fatima','carmen','dani','noelia'],DELS={oscar:1,fatima:1},ESQ=['carmen','dani','noelia','oscar','fatima','pilar','raul'];
+var SLOTS={};REPS.forEach(function(n){SLOTS[A[n].slot]=n});
+var POS={0:{pilar:[222,120],raul:[240,120]},
+  1:{oscar:[118,120],fatima:[132,120],carmen:[146,120],dani:[160,120],noelia:[174,120],pilar:[222,120],raul:[240,120]},
+  2:{oscar:[114,124],fatima:[142,124],carmen:[158,120],dani:[172,120],noelia:[186,120],pilar:[222,120],raul:[240,120]},
+  3:{oscar:[142,120],fatima:[154,120],carmen:[106,120],dani:[116,120],noelia:[126,120],pilar:[192,120],raul:[204,120]}};
+POS[4]=POS[3];POS[5]=POS[3];
+var VEL=40,INI1={noelia:2.75,carmen:2.95,dani:3.2,fatima:3.45,oscar:3.7};
+
+/* dónde está cada uno en la escena s, a los t segundos */
+function on(nom,s,t){
+  var a=A[nom],rep=a.slot!=null,to=POS[s][nom],from=(POS[s-1]&&POS[s-1][nom])||to,ini=0;
+  if(rep&&s===0)return null;
+  if(s===1&&rep){ini=INI1[nom];if(t<ini)return null;from=[GENT[a.slot].x,GENT[a.slot].y]}
+  else if(s===2)ini={oscar:.15,fatima:.15}[nom]||0;
+  else if(s===3)ini={carmen:0,dani:.15,noelia:.3,oscar:.8,fatima:.95,pilar:1.2,raul:1.35}[nom];
+  var dx=to[0]-from[0],dy=to[1]-from[1],d=Math.sqrt(dx*dx+dy*dy),dur=d/VEL,k=dur?cl((t-ini)/dur,0,1):1,mou=dur&&k>0&&k<1;
+  return {x:lerp(from[0],to[0],k),y:lerp(from[1],to[1],k),pas:mou?(Math.floor((t-ini)*7)%2?1:2):0,mira:mou?(dx>0?1:-1):0,arriba:ini+dur};
+}
+function brill(x,y,f,c){if(f<0||f>1)return;var r=2+Math.round(f*4);c=c||C.groc;[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){R(x+d[0]*r,y+d[1]*r,1,1,c)});
+  if(f<.6)[[1,1],[-1,-1],[1,-1],[-1,1]].forEach(function(d){R(x+d[0]*(r-1),y+d[1]*(r-1),1,1,C.blanc)})}
+
+/* ───── el almacén ───── */
+function caixes(x0,x1,yb,llav){for(var x=x0+2,k=0;x<x1-6;k++){var w=7+Math.floor(hash(llav,k)*6),h=5+Math.floor(hash(k,llav+1)*5);if(x+w>x1-1)break;
+  R(x,yb-h,w,h,k%3?C.caixa:C.caixa2);R(x,yb-h,w,1,'#cfa46a');R(x+Math.floor(w/2),yb-h,1,h,C.cinta);x+=w+1+Math.floor(hash(k+9,llav)*3)}}
+function carretilla(x,y,dir,T){var f=dir>0?1:-1;
+  function P(dx,dy,w,h,c){R(dir>0?x+dx:x+15-dx-w,y+dy,w,h,c)}
+  P(3,4,9,5,C.carr);P(3,8,9,1,C.carr2);P(5,0,1,4,C.mastil);P(10,0,1,4,C.mastil);P(5,0,6,1,C.mastil);
+  P(7,2,2,2,'#e0a97e');P(7,1,2,1,'#2b1b12');P(13,0,1,9,C.mastil);P(14,8,2,1,C.mastil);P(14,3,2,1,C.mastil);
+  P(3,9,3,3,'#0b0f18');P(9,9,3,3,'#0b0f18');P(4,10,1,1,'#555');P(10,10,1,1,'#555');
+  if((T*2|0)%2)P(5,-1,1,1,'#ff9b3a');}
+function fonsMagatzem(T){
+  R(0,0,W,66,C.paret);for(var y=2;y<66;y+=4)for(var x=(y%8?0:4);x<W;x+=8)R(x,y,3,1,C.paret2);
+  [40,128,200].forEach(function(lx){R(lx-4,0,9,2,'#2a3a5c');R(lx-2,2,5,1,'#ffe7a8');for(var y=3;y<62;y++){var a=(y-3)*.3;for(var x=Math.round(lx-a);x<lx+a;x++)if((x+y)%3===0)R(x,y,1,1,'rgba(255,220,140,.05)')}});
+  /* estanterías: tres módulos */
+  [2,50,98,146].forEach(function(x){R(x,10,2,56,C.pal);R(x+1,10,1,56,C.pal2)});
+  [22,38,54].forEach(function(y,i){caixes(2,148,y,i*7+3);R(2,y,146,2,C.biga);R(2,y+1,146,1,C.biga2)});caixes(2,148,64,31);R(2,64,146,2,C.palet);
+  R(2,9,146,1,C.biga);
+  /* tablón */
+  R(156,16,48,26,C.suro2);R(157,17,46,24,C.suro);[[160,20,8,10],[171,19,9,7],[184,21,7,9],[194,19,7,11],[172,29,10,8]].forEach(function(p,i){R(p[0],p[1],p[2],p[3],C.paper);R(p[0]+Math.floor(p[2]/2),p[1],1,1,i%2?C.verm:C.blau);for(var l=p[1]+2;l<p[1]+p[3]-1;l+=2)R(p[0]+1,l,p[2]-2,1,'#b9c2d0')});
+  /* rótulo de la empresa */
+  rotul('DISTRIBUCIONES BRISA',44,2,C.groc,{fons:'#0b1220'});
+  /* suelo */
+  R(0,66,W,62,C.terra);R(0,66,W,1,C.vora);for(var x=8;x<W;x+=16)R(x,67,1,61,C.terra2);for(var y2=82;y2<128;y2+=16)R(0,y2,W,1,C.terra2);
+  for(var x2=104;x2<206;x2+=6)R(x2,74,3,1,'#9c8420');
+  /* oficina de dirección */
+  R(208,30,48,90,C.ofi);R(208,30,48,1,'#3d4a6e');R(212,44,40,22,C.vidre);R(212,44,40,1,'#2b6a94');linia(216,62,226,46,'rgba(143,211,255,.5)');linia(222,62,232,46,'rgba(143,211,255,.35)');
+  R(230,84,12,36,C.porta);R(239,101,1,2,C.groc);rotul('DIRECCIÓN',232,34,C.blanc,{fons:'#0b1220'});
+  /* carretilla al fondo */
+  var u=(Math.sin(T*.33)+1)/2,xc=14+u*110,dir=Math.cos(T*.33)>=0?1:-1;carretilla(xc,54,dir,T);
+}
+function plantilla(s,t,T){
+  for(var i=0;i<GENT.length;i++){var p=GENT[i],nom=SLOTS[i];
+    if(s===0&&!quiet&&t<1.9&&hash(i,3)*1.9>t*1.15)continue;
+    if(nom&&(s>1||(s===1&&t>=INI1[nom])))continue;
+    var salt=((T+p.fase)%7)<.22?1:0;
+    if(s===1&&VOTS.some(function(v,k){return v===i&&t>.35+k*.15&&t<.55+k*.15}))salt=2;
+    mini(p.x,p.y,{pell:p.pell,cab:p.cab,salt:salt});
+  }
+}
+var VOTS=[];for(var v=0;v<14;v++)VOTS.push(Math.floor(hash(v,11)*72));
+function urna(x,y){R(x,y,13,12,'#9fc3e6');R(x+1,y+1,11,10,'#cfe3f5');R(x,y,13,1,'#6f93b8');R(x+3,y,7,1,'#0b1220');R(x+2,y+4,9,3,'#ffffff');R(x+4,y+5,5,1,C.verm)}
+
+/* ───── escenas del almacén (0-5) ───── */
+function escenaMagatzem(s,t,T){
+  fonsMagatzem(T);
+  var lab=(s===2&&t>.55)?['NO VUELVE A VOTAR',C.verm]:['PLANTILLA · 72',C.polo];
+  if(s===2&&t>.55&&t<1.6&&((t*6)|0)%2)lab=['',''];
+  if(lab[0])rotul(lab[0],56,70,lab[1]);
+  plantilla(s,t,T);
+  /* 1 · elecciones: la urna y los votos */
+  if(s===1&&t<2.75){var ua=t<.2?t/.2:(t>2.45?1-(t-2.45)/.3:1);alfa(ua,function(){urna(144,108);rotul('ELECCIONES',150,96,C.groc)});
+    VOTS.forEach(function(i,k){var t0=.35+k*.15,f=(t-t0)/.55;if(f<0||f>1)return;var p=GENT[i],x=lerp(p.x,150,f),y=lerp(p.y-8,108,f)-Math.sin(f*Math.PI)*16;R(x,y,3,2,C.blanc);R(x,y+1,3,1,'#c9d3e0')})}
+  /* 3-5 · la mesa del comité */
+  if(s>=3){var ma=s===3?ease((t-.6)/.35):1;if(ma>0)alfa(ma,function(){R(160,108,27,3,C.fusta);R(160,111,27,1,C.fusta2);R(162,112,2,8,C.fusta2);R(183,112,2,8,C.fusta2);R(165,107,5,1,C.paper);R(176,107,4,1,C.paper)})}
+  /* la gente, de atrás adelante */
+  var ara=[];ESQ.forEach(function(n){var e=on(n,s,t);if(e){e.n=n;ara.push(e)}});ara.sort(function(a,b){return a.y-b.y});
+  ara.forEach(function(e){var a=A[e.n],rep=a.slot!=null,o={st:a.st,pell:a.pell,cab:a.cab,pas:e.pas,mira:e.mira,vestit:a.vestit};
+    if(rep){var tc=e.arriba+.15;o.cordo=s>1||(s===1&&t>=tc);if(s===1&&t>=tc)brill(Math.round(e.x),Math.round(e.y)-8,(t-tc)/.45,C.cordo)}
+    if(DELS[e.n]){var ta=e.n==='oscar'?2.05:2.4;o.arm=o.casc=s>2||(s===2&&t>=ta);if(s===2&&t>=ta)brill(Math.round(e.x),Math.round(e.y)-11,(t-ta)/.5)}
+    if(s===4&&e.n==='fatima'&&t>1.6&&t<2.55){o.salt=((t*8)|0)%2}
+    var al=(s>=3&&rep&&!DELS[e.n])?.55:1;alfa(al,function(){persona(e.x,e.y,o)});
+    if(s===4&&e.n==='fatima'&&t>1.6&&t<2.6)rotul('!',e.x,e.y-21,C.verm);
+  });
+  /* 1 · el comité de empresa */
+  if(s===1&&t>5.2)alfa((t-5.2)/.3,function(){rotul('COMITÉ DE EMPRESA',146,94,C.blanc,{vora:C.cordo})});
+  /* 2 · por y entre ellos */
+  if(s===2){
+    if(t>.2&&t<1.7){var bx=150;R(bx-10,90,21,10,C.blanc);R(bx-10,90,21,1,'#c9d3e0');R(bx-2,100,3,1,C.blanc);R(bx-1,101,1,1,C.blanc);for(var k=0;k<3;k++)if(((t*4)|0)%4>k)R(bx-5+k*5,95,2,2,'#141414')}
+    if(t>2.7)alfa((t-2.7)/.3,function(){rotul('ÓSCAR',114,103,C.blanc);rotul('FÁTIMA',142,103,C.blanc)});
+    if(t>3)alfa((t-3)/.35,function(){rotul2('DELEGADOS','DE PREVENCIÓN',128,84,C.groc,C.groc,{vora:C.groc})});
+  }
+  /* 3-5 · el comité de seguridad y salud */
+  if(s>=3){var ra=s===3?(t-2.6)/.35:1;if(ra>0)alfa(ra,function(){rotul2('COMITÉ DE','SEGURIDAD Y SALUD',173,75,C.blanc,C.blanc,{vora:C.groc})})}
+  if(s===3&&t>2.9){var tl=t<3.45?-3*ease((t-2.9)/.3):-3*Math.cos((t-3.45)*9)*Math.exp(-(t-3.45)*3.2);if(t>4.6)tl=0;balanca(173,93,Math.round(tl))}
+  /* 4 · el calendario de reuniones */
+  if(s===4)calendari(t);
+  /* 5 · la consulta */
+  if(s===5)consulta(t);
+}
+function balanca(cx,y,tl){R(cx,y,1,12,'#c9d3e0');R(cx-2,y+11,5,1,'#c9d3e0');linia(cx-16,y-tl,cx+16,y+tl,'#e9eef5');R(cx-1,y-1,3,2,C.groc);
+  [[-16,-tl],[16,tl]].forEach(function(p,i){var px=cx+p[0],py=y+p[1];linia(px,py,px-3,py+5,'#8b97ae');linia(px,py,px+3,py+5,'#8b97ae');R(px-4,py+5,9,1,'#e9eef5');
+    for(var k=0;k<2;k++){var ix=px-3+k*4;if(i===0){R(ix,py+2,3,1,C.casc);R(ix,py+3,3,2,C.armilla)}else{R(ix,py+2,3,3,C.jaq);R(ix+1,py+2,1,3,C.corb)}}});}
+function calendari(t){
+  var x0=110,y0=4;R(x0,y0,96,48,'#0b1220');R(x0,y0,96,1,C.groc);R(x0,y0+47,96,1,C.groc);
+  text('REUNIONES',158-tw('REUNIONES')/2,y0+3,C.blanc);
+  var mes='EFMAMJJASOND',m=quiet?11:Math.floor((t-.35)/.45);
+  for(var i=0;i<12;i++){var x=x0+7+i*7,pass=i<=m;R(x,y0+11,6,9,i===m?C.groc:(pass?'#2a3a5e':'#1c2740'));text(mes[i],x+(6-gl(mes[i])[0].length)/2,y0+13,i===m?'#0b1220':(pass?C.blanc:C.gris));
+    if(pass&&(i%3===2)){R(x+1,y0+22,4,3,C.verd);R(x+2,y0+21,2,1,C.verd)}
+    if(pass&&i===4){R(x+1,y0+22,4,3,C.groc);R(x+2,y0+21,2,1,C.groc)}}
+  if(m>=2){R(x0+8,y0+30,4,4,C.verd);text('CADA 3 MESES',x0+15,y0+30,C.blanc)}
+  if(m>=4){R(x0+8,y0+38,4,4,C.groc);text('SI LO PIDE UNA PARTE',x0+15,y0+38,C.blanc)}
+  /* en cada reunión, hablan en la mesa */
+  var reu=(m===2||m===4||m===5||m===8||m===11)&&m>=0;var fr=(t-.35)/.45-m;
+  if(reu&&fr<.85&&m<12){var bx=173;R(bx-8,93,17,9,C.blanc);R(bx-1,102,3,1,C.blanc);for(var k=0;k<3;k++)if(((t*5)|0)%4>k)R(bx-5+k*4,97,2,2,'#141414')}
+}
+function bombolla(cx,y,w,h,tx){R(cx-w/2,y,w,h,C.blanc);R(cx-w/2,y,w,1,'#c9d3e0');R(tx-1,y+h,3,1,C.blanc);R(tx,y+h+1,1,1,C.blanc)}
+/* el turno de noche: una luna (la máquina nueva es el caso 27 del examen: aquí, otra decisión) */
+function iconaLluna(x,y){var c='#e8b923';R(x+2,y,3,1,c);R(x+1,y+1,2,1,c);R(x,y+2,2,3,c);R(x+1,y+5,2,1,c);R(x+2,y+6,3,1,c);R(x+6,y+1,1,1,'#ffe7a8');R(x+5,y+4,1,1,'#ffe7a8')}
+function iconaDoc(x,y){R(x,y,7,9,C.paper);R(x,y,7,1,'#9aa6b8');for(var k=0;k<3;k++)R(x+1,y+2+k*2,5,1,'#6f7c92')}
+function check(x,y,c){[[0,2],[1,3],[2,4],[3,3],[4,2],[5,1],[6,0]].forEach(function(p){R(x+p[0],y+p[1],1,1,c);R(x+p[0],y+p[1]+1,1,1,c)})}
+function consulta(t){
+  var x0=110,y0=4;R(x0,y0,96,40,'#0b1220');R(x0,y0,96,1,C.groc);R(x0,y0+39,96,1,C.groc);
+  var L=[['1','PREGUNTA ANTES',.3],['2','OPINAN',1.9],['3','DECIDE LA EMPRESA',3.4]];
+  L.forEach(function(l,k){if(t<l[2]&&!quiet)return;var y=y0+6+k*11;alfa((t-l[2])/.3,function(){text(l[0],x0+7,y,C.groc);text(l[1],x0+15,y,C.blanc)})});
+  if(t>.3)alfa((t-.3)/.25,function(){bombolla(192,91,19,11,190);if(t<3.4){iconaLluna(185,93);text('?',195,94,'#141414')}else{iconaLluna(184,93);check(192,93,'#1c9a57')}});
+  if(t>1.9)alfa((t-1.9)/.25,function(){bombolla(148,91,17,11,148);iconaDoc(142,92);R(150,97,2,2,C.groc)});
+}
+
+/* ───── 6 · los dos comités ───── */
+function marc(x,y,w,h,c){R(x,y,w,1,c);R(x,y+h-1,w,1,c);R(x,y,1,h,c);R(x+w-1,y,1,h,c)}
+function iconaEuro(x,y){R(x+1,y,5,1,C.groc);R(x,y+1,1,5,C.groc);R(x+1,y+6,5,1,C.groc);R(x+6,y+1,1,1,C.groc);R(x+6,y+5,1,1,C.groc);R(x-1,y+2,5,1,C.groc);R(x-1,y+4,5,1,C.groc)}
+function iconaRellotge(x,y){R(x+1,y,5,1,C.blanc);R(x+1,y+6,5,1,C.blanc);R(x,y+1,1,5,C.blanc);R(x+6,y+1,1,5,C.blanc);R(x+3,y+1,1,3,C.blanc);R(x+4,y+3,1,1,C.blanc)}
+function iconaCasc(x,y){R(x+1,y,5,1,C.casc);R(x,y+1,7,2,C.casc);R(x-1,y+3,9,1,C.casc2);R(x+2,y+4,3,2,C.armilla)}
+function iconaCreu(x,y){R(x,y,7,7,C.blanc);R(x+3,y+1,1,5,C.verm);R(x+1,y+3,5,1,C.verm)}
+function iconaContracte(x,y){iconaDoc(x,y);R(x+3,y+7,3,1,C.blau)}
+function escenaDos(t){
+  R(0,0,W,H,'#0c1524');for(var y=4;y<H;y+=8)for(var x=4;x<W;x+=8)R(x,y,1,1,'#16223a');
+  var ea=quiet?1:ease(t/.4),da=quiet?1:ease((t-1)/.4),la=quiet?1:cl((t-2)/.8,0,1);
+  alfa(ea,function(){
+    marc(4,4,121,120,C.polo);rotul('COMITÉ DE EMPRESA',64,10,C.blanc,{caixa:false});rotul('SOLO TRABAJADORES',64,18,C.polo,{caixa:false});
+    [['oscar',40],['fatima',52],['carmen',64],['dani',76],['noelia',88]].forEach(function(p){var a=A[p[0]];persona(p[1],64,{st:a.st,pell:a.pell,cab:a.cab,cordo:1,arm:DELS[p[0]],casc:DELS[p[0]]})});
+    iconaEuro(35,74);iconaRellotge(49,74);iconaContracte(62,73);iconaCasc(76,75);
+    rotul('TODO LO LABORAL',64,88,C.blanc,{caixa:false});rotul('LOS VOTA LA PLANTILLA',64,100,C.gris,{caixa:false});
+    for(var k=0;k<9;k++)mini(32+k*8,121,{pell:PELL[k%6],cab:CABELL[(k*3)%7]});
+  });
+  alfa(da,function(){
+    marc(132,4,120,120,C.groc);rotul('COMITÉ DE SEGURIDAD',192,10,C.blanc,{caixa:false});rotul('Y SALUD',192,17,C.blanc,{caixa:false});rotul('MITAD Y MITAD',192,26,C.groc,{caixa:false});
+    [['oscar',165],['fatima',177]].forEach(function(p){var a=A[p[0]];persona(p[1],64,{st:a.st,pell:a.pell,cab:a.cab,cordo:1,arm:1,casc:1})});
+    R(182,56,19,2,C.fusta);R(183,58,2,6,C.fusta2);R(198,58,2,6,C.fusta2);R(186,55,4,1,C.paper);
+    [['pilar',206],['raul',218]].forEach(function(p){var a=A[p[0]];persona(p[1],64,{st:a.st,pell:a.pell,cab:a.cab,vestit:1})});
+    iconaCasc(181,75);iconaCreu(197,74);
+    rotul('SOLO PREVENCIÓN',192,88,C.blanc,{caixa:false});rotul('DESDE 50 PERSONAS',192,100,C.gris,{caixa:false});
+  });
+  if(la>0){var xa=46,xb=171,xm=lerp(xa,xb,la);linia(xa,43,xm,43,C.groc,2);R(xa,43,1,3,C.groc);R(xa+12,43,1,3,C.groc);if(la>=1){R(xb,43,1,3,C.groc);R(xb-12,43,1,3,C.groc)}
+    if(la>=1)rotul('LOS MISMOS',128,41,C.groc,{fons:'#0c1524',vora:C.groc})}
+}
+
+/* ───── 7 · una tienda de 20 ───── */
+var BOTIGA=[];(function(){for(var r=0;r<2;r++)for(var c=0;c<10;c++)BOTIGA.push({x:14+c*9+(r?4:0),y:106+r*10,pell:PELL[Math.floor(hash(c+20,r)*6)],cab:CABELL[Math.floor(hash(r+30,c)*7)],fase:hash(c,r+40)*7})})();
+var ROSA={pell:PELL[0],cab:'#a33a1e',st:'l'},ROSA_SLOT=19;
+function escenaBotiga(t,T){
+  R(0,0,W,80,'#1f2b45');for(var y=3;y<80;y+=4)for(var x=(y%8?0:4);x<W;x+=8)R(x,y,3,1,'#23304d');
+  for(var k=0;k<3;k++){var y0=22+k*18;R(4,y0,120,2,'#5a4129');for(var x2=6,j=0;x2<118;j++){var w=4+Math.floor(hash(j,k+50)*4),h=5+Math.floor(hash(k+60,j)*6),c=['#e0392b','#2fb3a6','#ffc21a','#6cc4ff','#e8742a','#c06bd6','#4fdc8b'][Math.floor(hash(j+k,70)*7)];R(x2,y0-h,w,h,c);R(x2,y0-h,w,1,'rgba(255,255,255,.35)');x2+=w+1}}
+  R(0,80,W,48,C.terra);R(0,80,W,1,C.vora);for(var x3=8;x3<W;x3+=16)R(x3,81,1,47,C.terra2);
+  R(196,98,56,3,C.fusta);R(196,101,56,19,C.fusta2);R(230,90,14,8,'#8b97ae');R(232,91,10,3,'#4fdc8b');
+  rotul('TIENDA · 20 PERSONAS',128,4,C.groc,{fons:'#0b1220'});
+  for(var i=0;i<BOTIGA.length;i++){if(i===ROSA_SLOT&&t>=.6)continue;var p=BOTIGA[i];mini(p.x,p.y,{pell:p.pell,cab:p.cab,salt:((T+p.fase)%7)<.22?1:0})}
+  if(t>=.6){var f=BOTIGA[ROSA_SLOT],to=[140,120],d=Math.sqrt(Math.pow(to[0]-f.x,2)+Math.pow(to[1]-f.y,2)),dur=d/VEL,k=cl((t-.6)/dur,0,1),mou=k>0&&k<1,ta=.6+dur+.15,tb=3.4;
+    persona(lerp(f.x,to[0],k),lerp(f.y,to[1],k),{st:'l',pell:ROSA.pell,cab:ROSA.cab,pas:mou?(Math.floor(t*7)%2?1:2):0,mira:mou?1:0,cordo:t>=ta,arm:t>=tb,casc:t>=tb});
+    if(t>=ta){brill(140,112,(t-ta)/.45,C.cordo);alfa((t-ta-.1)/.3,function(){rotul('DELEGADA DE PERSONAL',140,85,C.blanc,{vora:C.cordo})})}
+    if(t>=tb){brill(140,109,(t-tb)/.5);alfa((t-tb-.1)/.3,function(){rotul('Y DE PREVENCIÓN',140,96,C.groc,{vora:C.groc})})}
+  }
+  if(t>=4.4)alfa((t-4.4)/.35,function(){R(176,16,76,58,'#0b1220');marc(176,16,76,58,C.verm);
+    R(201,32,26,3,C.fusta);R(203,35,2,6,C.fusta2);R(222,35,2,6,C.fusta2);for(var q=0;q<2;q++){R(195,28+q*6,3,4,C.armilla);R(229,28+q*6,3,4,C.jaq)}
+    linia(196,24,232,46,C.verm);linia(197,24,233,46,C.verm);linia(232,24,196,46,C.verm);linia(233,24,197,46,C.verm);
+    rotul('SIN COMITÉ',214,53,C.blanc,{caixa:false});rotul('MENOS DE 50',214,62,C.verm,{caixa:false})});
+}
+
+/* ───── cortina de píxeles entre decorados ───── */
+function cortina(p){if(p<=0)return;for(var by=0;by<H;by+=8)for(var bx=0;bx<W;bx+=8)if(hash(bx*.13,by*.29)<p)R(bx,by,8,8,C.nit)}
+
+/* ───── una escena entera ───── */
+var OFS={6:.5,7:.5};
+function pinta(s,t,T){
+  ctx.globalAlpha=1;
+  if((s===6||s===7)&&t<OFS[s]&&!quiet){
+    if(t<OFS[s]/2){pinta(s-1,99,T);cortina(t/(OFS[s]/2));return}
+    if(s===6)escenaDos(0);else escenaBotiga(0,T);cortina(1-(t-OFS[s]/2)/(OFS[s]/2));return;
+  }
+  if(s<=5)escenaMagatzem(s,t,T);else if(s===6)escenaDos(t-(quiet?0:OFS[6]));else escenaBotiga(t-(quiet?0:OFS[7]),T);
+}
+
+/* ───── el texto de la derecha ───── */
+var TX=[
+  {r:'<b>Distribuciones Brisa</b>: un almacén de reparto con <b>72 personas</b>.<small>Caso simulado: la empresa y las personas son inventadas.</small>',q:'¿Quién habla por ellas ante la empresa?'},
+  {r:'<b>Elecciones:</b> la plantilla vota, en secreto, cada 4 años. Con 50 personas o más elige un <b>comité de empresa</b>: aquí, 5 representantes.',q:'Y para la seguridad, ¿vuelven a votar todos?',rev:5.5},
+  {r:'<b>No.</b> Los 5, <b>por y entre ellos</b>, eligen a 2 <b>delegados de prevención</b>: Óscar y Fátima. Siguen en el comité de empresa y, además, se ocupan de la seguridad.',q:'¿Con quién se sientan a hablar de seguridad?',rev:3.3},
+  {r:'<b>Comité de seguridad y salud:</b> los 2 delegados y 2 personas de la empresa. <b>Mitad y mitad.</b> Lo hay desde 50 personas.',q:'¿Cada cuánto se reúnen?',rev:3.6},
+  {r:'<b>Cada trimestre</b>, y también <b>siempre que lo pida una de las dos partes</b>.',q:'La empresa quiere abrir un turno de noche. ¿Qué tiene que hacer antes de decidir?',rev:5.8},
+  {r:'<b>Consultar</b> a los delegados, <b>antes</b> de decidir. Ellos dan su opinión; <b>decide la empresa</b> (si les dice que no, explica por qué).',q:'¿El comité de empresa y el de seguridad y salud son lo mismo?',rev:3.8},
+  {r:'<b>No.</b> El <b>de empresa</b>: solo trabajadores, para todo lo laboral. El <b>de seguridad y salud</b>: mitad y mitad, solo la prevención. Óscar y Fátima están en los dos.',q:'¿Y en una tienda de 20 personas?',rev:3.3},
+  {r:'Hasta 30 personas, el <b>delegado de personal</b> es también el <b>delegado de prevención</b>. Con menos de 50, <b>no hay comité</b> de seguridad y salud.',q:'Ahora, con números: la tabla de la pantalla siguiente.',rev:5.2,fi:1}
+];
+var clauText='';
+function textos(s,t){
+  var x=TX[s],rev=quiet||!x.rev||t>=x.rev,q=s===0||t>=(x.rev||0)+.5||quiet,k=s+'|'+rev+'|'+q;
+  if(k===clauText)return;clauText=k;
+  elR.innerHTML=x.r;elR.classList.toggle('amagat',!rev);
+  var qq=q?x:TX[s-1];elQs.textContent=qq.q;elQk.textContent=qq.fi?'Después':'Pregunta';elQ.classList.toggle('ves',!!qq.fi);
+  pips.forEach(function(li,i){li.classList.toggle('fet',i+1<s);li.classList.toggle('ara',i+1===s)});
+  llegenda.forEach(function(sp){sp.classList.toggle('on',+sp.getAttribute('data-d')<=s)});
+}
+
+/* ───── la leyenda: las mismas figuras ───── */
+tots('.rep-ll canvas').forEach(function(c){var k=c.getContext&&c.getContext('2d');if(!k)return;var f=c.getAttribute('data-f'),vell=ctx;ctx=k;
+  var o={plantilla:{st:'s',pell:PELL[1],cab:CABELL[1]},empresa:{st:'l',pell:PELL[4],cab:'#5a3520',vestit:1},rep:{st:'s',pell:PELL[2],cab:CABELL[2],cordo:1},del:{st:'b',pell:PELL[1],cab:'#2b1b12',cordo:1,arm:1,casc:1}}[f];
+  o.ombra=false;persona(3,14,o);ctx=vell});
+
+/* ───── el paso actual: los marcadores (presentación) o los botones (lectura) ───── */
+var local=0,st={s:-1,t0:0,snap:true,vis:false};
+function mode(){var b=document.body.classList;return b.contains('lectura')?'lectura':(b.contains('escena')?'escena':'')}
+function pasActual(){if(mode()==='lectura')return local;var n=0;marks.forEach(function(m){if(m.classList.contains('vist'))n++});return n}
+function visible(){var m=mode();if(m==='escena')return sec.classList.contains('actual');if(m==='lectura'){var r=cv.getBoundingClientRect();return r.bottom>0&&r.top<(window.innerHeight||800)}return false}
+function ara(){return (window.performance&&performance.now?performance.now():Date.now())/1000}
+root.querySelector('.rep-otra').addEventListener('click',function(e){e.stopPropagation();st.t0=ara();st.snap=quiet;this.blur()});
+tots('.rep-ctl button').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();local=cl(local+(+b.getAttribute('data-k')),0,N);b.blur()})});
+function frame(){
+  var s=pasActual(),v=visible(),T=ara();
+  if(s!==st.s){st.snap=st.s<0||s!==st.s+1||quiet;if(st.s<0&&s===0)st.snap=quiet;st.s=s;st.t0=T}
+  if(v&&!st.vis&&st.s===0){st.t0=T;st.snap=quiet}
+  st.vis=v;
+  if(v){var t=st.snap?99:T-st.t0;pinta(st.s,t,T);textos(st.s,t)}
+  requestAnimationFrame(frame);
+}
+textos(0,99);requestAnimationFrame(frame);
+})();
+</script>
+<div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · págs. 68-69 · 3.6</span><span class="xip llei">LPRL · arts. 33, 35 y 38</span><span class="xip llei">ET · arts. 62, 63 y 66</span></div></div></div></section>
+<section class="d to-paper t-idea" id="d8" data-sec="3 · Delegados y comité" data-tema="3.6 · Participación · &lt;b&gt;Libro, págs. 68-69&lt;/b&gt;"><span class="cinta">★ Entra en el examen</span><div class="cap"><span class="sec">3 · Delegados y comité</span><span>3.6 · Participación · <b>Libro, págs. 68-69</b></span></div><div class="cos"><div class="txt"><p class="kicker"><a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-11" target="_blank" rel="noopener">Tablas 3.11</a> a <a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-13" target="_blank" rel="noopener">3.13</a> · dos órganos; abajo, cuántos según la plantilla</p><h2>Quién te representa en prevención</h2><div class="tapes" style="--cols:2"><div class="tapa" data-pas data-etq="Delegados de prevención → Los representantes del personal, por y entre ellos" tabindex="0"><span class="n">1</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M5 21v-3a7 7 0 0114 0v3"/></svg></span><span class="t">Delegados de prevención</span><span class="q">¿Quién los elige?</span><span class="r">Los representantes del personal, por y entre ellos</span><span class="x">los delegados de personal o el comité de empresa, que vota la plantilla</span></div><div class="tapa" data-pas data-etq="Comité de seguridad y salud → Con 50 o más: delegados y empresa, a partes iguales" tabindex="0"><span class="n">2</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg></span><span class="t">Comité de seguridad y salud</span><span class="q">¿Cuándo hay y quién lo forma?</span><span class="r">Con 50 o más: delegados y empresa, a partes iguales</span><span class="x">se reúne cada trimestre y cuando lo pida una de las partes</span></div></div><div class="esc" data-viu="escala"><script type="application/json">{"trams": [{"fins": 30, "r": "Hasta 30: el delegado de personal · sin comité", "x": "el delegado de personal hace también de delegado de prevención", "figures": [{"n": 1, "t": "Delegado de prevención"}]}, {"fins": 49, "r": "1 delegado · sin comité", "x": "de 31 a 49, uno, elegido por y entre los delegados de personal", "figures": [{"n": 1, "t": "Delegado de prevención"}]}, {"fins": 100, "r": "2 delegados · y hay comité", "x": "desde 50, comité de seguridad y salud: los delegados y la empresa, a partes iguales", "figures": [{"n": 2, "t": "Delegados de prevención"}, {"n": 2, "c": "blau", "t": "+ la empresa, en el comité"}]}, {"fins": 500, "r": "3 delegados · y hay comité", "x": "de 101 a 500, tres; en el comité, delegados y empresa, a partes iguales", "figures": [{"n": 3, "t": "Delegados de prevención"}, {"n": 3, "c": "blau", "t": "+ la empresa, en el comité"}]}], "nusos": [1, 30, 49, 100, 500], "lineal": false, "val": 20, "cond0": false, "et": {"si": "Puede", "no": "No puede", "obl": "Obligatorio", "neutre": "No hace falta"}, "u": "personas", "u1": "persona"}</script><div class="esc-ctl"><div class="esc-cap"><span class="esc-t">Personas en la plantilla</span><b class="esc-v">20</b><span class="esc-u"></span></div><input class="esc-in" type="range" min="0" max="1000" step="1" aria-label="Personas en la plantilla"><div class="esc-tk"><span style="left:0.00%">1</span><span style="left:25.00%">30</span><span style="left:50.00%">49</span><span style="left:75.00%">100</span><span style="left:100.00%">500</span></div><div class="esc-pr"><span>Prueba con</span><button type="button" class="esc-p pas" data-pas data-v="30" data-etq="30">30</button><button type="button" class="esc-p pas" data-pas data-v="49" data-etq="49">49</button><button type="button" class="esc-p pas" data-pas data-v="50" data-etq="50">50</button><button type="button" class="esc-p pas" data-pas data-v="101" data-etq="101">101</button></div></div><div class="esc-out"><div class="figs"></div><div class="esc-r"><b></b><span></span></div></div></div><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · págs. 68-69 · tablas 3.11 a 3.13</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-11" target="_blank" rel="noopener">tabla 3.11 ↗</a><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-13" target="_blank" rel="noopener">tabla 3.13 ↗</a><span class="xip llei">LPRL · arts. 35, 36 y 38 · ET, art. 62.1</span></div></div></div></section>
+<section class="d to-groc t-feina" id="d9" data-sec="3 · Delegados y comité" data-tema="3.6 · Participación · &lt;b&gt;Libro, pág. 69&lt;/b&gt;" data-min="6"><div class="cap"><span class="sec">3 · Delegados y comité</span><span>3.6 · Participación · <b>Libro, pág. 69</b></span></div><div class="cos"><div class="txt"><p class="kicker">Cada uno solo · seis minutos · con la <a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-13" target="_blank" rel="noopener">tabla 3.13</a></p><h2>Tres empresas</h2><div class="fitxes"><div><b>1 · Un centro de 120</b><span>¿Cuántos delegados? ¿Hay comité, y de cuántos? Dos cosas que puede hacer el comité. <small>(Caso 3.6, pág. 69)</small></span></div><div><b>2 · Diseño gráfico, 10</b><span>¿Delegado de prevención? ¿Comité? <small>(Final 3.15, pág. 78)</small></span></div><div><b>3 · Un taller de 35</b><span>¿Cuántos delegados, y quién los elige? ¿Comité? <small>(Caso inventado)</small></span></div></div><div class="feina-g"><ol class="passos"><li>Para cada una: <b>cuántos delegados</b> y <b>si hay comité</b>.</li><li>En la 1, además, <b>dos cosas</b> que puede hacer el comité.</li></ol><div class="crono" title="Clic o tecla T: empieza la cuenta atrás"><div><b>6:00</b><span>minutos</span></div></div></div><p class="nota">En la libreta o en el móvil. Hoy no cuenta.</p><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-13" target="_blank" rel="noopener">Libro · pág. 69 · tabla 3.13 ↗</a></div></div></div></section>
+<section class="d to-nit t-idea" id="d10" data-sec="3 · Delegados y comité" data-tema="3.6 · Participación · &lt;b&gt;Libro, pág. 69&lt;/b&gt;"><div class="cap"><span class="sec">3 · Delegados y comité</span><span>3.6 · Participación · <b>Libro, pág. 69</b></span></div><div class="cos"><div class="txt"><p class="kicker">Corrección · a la de tres</p><h2>Las tres empresas</h2><div class="esc tapat" data-viu="escala"><script type="application/json">{"trams": [{"fins": 5, "r": "Ninguno · sin comité", "x": "no hay representantes: la empresa consulta a la plantilla directamente", "figures": [{"n": 0, "t": "Delegados de prevención"}]}, {"fins": 10, "r": "El delegado de personal, si lo hay · sin comité", "x": "de 6 a 10 personas, solo hay delegado de personal si la plantilla lo decide por mayoría", "figures": [{"n": 1, "c": "gris", "t": "Delegado de prevención (si lo eligen)"}]}, {"fins": 30, "r": "1: el delegado de personal · sin comité", "x": "hasta 30, el delegado de personal hace también de delegado de prevención", "figures": [{"n": 1, "t": "Delegado de prevención"}]}, {"fins": 49, "r": "1 delegado · sin comité", "x": "de 31 a 49, uno, elegido por y entre los delegados de personal", "figures": [{"n": 1, "t": "Delegado de prevención"}]}, {"fins": 100, "r": "2 delegados · comité de 4", "x": "desde 50, comité de seguridad y salud: los 2 delegados y 2 de la empresa", "figures": [{"n": 2, "t": "Delegados de prevención"}, {"n": 2, "c": "blau", "t": "+ la empresa, en el comité"}]}, {"fins": 500, "r": "3 delegados · comité de 6", "x": "de 101 a 500, tres; en el comité, 3 + 3 de la empresa", "figures": [{"n": 3, "t": "Delegados de prevención"}, {"n": 3, "c": "blau", "t": "+ la empresa, en el comité"}]}], "nusos": [1, 5, 10, 30, 49, 100, 500], "lineal": false, "val": 1, "cond0": false, "et": {"si": "Puede", "no": "No puede", "obl": "Obligatorio", "neutre": "No hace falta"}, "u": "personas", "u1": "persona"}</script><div class="esc-ctl"><div class="esc-cap"><span class="esc-t">Personas en la plantilla</span><b class="esc-v">1</b><span class="esc-u"></span></div><input class="esc-in" type="range" min="0" max="1000" step="1" aria-label="Personas en la plantilla"><div class="esc-tk"><span style="left:0.00%">1</span><span style="left:16.67%">5</span><span style="left:33.33%">10</span><span style="left:50.00%">30</span><span style="left:66.67%">49</span><span style="left:83.33%">100</span><span style="left:100.00%">500</span></div><div class="esc-pr"><span>Corrige</span><button type="button" class="esc-p pas" data-pas data-v="120" data-etq="1 · Centro de 120">1 · Centro de 120</button><button type="button" class="esc-p pas" data-pas data-v="10" data-etq="2 · Diseño gráfico, 10">2 · Diseño gráfico, 10</button><button type="button" class="esc-p pas" data-pas data-v="35" data-etq="3 · Taller de 35">3 · Taller de 35</button></div></div><div class="esc-out"><div class="figs"></div><div class="esc-r"><b></b><span></span></div></div></div><div class="idea pas" data-pas data-etq="Y en el centro de 120, el comité puede…: visitar el centro, ver los documentos y los daños, e informar la memoria anual del servicio de prevención."><b>Y en el centro de 120, el comité puede…</b><span>visitar el centro, ver los documentos y los daños, e informar la memoria anual del servicio de prevención.</span></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-13" target="_blank" rel="noopener">Libro · pág. 69 · tabla 3.13 · pág. 78 · actividad final 3.15 ↗</a><span class="xip llei">LPRL · arts. 35, 38 y 39</span><span class="xip llei">Estatuto de los Trabajadores · art. 62.1</span></div></div></div></section>
+<section class="d to-nit t-vot" id="d11" data-sec="3 · Delegados y comité" data-tema="3.6 · Participación · &lt;b&gt;Libro, pág. 68&lt;/b&gt;"><div class="cap"><span class="sec">3 · Delegados y comité</span><span>3.6 · Participación · <b>Libro, pág. 68</b></span></div><div class="cos"><div class="txt"><p class="kicker">Caso simulado · el almacén de 72 · 1 de 3 · a la de tres</p><h2>¿Quién eligió a Óscar?</h2><p class="lead cas"><b>Nerea</b>, nueva en el almacén, ve a <b>Óscar</b> con el chaleco de delegado de prevención: «¿Quién lo eligió? Yo no voté a nadie».</p><div class="ops"><button type="button" class="op"><i>A</i><span>Toda la plantilla, en una votación solo para eso</span><small>No hay otra votación aparte</small></button><button type="button" class="op"><i>B</i><span>La empresa, que es quien responde de la prevención</span><small>Eso son los trabajadores designados (sesión 1)</small></button><button type="button" class="op"><i>C</i><span>El servicio de prevención, que es quien sabe de seguridad</span><small>El servicio asesora; no representa</small></button><button type="button" class="op ok"><i>D</i><span>Los 5 del comité de empresa, por y entre ellos</span><small>Por y entre los representantes votados</small></button></div><div class="sol" data-pas data-etq="Respuesta: D · Los 5 del comité de empresa, por y entre ellos"></div><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · pág. 68 · 3.6.1</span><span class="xip llei">LPRL · art. 35.2</span></div></div></div></section>
+<section class="d to-nit t-vot" id="d12" data-sec="3 · Delegados y comité" data-tema="3.6 · Participación · &lt;b&gt;Libro, pág. 69&lt;/b&gt;"><div class="cap"><span class="sec">3 · Delegados y comité</span><span>3.6 · Participación · <b>Libro, pág. 69</b></span></div><div class="cos"><div class="txt"><p class="kicker">Caso simulado · el almacén de 72 · 2 de 3 · a la de tres</p><h2>Dos reuniones el jueves</h2><p class="lead cas">En el tablón: «Reunión del <b>comité de empresa</b>» y «Reunión del <b>comité de seguridad y salud</b>». ¿De cuál forma parte la dirección?</p><div class="ops"><button type="button" class="op ok"><i>A</i><span>Solo del de seguridad y salud</span><small>Mitad y mitad: delegados y empresa</small></button><button type="button" class="op"><i>B</i><span>Solo del de empresa: por algo se llama «de empresa»</span><small>El nombre engaña: solo trabajadores</small></button><button type="button" class="op"><i>C</i><span>De los dos: la dirección está en todos</span><small>En el de empresa no hay dirección</small></button><button type="button" class="op"><i>D</i><span>De ninguno: los comités son solo de la plantilla</span><small>El de seguridad y salud es mitad y mitad</small></button></div><div class="sol" data-pas data-etq="Respuesta: A · Solo del de seguridad y salud"></div><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · pág. 69 · 3.6.2</span><span class="xip llei">LPRL · art. 38.2</span><span class="xip llei">ET · art. 63.1</span></div></div></div></section>
+<section class="d to-nit t-vot" id="d13" data-sec="3 · Delegados y comité" data-tema="3.6 · Participación · &lt;b&gt;Libro, pág. 69&lt;/b&gt;"><div class="cap"><span class="sec">3 · Delegados y comité</span><span>3.6 · Participación · <b>Libro, pág. 69</b></span></div><div class="cos"><div class="txt"><p class="kicker">Caso simulado · el almacén de 72 · 3 de 3 · a la de tres</p><h2>¿Hay que esperar a marzo?</h2><p class="lead cas">Dos cortes con el cúter en dos semanas, y la próxima reunión del comité es en marzo. ¿Qué pueden hacer <b>Óscar y Fátima</b>, los delegados?</p><div class="ops"><button type="button" class="op"><i>A</i><span>Esperar: se reúne cada trimestre, ni más ni menos</span><small>Olvida «y cuando lo pida una parte»</small></button><button type="button" class="op"><i>B</i><span>Esperar: fuera de fecha, solo lo puede convocar la empresa</span><small>Cualquiera de las dos partes la puede pedir</small></button><button type="button" class="op"><i>C</i><span>Pedir una reunión, y la empresa hará lo que voten ellos</span><small>El comité no obliga: decide la empresa</small></button><button type="button" class="op ok"><i>D</i><span>Pedir una reunión ya: también se reúne si lo pide una parte</span><small>Cada trimestre y cuando lo pida una parte</small></button></div><div class="sol" data-pas data-etq="Respuesta: D · Pedir una reunión ya: también se reúne si lo pide una parte"></div><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · pág. 69 · 3.6.2</span><span class="xip llei">LPRL · art. 38.3</span></div></div></div></section>
+<section class="d to-nit t-obre" id="d14" data-sec="4 · Formación" data-tema="3.7 · Formación · &lt;b&gt;Libro, págs. 70-71&lt;/b&gt;" data-min="8"><div class="cap"><span class="sec">4 · Formación</span><span>3.7 · Formación · <b>Libro, págs. 70-71</b></span></div><div class="cos"><div class="txt"><p class="num">4</p><p class="kicker">De qué hablamos</p><h2>¿Qué te tienen que explicar y enseñar?</h2><ul class="llista"><li>¿Qué tiene que saber alguien el primer día en un puesto nuevo?</li><li>¿En qué horario, y quién lo paga?</li></ul></div></div></section>
+<section class="d to-nit t-vot" id="d15" data-sec="4 · Formación" data-tema="3.7 · Formación · &lt;b&gt;Libro, pág. 71&lt;/b&gt;"><div class="cap"><span class="sec">4 · Formación</span><span>3.7 · Formación · <b>Libro, pág. 71</b></span></div><div class="cos"><div class="txt"><p class="kicker">Libro, pág. 71 · caso práctico propuesto 3.7 · a la de tres</p><h2>¿Qué falló con Marta?</h2><p class="lead cas">Todos reciben un curso general; a <b>Marta</b> (otra Marta) nadie le explica los riesgos de su puesto. Meses después, se accidenta con uno de ellos.</p><div class="ops"><button type="button" class="op"><i>A</i><span>Nada: ya tuvo formación, como todos</span><small>La general no basta</small></button><button type="button" class="op ok"><i>B</i><span>Le faltó la formación de su puesto, desde que entró</span><small>Específica de su puesto, desde que entró</small></button><button type="button" class="op"><i>C</i><span>Era ella quien tenía que pedir la información de su puesto</span><small>La da la empresa; ella la sigue</small></button><button type="button" class="op"><i>D</i><span>Faltaba un cartel de aviso en su puesto</span><small>La señal no sustituye a la formación</small></button></div><div class="sol" data-pas data-etq="Respuesta: B · Le faltó la formación de su puesto, desde que entró"></div><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · págs. 70-71 · 3.7</span><span class="xip llei">LPRL · art. 19.1</span></div></div></div></section>
+<section class="d to-paper t-idea" id="d16" data-sec="4 · Formación" data-tema="3.7 · Formación · &lt;b&gt;Libro, págs. 70-71&lt;/b&gt;"><span class="cinta">★ Entra en el examen</span><div class="cap"><span class="sec">4 · Formación</span><span>3.7 · Formación · <b>Libro, págs. 70-71</b></span></div><div class="cos"><div class="txt"><p class="kicker"><a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-14" target="_blank" rel="noopener">Tablas 3.14</a> y <a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-15" target="_blank" rel="noopener">3.15</a> · la vida de un puesto: ¿cuándo te toca formación?</p><h2>La formación que te toca</h2><div class="lnw"><ol class="ln" style="--n:4"><li class="ln-i c-verd"><span class="ln-q">Tu primer día</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M5 21v-3a7 7 0 0114 0v3"/></svg></span></span><div class="ln-r pas" data-pas data-etq="Tu primer día → La de tu puesto"><b>La de tu puesto</b><span>teórica y práctica: la general no basta</span></div></li><li class="ln-i"><span class="ln-q">Te cambian de funciones</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 00-5 5L4 17l3 3 5.500-5.5a4 4 0 005-5L15 12l-3-3z"/></svg></span></span><div class="ln-r pas" data-pas data-etq="Te cambian de funciones → Otra vez"><b>Otra vez</b><span>para lo nuevo que haces</span></div></li><li class="ln-i"><span class="ln-q">Llega un equipo o tecnología nueva</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.500 10.900c.5.4.5 1 .5 1.600h6c0-.6 0-1.200.5-1.600A6 6 0 0012 3z"/></svg></span></span><div class="ln-r pas" data-pas data-etq="Llega un equipo o tecnología nueva → Otra vez"><b>Otra vez</b><span>para lo que cambia</span></div></li><li class="ln-i"><span class="ln-q">Pasa el tiempo</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></span><div class="ln-r pas" data-pas data-etq="Pasa el tiempo → Se repite, si hace falta"><b>Se repite, si hace falta</b><span>los riesgos también cambian</span></div></li></ol></div><div class="tapes" style="--cols:3"><div class="tapa" data-pas data-etq="¿Horario y coste? → En la jornada, si se puede; la paga la empresa" tabindex="0"><span class="n">1</span><span class="t">¿Horario y coste?</span><span class="q">¿Fuera de horas? ¿La pagas tú?</span><span class="r">En la jornada, si se puede; la paga la empresa</span><span class="x">si es fuera de horas, ese tiempo se descuenta de la jornada</span></div><div class="tapa" data-pas data-etq="¿Derecho o deber? → Las dos cosas" tabindex="0"><span class="n">2</span><span class="t">¿Derecho o deber?</span><span class="q">¿Te puedes negar?</span><span class="r">Las dos cosas</span><span class="x">la empresa la da y tú la sigues</span></div><div class="tapa" data-pas data-etq="¿Y la información? → Los riesgos, las medidas y qué hacer en una emergencia" tabindex="0"><span class="n">3</span><span class="t">¿Y la información?</span><span class="q">¿Qué te tienen que contar?</span><span class="r">Los riesgos, las medidas y qué hacer en una emergencia</span><span class="x">los de tu puesto, a ti directamente</span></div></div><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · págs. 70-71 · tablas 3.14 y 3.15</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-14" target="_blank" rel="noopener">tabla 3.14 ↗</a><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-15" target="_blank" rel="noopener">tabla 3.15 ↗</a><span class="xip llei">LPRL · arts. 18, 19 y 29</span></div></div></div></section>
+<section class="d to-paper t-idea" id="d17" data-sec="✂ 5 · Para leer" data-tema="3.6 · Participación · &lt;b&gt;Libro, págs. 68-69&lt;/b&gt;" data-min="2"><div class="cap"><span class="sec">✂ 5 · Para leer</span><span>3.6 · Participación · <b>Libro, págs. 68-69</b></span></div><div class="cos"><div class="txt"><p class="kicker">Para leer, no entra en el examen</p><h2>Qué pueden hacer</h2><div class="fitxes"><div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M5 21v-3a7 7 0 0114 0v3"/></svg></span><b>Los delegados (<a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-11" target="_blank" rel="noopener">tabla 3.11</a>)</b><span>Acompañar a los técnicos cuando evalúan y a la Inspección, ver la documentación y saber los daños que se produzcan.</span></div><div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg></span><b>El comité (<a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u3-tablas/index.html#t-3-12" target="_blank" rel="noopener">tabla 3.12</a>)</b><span>Visitar el centro, conocer los documentos y los daños, e informar la memoria anual del servicio de prevención.</span></div></div><div class="on"><span class="xip llei">LPRL · arts. 36.2 y 39.2</span></div></div></div></section>
+<section class="d to-vermell t-tanca" id="d18" data-sec="Salida"><div class="cap"><span class="sec">Salida</span></div><div class="cos"><div class="txt"><p class="kicker">Para salir</p><h2>El viernes 11: tu salud y quién responde</h2><p class="lead">Hoy, tus derechos en la prevención. El viernes 11 (15.05), si te pueden obligar a un reconocimiento médico y quién responde si hay un accidente (págs. 71-75). Cierra la unidad.</p><div class="progres"><p class="pc">Unidad 3 · lo que llevamos del temario</p><div class="pb"><i style="width:90%"></i></div><p class="pt"><b>90 %</b> · Falta: vigilancia de la salud y responsabilidades. Al 100 %, el examen de la unidad.</p></div></div></div></section>
+<section class="d to-nit t-obre" id="d19" data-sec="➕ Salud" data-tema="3.8 · Vigilancia de la salud · &lt;b&gt;Libro, pág. 71&lt;/b&gt;" data-extra><span class="cinta">➕ Si sobra tiempo · el comienzo del viernes 11</span><div class="cap"><span class="sec">➕ Salud</span><span>3.8 · Vigilancia de la salud · <b>Libro, pág. 71</b></span></div><div class="cos"><div class="txt"><p class="kicker">De qué hablamos</p><h2>¿Te pueden obligar a pasar el reconocimiento médico?</h2><ul class="llista"><li>¿Para qué sirve?</li><li>¿Lo puede pedir la empresa cuando quiera?</li></ul></div></div></section>
+<section class="d to-nit t-vot" id="d20" data-sec="➕ Salud" data-tema="3.8 · Vigilancia de la salud · &lt;b&gt;Libro, pág. 71&lt;/b&gt;" data-extra><span class="cinta">➕ Si sobra tiempo · el comienzo del viernes 11</span><div class="cap"><span class="sec">➕ Salud</span><span>3.8 · Vigilancia de la salud · <b>Libro, pág. 71</b></span></div><div class="cos"><div class="txt"><p class="kicker">Un caso real · Tribunal Constitucional, 2004 · a la de tres</p><h2>¿Podían hacerle ese análisis?</h2><p class="lead cas">Ibiza, 1999: en el reconocimiento médico, a una trabajadora de Iberia le buscan drogas en la orina sin decírselo. Sale «no apta» y la despiden.</p><div class="ops"><button type="button" class="op"><i>A</i><span>Sí: ella dio la muestra sin protestar</span><small>Dar la muestra no es aceptar esa prueba</small></button><button type="button" class="op"><i>B</i><span>Sí: la empresa solo supo «no apta»</span><small>El problema es que no la informaron</small></button><button type="button" class="op ok"><i>C</i><span>No: tenían que avisarla de esa prueba, y ella, aceptarla</span><small>Se vulneró su intimidad: despido nulo</small></button><button type="button" class="op"><i>D</i><span>No: a una trabajadora temporal no la pueden despedir</span><small>El contrato no era el problema: fue la prueba sin avisar</small></button></div><div class="sol" data-pas data-etq="Respuesta: C · No: tenían que avisarla de esa prueba, y ella, aceptarla"></div><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · pág. 71 · 3.8 · caso real: STC 196/2004</span></div></div></div></section>
 </main>
 <script>
 /* ESCENA · el motor de la presentació (15-11-2026). Sense dependències: un sol fitxer HTML funciona sol, també obert des del disc.
@@ -900,7 +1287,7 @@ function deMin(x){x=Math.round(x);return Math.floor(x/60)+'.'+('0'+x%60).slice(-
 })();
 function prevista(n){return D[n]&&D[n].getAttribute('data-h')||''}
 function tard(p){var t=aMin(p),n=new Date();return t!=null&&n.getHours()*60+n.getMinutes()-t>=5}
-function pintaPrev(e,n){var p=prevista(n);e.textContent=p?'≈ '+p:'';e.classList.toggle('tard',!!p&&tard(p))}
+function pintaPrev(e,n){var p=prevista(n);e.innerHTML=p?'previsto <b>'+p+'</b>':'';e.classList.toggle('tard',!!p&&tard(p));if(e.parentNode)e.parentNode.classList.toggle('amb',!!p)}
 
 /* ───── el marc de l'escena: seccions, tema, punts, hora ───── */
 function fesCrom(){
@@ -908,7 +1295,7 @@ function fesCrom(){
   var secs=[],vist={};
   D.forEach(function(d,k){var s=d.getAttribute('data-sec');if(s&&!(s in vist)){vist[s]=1;secs.push({s:s,k:k,x:d.hasAttribute('data-extra')})}});
   crom.innerHTML='<div class="dalt"><span class="nom"></span><span class="secs">'+secs.map(function(o){return '<a data-k="'+o.k+'"'+(o.x?' class="extra"':'')+'><span>'+o.s+'</span></a>'}).join('')+'</span><span class="tema"></span></div>'+
-    '<div class="baix"><span class="punts"></span><span class="queda"></span><span class="esp"></span><span class="temps"></span><span class="prev" title="Hora prevista de esta pantalla"></span><span class="hora"></span><span class="num"></span><button data-c="ant" title="Atrás (←)">‹</button><button data-c="seg" title="Siguiente (→)">›</button></div>';
+    '<div class="baix"><span class="punts"></span><span class="queda"></span><span class="esp"></span><span class="temps"></span><span class="rell" title="Hora prevista de esta pantalla · hora real"><span class="prev"></span><span class="hora"></span></span><span class="num"></span><button data-c="ant" title="Atrás (←)">‹</button><button data-c="seg" title="Siguiente (→)">›</button></div>';
   document.body.appendChild(crom);
   $('.nom',crom).textContent=document.body.getAttribute('data-nom')||'';
   crom.addEventListener('click',function(e){var a=e.target.closest('a[data-k]'),b=e.target.closest('button');if(a)ves(+a.getAttribute('data-k'));else if(b)(b.getAttribute('data-c')==='seg'?seg:ant)()});
@@ -937,7 +1324,7 @@ function llistaPassos(d,vist){
 }
 function modePres(){
   var c=document.createElement('div');c.className='pr';document.body.appendChild(c);
-  c.innerHTML='<header><span class="pv" title="Hora prevista de esta pantalla"></span><b class="h"></b><span class="t"></span><span class="e"></span><span class="n"></span></header><div class="dos"><section class="ara-d"></section><aside class="despres"></aside></div>'+
+  c.innerHTML='<header><span class="pv"></span><b class="h"></b><span class="t"></span><span class="e"></span><span class="n"></span></header><div class="dos"><section class="ara-d"></section><aside class="despres"></aside></div>'+
     '<footer><button data-c="ant">←</button><button data-c="seg">Siguiente →</button><span>Esta ventana es solo para ti. Las flechas mueven la pantalla proyectada. T = cuenta atrás.</span></footer>';
   function cmd(x){if(window.opener)window.opener.postMessage({escena:1,cmd:x},'*')}
   c.addEventListener('click',function(e){var b=e.target.closest('button');if(b)cmd(b.getAttribute('data-c'))});
