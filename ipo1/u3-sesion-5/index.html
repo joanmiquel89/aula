@@ -795,9 +795,10 @@ body.lectura #rep-reco .rep-st{aspect-ratio:400/220}
 <ol class="rep-pips"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li></ol>
 <p class="rep-r"></p>
 <p class="rep-q"><small>Pregunta</small><span></span></p>
-<div class="rep-ll"><span data-d="0"><canvas width="36" height="36"></canvas>Allan</span><span data-d="3"><canvas width="36" height="36"></canvas>Personal sanitario</span><span data-d="4"><canvas width="36" height="36"></canvas>La empresa</span></div>
+<div class="rep-ll"><span data-d="0"><canvas width="36" height="36"></canvas>Allan</span><span data-d="4"><canvas width="36" height="36"></canvas>Personal sanitario</span><span data-d="5"><canvas width="36" height="36"></canvas>La empresa</span></div>
 <div class="rep-ctl"><button type="button" data-k="-1">◀ Anterior</button><button type="button" data-k="1">Siguiente ▶</button></div>
 </div>
+<i class="rep-m" data-pas data-etq="0 · Allan: «¡Muy bien!» (y guiño)"></i>
 <i class="rep-m" data-pas data-etq="1 · Voluntario: la regla general"></i>
 <i class="rep-m" data-pas data-etq="2 · Tres casos obligatorios, con informe de los representantes"></i>
 <i class="rep-m" data-pas data-etq="3 · Pruebas a medida del puesto y lo menos molestas"></i>
@@ -943,7 +944,10 @@ var cos0=cos;cos=function(o){cos0(o);if(!o.teo)return;var m=o.mira||1,e=m*3,c=o.
   R(e-4,-59,9,3,'#5a2018');R(e-3,-59,7,1,'#ffffff');R(e-5,-60,1,1,'#5a2018');R(e+5,-60,1,1,'#5a2018');R(e-2,-57,5,1,'#c4544a');
   R(e-9,-62,2,1,'#c97a5c');R(e+7,-62,2,1,'#c97a5c');
   /* celles una mica alçades: curiós */
-  R(e-7,-71,4,1,c2);R(e+3,-71,4,1,c2)};
+  R(e-7,-71,4,1,c2);R(e+3,-71,4,1,c2);
+  /* 13-12 · l'ullet: l'ull de davant, tancat i rient, i una espurna */
+  if(o.ullet){R(e+3,-67,3,4,o.pell);R(e+2,-65,5,1,TI);R(e+2,-66,1,1,TI);R(e+6,-66,1,1,TI);R(e+3,-70,4,1,c2);
+    if(!quiet){R(e+12,-76,2,6,'#ffe79a');R(e+10,-74,6,2,'#ffe79a')}}};
 function tu(x,y,p){gent(x,y,ALLAN,p)}
 /* la médica: bata, fonendo y cruz */
 function med(x,y,p){gent(x,y,MED,p);x=Math.round(x);y=Math.round(y);R(x-6,y-50,2,9,ME2);R(x+4,y-50,2,9,ME2);R(x-5,y-41,11,2,ME2);R(x-1,y-39,2,5,ME2);R(x-2,y-34,4,4,'#8fa3bb');R(x+5,y-37,2,6,PE);R(x+3,y-35,6,2,PE)}
@@ -964,8 +968,11 @@ function panell(k,a,b,f){var x=4+k*132;quadre(x,30,128,134,ME);f(x,30);if(b){tex
 function e0(t){consulta();placa('SERVICIO MÉDICO',304,28,ME);porta(292,70);
   var f=ease(t/1.6);if(t<1.7)tu(lerp(60,166,f),Y,{mira:1,ma1:f<1?[-16,-26]:[-19,-24],ma2:f<1?[20,-28]:[19,-24]});else tu(166,Y,MA);
   if(f>=1){nom('ALLAN',166,Y+4);
-    if(t<3.3)surt(t,1.7,function(){globus(['¡PROFE JOAN','MIQUEL!'],50,36,158)});
-    else surt(t,3.3,function(){globus(['¿VOY','O NO?'],90,40,158)})}}
+    surt(t,1.7,function(){globus(['¡PROFE JOAN','MIQUEL!'],50,36,158)})}}
+/* 0 bis · «¿Cómo estás?» (13-12, JM): la resposta, amb l'ullet */
+function eHola(t){consulta();porta(292,70);
+  var ull=t>=1.2&&(t<2.2||t>=2.6);tu(166,Y,{mira:1,ma2:[24,-46],ullet:ull});nom('ALLAN',166,Y+4);
+  surt(t,.3,function(){globus(['¡MUY BIEN!','ME ENCANTAN TUS','CLASES, JOAN MIQUEL'],14,22,150)})}
 /* 1 · voluntario */
 function e1(t){consulta();placa('REGLA GENERAL, VOLUNTARIO',200,6,ME);porta(340,70);
   if(t<2.8)tu(200,Y,{mira:1,ma1:[-30,-46],ma2:[30,-46]});else tu(200,Y,MA);nom('ALLAN',200,Y+4);
@@ -1014,11 +1021,12 @@ function e6(t){consulta();placa('PARA QUÉ SIRVE',200,4,ME);
   surt(t,2.3,function(){panell(2,'REVISAR LA','EVALUACIÓN',function(x,y){paper(x+38,y+12,52,70,PE,6);
     var a=quiet?0:t*2.2;for(var k=0;k<9;k++){var g=a+k*.45;R(x+64+Math.cos(g)*34-2,y+47+Math.sin(g)*34-2,5,5,k===8?PE:OR)}});fletxa(254,82,280,OR)});
   surt(t,3.4,function(){placa('SI HAY INDICIOS, SE INVESTIGA',200,182,NIT,{c:OR})})}
-var SC=[e0,e1,e2,e3,e4,e5,e6];
+var SC=[e0,eHola,e1,e2,e3,e4,e5,e6];
 function pinta(s,t,T){ctx.globalAlpha=1;ctx.imageSmoothingEnabled=false;SC[Math.min(s,SC.length-1)](quiet?99:t)}
 
 var TX=[
-  {r:'<b>Donde lo dejamos el viernes.</b> Allan trabaja en una empresa y le ofrecen el <b>reconocimiento médico</b>.<small>LPRL, art. 22.</small>',q:'Allan: «Profe Joan Miquel, ¿me pueden obligar a ir?»'},
+  {r:'<b>Donde lo dejamos el viernes.</b> Allan trabaja en una empresa y le ofrecen el <b>reconocimiento médico</b>.<small>LPRL, art. 22.</small>',q:'Tú: «¡Hola, Allan! ¿Cómo estás?»'},
+  {r:'<b>«¡Muy bien! Me encantan tus clases, Joan Miquel.»</b> Y te guiña el ojo. Ahora sí: el reconocimiento médico.',q:'Allan: «Profe Joan Miquel, ¿me pueden obligar a ir?»',rev:1.2},
   {r:'<b>No.</b> La regla general es que es <b>voluntario</b>: decides tú.',q:'Allan: «¿Siempre, siempre? ¿Y cuándo no me puedo negar?»',rev:2},
   {r:'En <b>tres</b>: si tu salud puede ser un <b>peligro para ti o para otros</b>; si <b>lo exige una norma</b>; o si es <b>imprescindible para evaluar</b> cómo afecta el trabajo a la salud. Y antes, <b>informe de los representantes</b>.<small>El libro da dos; la ley, tres (LPRL, art. 22.1).</small>',q:'Allan: «Y si voy, ¿me pueden hacer cualquier prueba?»',rev:3.4},
   {r:'<b>No.</b> Solo las <b>proporcionales al riesgo</b> de tu puesto y <b>lo menos molestas</b> posible. Una que toque tu intimidad, solo si te lo dicen y la aceptas: el caso de Iberia.',q:'Allan: «¿Y mi jefa se entera de todo?»',rev:3},
@@ -1033,7 +1041,7 @@ function textos(s,t){
   if(k===clauText)return;clauText=k;
   elR.innerHTML=x.r;elR.classList.toggle('amagat',!rev);
   var qq=q?x:TX[s-1];elQs.textContent=qq.q;elQk.textContent=qq.fi?'Después':'Pregunta';elQ.classList.toggle('ves',!!qq.fi);
-  pips.forEach(function(li,i){li.classList.toggle('fet',i+1<s);li.classList.toggle('ara',i+1===s)});
+  pips.forEach(function(li,i){li.classList.toggle('fet',i+2<s);li.classList.toggle('ara',i+2===s)});
   llegenda.forEach(function(sp){sp.classList.toggle('on',+sp.getAttribute('data-d')<=s)});
 }
 tots('.rep-ll canvas').forEach(function(c,k){var g=c.getContext('2d'),v=ctx;ctx=g;R(0,0,36,36,'#d5ebee');g.save();g.beginPath();g.rect(0,0,36,36);g.clip();[function(){tu(18,94,{terra:false})},function(){med(18,94,{terra:false})},function(){gent(18,94,EMP,{terra:false})}][k]();g.restore();ctx=v});
