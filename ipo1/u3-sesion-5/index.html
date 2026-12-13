@@ -795,7 +795,7 @@ body.lectura #rep-reco .rep-st{aspect-ratio:400/220}
 <ol class="rep-pips"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li></ol>
 <p class="rep-r"></p>
 <p class="rep-q"><small>Pregunta</small><span></span></p>
-<div class="rep-ll"><span data-d="0"><canvas width="36" height="36"></canvas>Teo</span><span data-d="3"><canvas width="36" height="36"></canvas>Personal sanitario</span><span data-d="4"><canvas width="36" height="36"></canvas>La empresa</span></div>
+<div class="rep-ll"><span data-d="0"><canvas width="36" height="36"></canvas>Allan</span><span data-d="3"><canvas width="36" height="36"></canvas>Personal sanitario</span><span data-d="4"><canvas width="36" height="36"></canvas>La empresa</span></div>
 <div class="rep-ctl"><button type="button" data-k="-1">◀ Anterior</button><button type="button" data-k="1">Siguiente ▶</button></div>
 </div>
 <i class="rep-m" data-pas data-etq="1 · Voluntario: la regla general"></i>
@@ -928,8 +928,8 @@ function sala(a,b,c,d){R(0,0,W,150,a);for(var x=0;x<W;x+=50)R(x,0,1,150,b);R(0,1
 var ME='#0f7680',ME2='#0a565e',Y=180;
 var TU={pell:'#eec19a',pell2:'#cf9a70',cab:'#33241a',cab2:'#20160f',roba:'#19a3ad',roba2:'#0f7680',cama:'#34435c',cama2:'#263248'};
 var MED={pell:'#f3cfae',pell2:'#dba983',cab:'#7a4220',cab2:'#5a2e14',roba:'#f6f9fc',roba2:'#cbd7e3',cama:'#9fd0d6',cama2:'#7bb3ba',cua:1};
-/* 13-12 · Teo (a la versió del docent, el nom real del fitxer privat): pell morena, cabell negre amb volum, somriure obert, dessuadora amb caputxa del color «teu» */
-var TEO={pell:'#b9835a',pell2:'#93613d',cab:'#15100c',cab2:'#050302',roba:'#19a3ad',roba2:'#0f7680',cama:'#2b3a55',cama2:'#1f2a40',teo:1};
+/* 13-12 · Allan (a la versió del docent, el nom real del fitxer privat): pell morena, cabell negre amb volum, somriure obert, dessuadora amb caputxa del color «teu» */
+var ALLAN={pell:'#b9835a',pell2:'#93613d',cab:'#15100c',cab2:'#050302',roba:'#19a3ad',roba2:'#0f7680',cama:'#2b3a55',cama2:'#1f2a40',teo:1};
 var MA={mira:1,ma2:[13,-93]};   /* la mà alçada: ell sempre té una pregunta */
 var cos0=cos;cos=function(o){cos0(o);if(!o.teo)return;var m=o.mira||1,e=m*3,c=o.cab,c2=o.cab2;
   /* caputxa darrere el coll i cordons */
@@ -944,7 +944,7 @@ var cos0=cos;cos=function(o){cos0(o);if(!o.teo)return;var m=o.mira||1,e=m*3,c=o.
   R(e-9,-62,2,1,'#c97a5c');R(e+7,-62,2,1,'#c97a5c');
   /* celles una mica alçades: curiós */
   R(e-7,-71,4,1,c2);R(e+3,-71,4,1,c2)};
-function tu(x,y,p){gent(x,y,TEO,p)}
+function tu(x,y,p){gent(x,y,ALLAN,p)}
 /* la médica: bata, fonendo y cruz */
 function med(x,y,p){gent(x,y,MED,p);x=Math.round(x);y=Math.round(y);R(x-6,y-50,2,9,ME2);R(x+4,y-50,2,9,ME2);R(x-5,y-41,11,2,ME2);R(x-1,y-39,2,5,ME2);R(x-2,y-34,4,4,'#8fa3bb');R(x+5,y-37,2,6,PE);R(x+3,y-35,6,2,PE)}
 function consulta(){sala('#d5ebee','#c2dee2','#7fb3b9','#b4c6cc')}
@@ -963,15 +963,15 @@ function panell(k,a,b,f){var x=4+k*132;quadre(x,30,128,134,ME);f(x,30);if(b){tex
 /* 0 · donde lo dejamos */
 function e0(t){consulta();placa('SERVICIO MÉDICO',304,28,ME);porta(292,70);
   var f=ease(t/1.6);if(t<1.7)tu(lerp(60,166,f),Y,{mira:1,ma1:f<1?[-16,-26]:[-19,-24],ma2:f<1?[20,-28]:[19,-24]});else tu(166,Y,MA);
-  if(f>=1){nom('TEO',166,Y+4);
+  if(f>=1){nom('ALLAN',166,Y+4);
     if(t<3.3)surt(t,1.7,function(){globus(['¡PROFE JOAN','MIQUEL!'],50,36,158)});
     else surt(t,3.3,function(){globus(['¿VOY','O NO?'],90,40,158)})}}
 /* 1 · voluntario */
 function e1(t){consulta();placa('REGLA GENERAL, VOLUNTARIO',200,6,ME);porta(340,70);
-  if(t<2.8)tu(200,Y,{mira:1,ma1:[-30,-46],ma2:[30,-46]});else tu(200,Y,MA);nom('TEO',200,Y+4);
+  if(t<2.8)tu(200,Y,{mira:1,ma1:[-30,-46],ma2:[30,-46]});else tu(200,Y,MA);nom('ALLAN',200,Y+4);
   surt(t,.6,function(){quadre(26,56,118,52,CI);text('VOY',42,75,TI);tic(108,74,CI)});
   surt(t,1.2,function(){quadre(256,56,76,74,CI);text('NO',282,66,TI);text('VOY',277,84,TI);tic(286,106,CI)});
-  surt(t,2,function(){placa('TEO DECIDE',86,150,NIT,{c:OR})});
+  surt(t,2,function(){placa('ALLAN DECIDE',86,150,NIT,{c:OR})});
   surt(t,2.8,function(){globus(['¿SIEMPRE,','SIEMPRE?'],138,30,192)})}
 /* 2 · tres casos */
 function e2(t){consulta();placa('SALVO EN TRES CASOS',200,4,ME);
@@ -981,7 +981,7 @@ function e2(t){consulta();placa('SALVO EN TRES CASOS',200,4,ME);
   surt(t,3.2,function(){placa2('Y ANTES, INFORME DE','LOS REPRESENTANTES',200,170,NIT,{c:OR})})}
 /* 3 · a medida */
 function e3(t){consulta();placa('PRUEBAS A MEDIDA DEL PUESTO',200,6,ME);
-  med(52,Y,{mira:1,ma2:[30,-44]});tu(112,Y,{mira:-1});nom('MÉDICA',52,Y+4);nom('TEO',112,Y+4);
+  med(52,Y,{mira:1,ma2:[30,-44]});tu(112,Y,{mira:-1});nom('MÉDICA',52,Y+4);nom('ALLAN',112,Y+4);
   surt(t,.2,function(){globus(['¿ME VAN A','PINCHAR?'],18,36,104)});
   quadre(152,40,240,122,NIT);R(240,34,64,12,NIT);R(243,36,58,8,'#8a6640');
   [['VISTA',1],['ESPALDA',1],['DROGAS SIN AVISAR',0]].forEach(function(r,k){surt(t,.5+k*.8,function(){var y=62+k*32;text(r[0],164,y,r[1]?TI:PE);if(r[1])tic(366,y-1,CI);else creu(364,y-2,16,PE);if(k<2)R(162,y+21,220,2,'#d5dde6')})});
@@ -996,7 +996,7 @@ function e4(t){consulta();placa('TU SALUD ES CONFIDENCIAL',200,6,ME);arxiu(222,8
   surt(t,1.6,function(){placa2('A TI,','TODO',60,40,ME,{c2:'#ffe79a'})});
   if(g>0)full(lerp(214,262,g),124,'APTO',TI);
   surt(t,3.1,function(){placa2('A LA EMPRESA,','APTO Y MEDIDAS',306,36,NIT,{c2:OR})});
-  nom('TEO',44,Y+4);nom('MÉDICA',188,Y+4);nom('EMPRESA',356,Y+4)}
+  nom('ALLAN',44,Y+4);nom('MÉDICA',188,Y+4);nom('EMPRESA',356,Y+4)}
 /* 5 · cuándo */
 function llit(x,y){R(x,y-20,4,40,NIT);R(x+92,y-8,4,28,NIT);R(x+2,y,92,12,NIT);R(x+4,y+2,88,8,'#8a6640');R(x+4,y-9,88,10,NIT);R(x+6,y-8,84,8,'#eaf2f7');R(x+30,y-12,60,12,NIT);R(x+32,y-10,56,10,'#19a3ad');
   R(x+8,y-18,18,12,NIT);R(x+10,y-16,14,9,'#eec19a');R(x+8,y-19,7,12,'#33241a');R(x+17,y-13,3,1,TI)}
@@ -1018,12 +1018,12 @@ var SC=[e0,e1,e2,e3,e4,e5,e6];
 function pinta(s,t,T){ctx.globalAlpha=1;ctx.imageSmoothingEnabled=false;SC[Math.min(s,SC.length-1)](quiet?99:t)}
 
 var TX=[
-  {r:'<b>Donde lo dejamos el viernes.</b> Teo trabaja en una empresa y le ofrecen el <b>reconocimiento médico</b>.<small>LPRL, art. 22.</small>',q:'Teo: «Profe Joan Miquel, ¿me pueden obligar a ir?»'},
-  {r:'<b>No.</b> La regla general es que es <b>voluntario</b>: decides tú.',q:'Teo: «¿Siempre, siempre? ¿Y cuándo no me puedo negar?»',rev:2},
-  {r:'En <b>tres</b>: si tu salud puede ser un <b>peligro para ti o para otros</b>; si <b>lo exige una norma</b>; o si es <b>imprescindible para evaluar</b> cómo afecta el trabajo a la salud. Y antes, <b>informe de los representantes</b>.<small>El libro da dos; la ley, tres (LPRL, art. 22.1).</small>',q:'Teo: «Y si voy, ¿me pueden hacer cualquier prueba?»',rev:3.4},
-  {r:'<b>No.</b> Solo las <b>proporcionales al riesgo</b> de tu puesto y <b>lo menos molestas</b> posible. Una que toque tu intimidad, solo si te lo dicen y la aceptas: el caso de Iberia.',q:'Teo: «¿Y mi jefa se entera de todo?»',rev:3},
-  {r:'<b>Tú</b>, de todo. La <b>empresa</b>, solo si eres <b>apto o no</b> y si hay que <b>mejorar alguna medida</b>. Lo demás lo guarda el personal sanitario, y <b>nunca</b> se usa para perjudicarte.<small>LPRL, art. 22.2 a 22.4.</small>',q:'Teo: «¿Una vez y ya está?»',rev:3.3},
-  {r:'Al <b>entrar</b> (o al cambiar de tareas), al <b>volver de una baja larga</b> y <b>cada cierto tiempo</b>. Te mira <b>personal sanitario</b>, no tu jefe.<small>RD 39/1997, art. 37.3.</small>',q:'Teo: «¿Y todo esto para qué sirve?»',rev:3},
+  {r:'<b>Donde lo dejamos el viernes.</b> Allan trabaja en una empresa y le ofrecen el <b>reconocimiento médico</b>.<small>LPRL, art. 22.</small>',q:'Allan: «Profe Joan Miquel, ¿me pueden obligar a ir?»'},
+  {r:'<b>No.</b> La regla general es que es <b>voluntario</b>: decides tú.',q:'Allan: «¿Siempre, siempre? ¿Y cuándo no me puedo negar?»',rev:2},
+  {r:'En <b>tres</b>: si tu salud puede ser un <b>peligro para ti o para otros</b>; si <b>lo exige una norma</b>; o si es <b>imprescindible para evaluar</b> cómo afecta el trabajo a la salud. Y antes, <b>informe de los representantes</b>.<small>El libro da dos; la ley, tres (LPRL, art. 22.1).</small>',q:'Allan: «Y si voy, ¿me pueden hacer cualquier prueba?»',rev:3.4},
+  {r:'<b>No.</b> Solo las <b>proporcionales al riesgo</b> de tu puesto y <b>lo menos molestas</b> posible. Una que toque tu intimidad, solo si te lo dicen y la aceptas: el caso de Iberia.',q:'Allan: «¿Y mi jefa se entera de todo?»',rev:3},
+  {r:'<b>Tú</b>, de todo. La <b>empresa</b>, solo si eres <b>apto o no</b> y si hay que <b>mejorar alguna medida</b>. Lo demás lo guarda el personal sanitario, y <b>nunca</b> se usa para perjudicarte.<small>LPRL, art. 22.2 a 22.4.</small>',q:'Allan: «¿Una vez y ya está?»',rev:3.3},
+  {r:'Al <b>entrar</b> (o al cambiar de tareas), al <b>volver de una baja larga</b> y <b>cada cierto tiempo</b>. Te mira <b>personal sanitario</b>, no tu jefe.<small>RD 39/1997, art. 37.3.</small>',q:'Allan: «¿Y todo esto para qué sirve?»',rev:3},
   {r:'Para <b>ver a tiempo</b> si el trabajo hace daño y <b>comprobar</b> que las medidas funcionan. Si hay indicios de daño, la empresa <b>investiga las causas</b> y <b>revisa la evaluación</b> de riesgos.<small>LPRL, art. 16.3; RD 39/1997, art. 6.1.</small>',q:'Ahora, todo esto en una sola pantalla.',rev:3.4,fi:1}
 ];
 
