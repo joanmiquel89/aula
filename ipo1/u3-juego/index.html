@@ -65,12 +65,12 @@ const LEVELS=[
   {k:'PLANTILLA',ok:true,body:'8 buzos y un solo centro de trabajo: el puerto.'},
   {k:'ACTIVIDAD',ok:false,body:'Trabajos bajo el agua, todos los días.'},
   {k:'EL DUEÑO',ok:true,body:'Trabaja allí cada día y ha hecho el curso de prevención.'}],
- qc:{q:'Buzos que trabajan bajo el agua. ¿Es una actividad peligrosa para la ley?',o:['Sí: la inmersión bajo el agua está en la lista de actividades peligrosas (anexo I)','No: solo son peligrosas la construcción y la minería','Solo si la empresa tiene más de 10 buzos','Sí, pero solo si el dueño no bucea con ellos'],why:'El anexo I del RD 39/1997 es una lista cerrada, y la inmersión bajo el agua está en ella. El número de buzos no lo cambia.'},
+ qc:{pag:'58',q:'Buzos que trabajan bajo el agua. ¿Es una actividad peligrosa para la ley?',o:['Sí: la inmersión bajo el agua está en la lista de actividades peligrosas (anexo I)','No: solo son peligrosas la construcción y la minería','Solo si la empresa tiene más de 10 buzos','Sí, pero solo si el dueño no bucea con ellos'],why:'El anexo I del RD 39/1997 es una lista cerrada, y la inmersión bajo el agua está en ella. El número de buzos no lo cambia.'},
  cuadro:{title:'LA LEY DICE: ACTIVIDAD PELIGROSA',color:'#e67e22',body:'Para llevar él la prevención, el dueño necesita las cuatro cosas: hasta 10 personas (o 25 con un solo centro), una actividad NO peligrosa, trabajar allí y tener la formación.\n\nTiene tres de cuatro. Falla una: bucear es una actividad peligrosa.\nSe abre el PUENTE: ve a por el buzón.'},
  proofs:[{v:true,t:'PISTA: basta con que falle una de las cuatro condiciones.'},{v:true,t:'PISTA: el servicio propio es obligatorio con más de 500, o de 250 a 500 si la actividad es peligrosa.'},{v:true,t:'PISTA: hay cuatro maneras de organizar la prevención, no solo una.'}],
- bulos:[{m:'Si el dueño se forma, siempre puede llevarla él',t:'FALSO: además, hasta 10 personas (25 con un centro), actividad no peligrosa y trabajar allí.'},
-  {m:'Si contratas un servicio de fuera, la empresa ya no responde',t:'FALSO: el servicio ayuda, pero el deber sigue siendo de la empresa.'},
-  {m:'Si la actividad es peligrosa, servicio propio siempre',t:'FALSO: solo de 250 a 500 personas (y con más de 500, sea cual sea la actividad).'}],
+ bulos:[{m:'Si el dueño se forma, siempre puede llevarla él',t:'FALSO: además, hasta 10 personas (25 con un centro), actividad no peligrosa y trabajar allí.',por:'Formarse es solo una de las cuatro condiciones. Además hacen falta: hasta 10 personas (o 25 con un solo centro), una actividad que NO esté en la lista de peligrosas (anexo I) y trabajar allí. Y los reconocimientos médicos nunca los hace él.',p:'58'},
+  {m:'Si contratas un servicio de fuera, la empresa ya no responde',t:'FALSO: el servicio ayuda, pero el deber sigue siendo de la empresa.',por:'El servicio ajeno asesora y hace parte del trabajo, pero la obligación de proteger a la plantilla sigue siendo de la empresa. Si hay una multa o un recargo, los paga la empresa.',p:'58-59'},
+  {m:'Si la actividad es peligrosa, servicio propio siempre',t:'FALSO: solo de 250 a 500 personas (y con más de 500, sea cual sea la actividad).',por:'La actividad peligrosa solo obliga a tener servicio propio si la empresa tiene de 250 a 500 trabajadores. Con más de 500, es obligatorio sea cual sea la actividad. Una empresa de 8 buzos no lo necesita.',p:'58-59'}],
  boxes:{DUENO:{c:'#e67e22',d:'#a85a12',l:'LA LLEVA\nEL DUEÑO\nél solo'},DESIG:{c:'#8e44ad',d:'#5e2a75',l:'DESIGNADOS O\nSERVICIO AJENO\nhay que elegir'},PROPIO:{c:'#2e86de',d:'#1b5fa6',l:'SERVICIO PROPIO\nOBLIGATORIO\nun departamento'}},
  wrong:{DUENO:'No: bucear es una actividad peligrosa (anexo I). Con que falle una sola condición, el dueño no puede llevarla.',PROPIO:'No: el servicio propio solo es obligatorio con más de 500 personas, o de 250 a 500 si la actividad es peligrosa. Aquí son 8.'},
  win:{title:'EXPEDIENTE 1 RESUELTO',color:'#27ae60',body:'BUZOS DEL PUERTO → DESIGNADOS O SERVICIO AJENO.\n\nEl dueño no puede llevarla: la actividad es peligrosa.\nEl servicio propio no es obligatorio: son 8, no 250.\nBase: RD 39/1997, arts. 11, 12, 14 y 16, y anexo I.'},
@@ -82,12 +82,12 @@ const LEVELS=[
   {k:'EL DAÑO',ok:true,body:'Ojos rojos que pican un rato y se pasa. Nadie ha estado de baja.'},
   {k:'CADA CUÁNTO',ok:true,body:'Casi todos los días: cada vez que cambian un cartucho.'},
   {k:'LO QUE HAY',ok:true,body:'Nada: cambian los cartuchos a mano y sin gafas.'}],
- qc:{q:'Una irritación de ojos por el polvo que se pasa en un rato. ¿Qué severidad le da el INSST?',o:['Ligeramente dañino: un daño superficial, una molestia','Dañino: como una quemadura o una fractura menor','Extremadamente dañino: porque son los ojos','Ninguna: si no hay baja, no se evalúa'],why:'El INSST pone la irritación de los ojos por polvo como ejemplo de «ligeramente dañino».'},
+ qc:{pag:'64-66',q:'Una irritación de ojos por el polvo que se pasa en un rato. ¿Qué severidad le da el INSST?',o:['Ligeramente dañino: un daño superficial, una molestia','Dañino: como una quemadura o una fractura menor','Extremadamente dañino: porque son los ojos','Ninguna: si no hay baja, no se evalúa'],why:'El INSST pone la irritación de los ojos por polvo como ejemplo de «ligeramente dañino».'},
  cuadro:{title:'LA TABLA DEL INSST',color:'#2e86de',body:'Severidad: LIGERAMENTE DAÑINO (una irritación que se pasa).\nProbabilidad: ALTA (casi todos los días).\n\nAhora crúzalas en la tabla. Se abre el PUENTE: el buzón es el nivel del riesgo.'},
  proofs:[{v:true,t:'PISTA: baja = raras veces · media = en algunas ocasiones · alta = siempre o casi siempre.'},{v:true,t:'PISTA: de menos a más: trivial, tolerable, moderado, importante, intolerable.'},{v:true,t:'PISTA: el nivel dice qué hay que hacer y con qué prisa.'}],
- bulos:[{m:'Si nadie ha estado de baja, no hay riesgo',t:'FALSO: el riesgo se mide por el daño que haría y cada cuánto pasaría.'},
-  {m:'Solo cuenta lo grave que es el daño',t:'FALSO: se combinan la severidad y la probabilidad.'},
-  {m:'Los riesgos se evalúan una vez y ya está',t:'FALSO: se vuelve a evaluar cuando algo cambia o cuando hay un daño.'}],
+ bulos:[{m:'Si nadie ha estado de baja, no hay riesgo',t:'FALSO: el riesgo se mide por el daño que haría y cada cuánto pasaría.',por:'Un riesgo es lo que PODRÍA pasar. Se mide por el daño que haría (severidad) y por cada cuánto pasaría (probabilidad). Esperar a la primera baja es llegar tarde.',p:'62-64'},
+  {m:'Solo cuenta lo grave que es el daño',t:'FALSO: se combinan la severidad y la probabilidad.',por:'La tabla del INSST cruza dos cosas: la severidad y la probabilidad. Un daño leve que pasa casi cada día pesa lo mismo que uno muy grave que casi nunca pasa: los dos salen «moderado».',p:'64-66'},
+  {m:'Los riesgos se evalúan una vez y ya está',t:'FALSO: se vuelve a evaluar cuando algo cambia o cuando hay un daño.',por:'La evaluación se revisa cuando cambian las condiciones (máquinas, productos o puestos nuevos), cuando alguien sufre un daño y cuando los controles muestran que las medidas no bastan.',p:'62-64'}],
  boxes:{TOL:{c:'#e67e22',d:'#a85a12',l:'TOLERABLE\ncomprobar de vez\nen cuando'},MOD:{c:'#8e44ad',d:'#5e2a75',l:'MODERADO\nreducirlo\nen un plazo'},IMP:{c:'#2e86de',d:'#1b5fa6',l:'IMPORTANTE\nno se trabaja\nhasta reducirlo'}},
  wrong:{TOL:'Tolerable sería ligeramente dañino con probabilidad MEDIA. Aquí pasa casi todos los días: la probabilidad es alta.',IMP:'Importante sería un daño mayor («dañino») con probabilidad alta. Una irritación que se pasa es «ligeramente dañino».'},
  win:{title:'EXPEDIENTE 2 RESUELTO',color:'#27ae60',body:'LA COPISTERÍA → MODERADO.\n\nLigeramente dañino × probabilidad alta = moderado.\nQué toca: medidas para reducirlo en un plazo (gafas, cartuchos que no sueltan polvo), con quién las hace y con qué dinero.\nBase: INSST, «Evaluación de riesgos laborales».'},
@@ -99,12 +99,12 @@ const LEVELS=[
   {k:'PLANTILLA',ok:true,body:'26 trabajadores, todos en el mismo club.'},
   {k:'REPRESENTANTES',ok:true,body:'Un delegado de personal, elegido por la plantilla.'},
   {k:'¿COMITÉ?',ok:false,body:'La dirección pregunta si tiene que montar un comité de seguridad y salud.'}],
- qc:{q:'El club tiene 26 trabajadores. ¿Tiene que tener comité de seguridad y salud?',o:['No: el comité es obligatorio con 50 o más','Sí: toda empresa con un delegado lo tiene','Sí, si lo pide el delegado de personal','No, pero con más de 25 sí'],why:'El comité de seguridad y salud es para empresas o centros de 50 o más trabajadores (LPRL, art. 38.2).'},
+ qc:{pag:'69',q:'El club tiene 26 trabajadores. ¿Tiene que tener comité de seguridad y salud?',o:['No: el comité es obligatorio con 50 o más','Sí: toda empresa con un delegado lo tiene','Sí, si lo pide el delegado de personal','No, pero con más de 25 sí'],why:'El comité de seguridad y salud es para empresas o centros de 50 o más trabajadores (LPRL, art. 38.2).'},
  cuadro:{title:'SIN COMITÉ: SON 26',color:'#16a085',body:'Con menos de 50 no hay comité de seguridad y salud.\n\nQueda la otra pregunta: ¿quién es su delegado de prevención?\nSe abre el PUENTE: ve a por el buzón.'},
  proofs:[{v:true,t:'PISTA: los delegados de prevención salen de los representantes del personal.'},{v:true,t:'PISTA: hasta 30, de 31 a 49, de 50 a 100… cada tramo tiene su respuesta.'},{v:true,t:'PISTA: sin comité, sus funciones las hacen los delegados de prevención.'}],
- bulos:[{m:'En una empresa pequeña nadie te representa en prevención',t:'FALSO: hasta 30, el delegado de personal hace de delegado de prevención.'},
-  {m:'Los delegados no pueden ver ningún papel de la empresa',t:'FALSO: pueden ver la documentación sobre las condiciones de trabajo.'},
-  {m:'El comité de seguridad y salud lo forman solo trabajadores',t:'FALSO: es paritario: tantos de la empresa como delegados.'}],
+ bulos:[{m:'En una empresa pequeña nadie te representa en prevención',t:'FALSO: hasta 30, el delegado de personal hace de delegado de prevención.',por:'Hasta 30 trabajadores, el delegado de personal es también el delegado de prevención. Y si no hay representantes, la empresa tiene que consultar directamente a la plantilla.',p:'68'},
+  {m:'Los delegados no pueden ver ningún papel de la empresa',t:'FALSO: pueden ver la documentación sobre las condiciones de trabajo.',por:'Los delegados de prevención pueden ver la documentación sobre las condiciones de trabajo (por ejemplo, la evaluación de riesgos), y acompañar a los técnicos y a la Inspección en sus visitas.',p:'68'},
+  {m:'El comité de seguridad y salud lo forman solo trabajadores',t:'FALSO: es paritario: tantos de la empresa como delegados.',por:'El comité es paritario: los delegados de prevención y, en el mismo número, personas de la empresa. Es obligatorio con 50 o más trabajadores y se reúne cada trimestre.',p:'69'}],
  boxes:{UNO:{c:'#e67e22',d:'#a85a12',l:'1 DELEGADO\nelegido entre\nlos delegados'},PER:{c:'#8e44ad',d:'#5e2a75',l:'EL DELEGADO\nDE PERSONAL\nhace de delegado'},DOS:{c:'#2e86de',d:'#1b5fa6',l:'2 DELEGADOS\ny un comité\nde 4'}},
  wrong:{UNO:'Eso es de 31 a 49 trabajadores: 1 delegado, elegido por y entre los delegados de personal. Aquí son 26.',DOS:'Eso es de 50 a 100. Con 26 no hay comité, y el delegado es uno.'},
  win:{title:'EXPEDIENTE 3 RESUELTO',color:'#27ae60',body:'EL CLUB NÁUTICO → EL DELEGADO DE PERSONAL.\n\nHasta 30 trabajadores, el delegado de personal es también el delegado de prevención. Comité, no: hace falta tener 50 o más.\nBase: LPRL, arts. 35.2 y 38.2.'},
@@ -112,31 +112,31 @@ const LEVELS=[
 ];
 /* Bancos de preguntas: la correcta va primero; en pantalla se barajan. Casos nuevos: transferir, no memorizar. */
 const BANK={
-A:{title:'PUERTA · QUIÉN ORGANIZA',qs:[
- {q:'Una tienda de bicicletas tiene 6 trabajadores en un solo local. El dueño trabaja allí cada día y ha hecho el curso de prevención. ¿Puede llevar él la prevención?',o:['Sí: cumple las cuatro condiciones','No: siempre hace falta un servicio de fuera','Sí, y también puede hacer él los reconocimientos médicos','Sí, pero solo si la plantilla lo vota'],why:'Hasta 10 (o 25 con un centro), actividad no peligrosa, trabaja allí y está formado. Los reconocimientos, nunca él: los hace personal sanitario.'},
+A:{title:'PUERTA · QUIÉN ORGANIZA',pag:'58-59',qs:[
+ {pag:'58',q:'Una tienda de bicicletas tiene 6 trabajadores en un solo local. El dueño trabaja allí cada día y ha hecho el curso de prevención. ¿Puede llevar él la prevención?',o:['Sí: cumple las cuatro condiciones','No: siempre hace falta un servicio de fuera','Sí, y también puede hacer él los reconocimientos médicos','Sí, pero solo si la plantilla lo vota'],why:'Hasta 10 (o 25 con un centro), actividad no peligrosa, trabaja allí y está formado. Los reconocimientos, nunca él: los hace personal sanitario.'},
  {q:'Una cadena de supermercados tiene 900 trabajadores. ¿Cómo tiene que organizar la prevención?',o:['Con un servicio de prevención propio: es obligatorio con más de 500','Como quiera: vender en un súper no es una actividad peligrosa','Con trabajadores designados, si tienen el curso','Con un servicio ajeno: con más de 500 no se puede hacer dentro'],why:'Con más de 500, el servicio propio es obligatorio sea cual sea la actividad. La actividad solo cuenta de 250 a 500.'},
  {q:'Una empresa tiene 18 trabajadores repartidos en dos tiendas. El dueño trabaja en una de ellas y está formado. ¿Puede llevar él la prevención?',o:['No: con más de 10, solo si hay un único centro (hasta 25)','Sí: no pasa de 25','Sí, si lo aprueba la plantilla','Sí: trabaja en una de las dos tiendas'],why:'Hasta 10 trabajadores, o hasta 25 si hay un solo centro de trabajo. Con dos tiendas y 18 personas, no.'},
  {q:'¿Quién puede ser el servicio de prevención ajeno de una empresa?',o:['Una entidad especializada, acreditada por la autoridad laboral','Cualquier gestoría que le lleve las nóminas','El delegado de prevención de la empresa','Un trabajador designado que tenga el curso'],why:'El servicio ajeno es una entidad especializada y acreditada que la empresa contrata.'},
  {q:'¿Qué es un servicio de prevención propio?',o:['Un departamento de la empresa dedicado solo a la prevención','Una empresa de fuera contratada para la prevención','El comité de seguridad y salud','Un trabajador designado a media jornada'],why:'El propio es de la empresa y se dedica solo a eso. El de fuera es el ajeno.'}]},
-B:{title:'PUERTA · EVALUAR',qs:[
+B:{title:'PUERTA · EVALUAR',pag:'64-66',qs:[
  {q:'Un riesgo es «extremadamente dañino» y su probabilidad es media. ¿Qué nivel tiene?',o:['Importante','Moderado','Intolerable','Tolerable'],why:'En la tabla del INSST: extremadamente dañino × media = importante.'},
  {q:'Un riesgo sale «moderado». ¿Qué hay que hacer?',o:['Medidas para reducirlo, en un plazo','Parar el trabajo hasta reducirlo','Nada nuevo: solo comprobar de vez en cuando','Prohibir el trabajo para siempre'],why:'Moderado: reducirlo en un plazo. Parar es de importante e intolerable; comprobar de vez en cuando, de tolerable.'},
  {q:'Un riesgo sale «importante» en un trabajo que ya se está haciendo. ¿Qué pasa?',o:['Se remedia antes que los riesgos moderados','Se prohíbe para siempre','Se deja: como ya se hace, no hay prisa','Se deja para la planificación del año que viene'],why:'Importante: no se empieza hasta reducirlo; si ya se está haciendo, se arregla antes que un moderado.'},
  {q:'Un pescadero se hace un corte profundo con el cuchillo y necesita puntos. Para el INSST, ¿qué severidad tiene?',o:['Dañino','Ligeramente dañino','Extremadamente dañino','Ninguna: el INSST solo mide enfermedades'],why:'Las laceraciones (cortes que necesitan puntos) son «dañino». «Ligeramente dañino» es un corte pequeño.'},
- {q:'¿Qué documento dice qué riesgos quedan en cada puesto y cuánto pesan?',o:['La evaluación de riesgos','El plan de prevención','La planificación','El informe del delegado de prevención'],why:'La evaluación mide los riesgos que no se han podido evitar. El plan dice cómo se organiza la prevención; la planificación, qué se hace y cuándo.'}]},
-C:{title:'PUERTA · PARTICIPAR',qs:[
- {q:'Una empresa de 110 trabajadores decide sola quién formará el equipo de evacuación y primeros auxilios. ¿Falla algo?',o:['Sí: tenía que consultarlo antes a los delegados de prevención','No: las emergencias las decide solo la empresa','No, si después lo cuelga en el tablón','No: basta con que lo apruebe la Inspección'],why:'Quién se encarga de las emergencias se consulta antes de decidir (LPRL, art. 33). Informar después no es consultar.'},
- {q:'Una empresa tiene 200 trabajadores y 3 delegados de prevención. ¿Quién forma su comité de seguridad y salud?',o:['Los 3 delegados y 3 personas de la empresa','Solo los 3 delegados','La dirección y su servicio de prevención','Los 3 delegados y el gerente'],why:'El comité es paritario: tantos de la empresa como delegados de prevención.'},
- {q:'La Inspección de Trabajo visita un taller. Un delegado de prevención quiere acompañarla. ¿Puede?',o:['Sí: es una de sus facultades','No: la visita es solo con la dirección','Solo si ha habido un accidente','Sí, pero solo fuera de su jornada'],why:'Los delegados pueden acompañar a los técnicos en las evaluaciones y a la Inspección (LPRL, art. 36.2).'},
- {q:'Una tienda de deportes da la formación de prevención un sábado, fuera de la jornada, y no lo descuenta de nada. ¿Puede?',o:['No: si es fuera de la jornada, esas horas se descuentan','Sí: los sábados no se trabaja','Sí, si la formación es gratis','Sí, si avisa con una semana'],why:'La formación va dentro de la jornada o, si no, en otras horas que se descuentan de ella. Y la paga siempre la empresa (LPRL, art. 19.2).'},
- {q:'Una empresa tiene 40 trabajadores. ¿Tiene comité de seguridad y salud?',o:['No: hace falta tener 50 o más','Sí: con más de 30 ya lo hay','Sí, si lo pide la plantilla','No: hace falta tener 100 o más'],why:'El comité de seguridad y salud es para 50 o más. Con 40 hay 1 delegado de prevención.'}]},
-S:{title:'PUERTA · TU SALUD',qs:[
+ {pag:'62-64',q:'¿Qué documento dice qué riesgos quedan en cada puesto y cuánto pesan?',o:['La evaluación de riesgos','El plan de prevención','La planificación','El informe del delegado de prevención'],why:'La evaluación mide los riesgos que no se han podido evitar. El plan dice cómo se organiza la prevención; la planificación, qué se hace y cuándo.'}]},
+C:{title:'PUERTA · PARTICIPAR',pag:'68-69',qs:[
+ {pag:'68',q:'Una empresa de 110 trabajadores decide sola quién formará el equipo de evacuación y primeros auxilios. ¿Falla algo?',o:['Sí: tenía que consultarlo antes a los delegados de prevención','No: las emergencias las decide solo la empresa','No, si después lo cuelga en el tablón','No: basta con que lo apruebe la Inspección'],why:'Quién se encarga de las emergencias se consulta antes de decidir (LPRL, art. 33). Informar después no es consultar.'},
+ {pag:'69',q:'Una empresa tiene 200 trabajadores y 3 delegados de prevención. ¿Quién forma su comité de seguridad y salud?',o:['Los 3 delegados y 3 personas de la empresa','Solo los 3 delegados','La dirección y su servicio de prevención','Los 3 delegados y el gerente'],why:'El comité es paritario: tantos de la empresa como delegados de prevención.'},
+ {pag:'68',q:'La Inspección de Trabajo visita un taller. Un delegado de prevención quiere acompañarla. ¿Puede?',o:['Sí: es una de sus facultades','No: la visita es solo con la dirección','Solo si ha habido un accidente','Sí, pero solo fuera de su jornada'],why:'Los delegados pueden acompañar a los técnicos en las evaluaciones y a la Inspección (LPRL, art. 36.2).'},
+ {pag:'70-71',q:'Una tienda de deportes da la formación de prevención un sábado, fuera de la jornada, y no lo descuenta de nada. ¿Puede?',o:['No: si es fuera de la jornada, esas horas se descuentan','Sí: los sábados no se trabaja','Sí, si la formación es gratis','Sí, si avisa con una semana'],why:'La formación va dentro de la jornada o, si no, en otras horas que se descuentan de ella. Y la paga siempre la empresa (LPRL, art. 19.2).'},
+ {pag:'69',q:'Una empresa tiene 40 trabajadores. ¿Tiene comité de seguridad y salud?',o:['No: hace falta tener 50 o más','Sí: con más de 30 ya lo hay','Sí, si lo pide la plantilla','No: hace falta tener 100 o más'],why:'El comité de seguridad y salud es para 50 o más. Con 40 hay 1 delegado de prevención.'}]},
+S:{title:'PUERTA · TU SALUD',pag:'71',qs:[
  {q:'Un maquinista de un tren de pasajeros no quiere pasar el reconocimiento médico. ¿Puede negarse?',o:['No: su salud puede ser un peligro para otros','Sí: el reconocimiento siempre es voluntario','Sí, si firma que se encuentra bien','No: el reconocimiento es obligatorio para todo el mundo'],why:'Es voluntario salvo tres casos; uno, que tu salud pueda ser un peligro para ti o para otros. Antes, informe de los representantes.'},
  {q:'Un mozo empieza a trabajar en un almacén frigorífico. ¿Cuándo le ofrecen el primer reconocimiento médico?',o:['Al empezar, por los riesgos de su puesto','Al cumplir un año en la empresa','Solo si se pone enfermo','Cuando él lo pida por escrito'],why:'Se ofrece al entrar, al volver tras una baja larga y cada cierto tiempo.'},
  {q:'¿Para qué sirve la vigilancia de la salud?',o:['Para ver a tiempo si el trabajo hace daño y comprobar que las medidas funcionan','Para saber quién está enfermo y no contratarlo','Para que la empresa conozca tu historial médico','Para comprobar si una baja era verdad'],why:'Detecta a tiempo los daños y comprueba las medidas. Nunca para discriminar, y los datos médicos no los ve la empresa.'},
  {q:'En una empresa de reparto, el encargado propone hacer él las preguntas de salud a los repartidores, para ahorrar. ¿Puede?',o:['No: el reconocimiento lo hace personal sanitario','Sí, si guarda los papeles bajo llave','Sí: es quien mejor los conoce','Sí, si el repartidor firma que está de acuerdo'],why:'La vigilancia de la salud la hace personal sanitario (medicina y enfermería del trabajo), nunca un jefe.'},
  {q:'¿Cómo tienen que ser las pruebas del reconocimiento médico?',o:['Proporcionales al riesgo y lo menos molestas posible','Todas las que se puedan hacer, por si acaso','Las mismas para todos los puestos','Las que elija cada trabajador'],why:'LPRL, art. 22.1: proporcionales al riesgo y las que causen menos molestias.'}]},
-R:{title:'PUERTA · QUIÉN RESPONDE',qs:[
+R:{title:'PUERTA · QUIÉN RESPONDE',pag:'73',qs:[
  {q:'Tras una visita de la Inspección, la autoridad laboral multa a una empresa por no haber evaluado los riesgos. ¿Qué responsabilidad es?',o:['Administrativa','Penal','Civil','El recargo de prestaciones'],why:'La multa de la autoridad laboral, normalmente tras la Inspección, es la responsabilidad administrativa.'},
  {q:'Un juez obliga a una empresa a pagar al trabajador los daños que le causó un accidente. ¿Qué responsabilidad es?',o:['Civil: indemnizar el daño','Administrativa: una multa','El recargo de prestaciones','Penal: lo decide un juez'],why:'Indemnizar los daños es la responsabilidad civil.'},
  {q:'Una empresa quiere contratar un seguro que le pague el recargo de prestaciones si algún día se lo ponen. ¿Puede?',o:['No: el recargo no se puede asegurar','Sí: como cualquier otro seguro','Sí, si lo paga a medias con el trabajador','Sí, si la mutua lo acepta'],why:'El recargo lo paga la empresa, y la ley anula cualquier seguro o pacto para cubrirlo (LGSS, art. 164).'},
@@ -272,6 +272,7 @@ const SFX={
  win(){duck(3.2);seq(['C5','E5','G5','C6','G5','C6','E6',null,'G6'],0.1,A.p25,0.11)},
  wrong(){const t=A.ctx.currentTime;tone('square',150,t,0.14,0.11,A.sfx);tone('square',120,t+0.17,0.25,0.11,A.sfx)},
  over(){duck(4);seq(['C5','B4','Bb4','A4',null,'Ab4','G4'],0.16,'square',0.08)},
+ beat(){const t=A.ctx.currentTime;tone('sine',70,t,0.12,0.35,A.sfx,40);tone('sine',62,t+0.17,0.14,0.28,A.sfx,36)},
  pipe(){tone('square',600,A.ctx.currentTime,0.5,0.08,A.sfx,120)}};
 function sfx(n){if(A.ctx&&A.on)SFX[n]()}
 function toggleMute(){A.on=!A.on;if(A.master)A.master.gain.value=A.on?0.9:0;try{localStorage.setItem('rutaPrev.mute',A.on?'0':'1')}catch(e){}}
@@ -295,7 +296,7 @@ const hit=(...c)=>c.some(k=>pressed[k]);
 let L,P,state='title',card=null,quiz=null,toast=null,trans=null,li=0,coinsTotal=0,clock=0,shakeT=0,shakeA=0,stopT=0;
 const S=[[],[],[]],used={A:[],B:[],C:[],S:[],R:[]},menu={sel:0,lvl:0,boxes:[]},pmenu={sel:0,boxes:[]},AMB=[];
 let best=null;try{best=JSON.parse(localStorage.getItem('rutaPrev.best')||'null')}catch(e){}
-const HOWTO={title:'CÓMO SE JUEGA',color:'#2c3e50',body:'Cada expediente es una empresa con una duda de prevención. Tu trabajo: decidir qué le toca.\n\n1 · Golpea las carpetas desde abajo: cada una guarda un DATO del caso.\n2 · Las puertas con barrotes solo se abren si respondes bien. Si fallas, pierdes un corazón y sale otra pregunta.\n3 · En el edificio del centro (LA LEY o LA TABLA) respondes y se abre el puente.\n4 · Al final, ponte encima del buzón correcto y pulsa ↓.\n\nPisa los BULOS para desmontarlos. Responder rápido da +5 fichas. Las carpetas de arriba del puente tienen PISTAS.'};
+const HOWTO={title:'CÓMO SE JUEGA',color:'#2c3e50',body:'Cada expediente es una empresa con una duda de prevención. Tu trabajo: decidir qué le toca.\n\n1 · Golpea las carpetas desde abajo: cada una guarda un DATO del caso.\n2 · Las puertas con barrotes solo se abren si respondes bien. Si fallas, pierdes un corazón y sale otra pregunta.\n3 · En el edificio del centro (LA LEY o LA TABLA) respondes y se abre el puente.\n4 · Al final, ponte encima del buzón correcto y pulsa ↓.\n\nPisa los BULOS para desmontarlos y lee por qué son falsos. Responder rápido da +5 fichas; fallar resta 3.\n¿Dudas en una pregunta? Pulsa L: el reloj se para y te dice la página del libro (renuncias al +5). Las carpetas de arriba del puente tienen PISTAS.'};
 function shake(a,t=0.25){shakeA=Math.max(shakeA,a);shakeT=Math.max(shakeT,t)}
 function go(cb){trans={t:0,dur:0.45,dir:'out',cb}}
 
@@ -361,18 +362,20 @@ function finish(){state='end';setSong('title');musicLevel(0.5);const all=S.flat(
 function pick(type){const n=BANK[type].qs.length;let free=[...Array(n).keys()].filter(i=>!used[type].includes(i));if(!free.length){used[type]=[];free=[...Array(n).keys()]}
  const i=free[Math.floor(Math.random()*free.length)];used[type].push(i);return BANK[type].qs[i]}
 const lastPos=[];function ask(title,it,{tema,first,onOk,retry}){let o,pos,n=0;do{o=it.o.map((t,i)=>({t,ok:i===0}));for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}pos=o.findIndex(x=>x.ok);n++}while(n<50&&lastPos.length>=2&&pos===lastPos[lastPos.length-1]&&pos===lastPos[lastPos.length-2]);lastPos.push(pos);if(lastPos.length>8)lastPos.shift();
- quiz={title,q:it.q,o,why:it.why,sel:0,t:0,t2:0,limit:30,ans:null,tema,first,onOk,retry,fast:false,boxes:[]};sfx('open');musicLevel(0.22)}
-function answer(i){if(!quiz||quiz.ans!=null)return;quiz.ans=i;const ok=quiz.o[i].ok;if(quiz.first)S[li].push({tema:quiz.tema,ok});
- if(ok){sfx('right');if(quiz.t<quiz.limit){quiz.fast=true;L.bonus+=5;pop(P.x+10,P.y-20,'+5 ¡RÁPIDO!')}}else{sfx('wrong');shake(5);L.hearts--;L.heartHit=0.6}}
-function updateQuiz(dt){const q=quiz,n=q.o.length;if(q.ans==null){q.t+=dt;
+ const dl=DRAMA[tema]||DRAMA.A,d0=first?1.9:1.2;quiz={title,q:it.q,o,why:it.why,pag:it.pag||(BANK[tema]&&BANK[tema].pag)||'58-73',drama:dl[Math.floor(Math.random()*dl.length)],di:d0,d0,lib:false,tl:0,hb:0,pen:0,sel:0,t:0,t2:0,limit:30,ans:null,tema,first,onOk,retry,fast:false,boxes:[]};sfx('beat');musicLevel(0.1)}
+function libro(){const q=quiz;if(!q||q.lib||q.ans!=null||q.di>0)return;q.lib=true;sfx('doc');musicLevel(0.05)}
+function answer(i){if(!quiz||quiz.ans!=null||quiz.di>0)return;quiz.ans=i;const ok=quiz.o[i].ok;if(quiz.first)S[li].push({tema:quiz.tema,ok,lib:quiz.lib});
+ if(ok){sfx('right');if(!quiz.lib&&quiz.t<quiz.limit){quiz.fast=true;L.bonus+=5;pop(P.x+10,P.y-20,'+5 ¡RÁPIDO!')}}else{sfx('wrong');shake(5);L.hearts--;L.heartHit=0.6;const have=L.coins.filter(o=>o.got).length+L.bonus;quiz.pen=Math.min(3,Math.max(0,have));L.bonus-=quiz.pen;if(quiz.pen)pop(P.x+10,P.y-40,'−'+quiz.pen+' FICHAS','#ff6b5a')}}
+function updateQuiz(dt){const q=quiz,n=q.o.length;if(q.di>0){q.di-=dt;if(q.d0-q.di>0.4&&hit('Space','Enter'))q.di=0;if(q.di<=0){q.di=0;sfx('open')}return}
+ if(q.ans==null){if(q.lib)q.tl+=dt;else{q.t+=dt;const left=q.limit-q.t;if(left>0&&left<8){q.hb-=dt;if(q.hb<=0){q.hb=left<4?0.45:0.8;sfx('beat')}}}if(hit('KeyL'))libro();
   if(hit('ArrowUp','ArrowLeft')){q.sel=(q.sel+n-1)%n;sfx('select')}if(hit('ArrowDown','ArrowRight')){q.sel=(q.sel+1)%n;sfx('select')}
-  for(let i=0;i<n;i++)if(hit('Digit'+(i+1),'Numpad'+(i+1),'Key'+'ABCD'[i]))answer(i);if(q.ans==null&&q.t>0.3&&hit('Space','Enter'))answer(q.sel)}
+  for(let i=0;i<n;i++)if(hit('Digit'+(i+1),'Numpad'+(i+1),'Key'+'ABCD'[i]))answer(i);if(q.ans==null&&q.t+q.tl>0.3&&hit('Space','Enter'))answer(q.sel)}
  else{q.t2+=dt;if(q.t2>0.35&&hit('Space','Enter'))closeQuiz()}}
 function closeQuiz(){const q=quiz;quiz=null;musicLevel(0.5);if(q.o[q.ans].ok)q.onOk();else if(L.hearts<=0)die();else q.retry()}
 /* cajas clicables según la pantalla activa */
-function uiBoxes(){if(card)return[];if(quiz)return quiz.ans==null?quiz.boxes:[];if(state==='title')return menu.boxes;if(state==='pause')return pmenu.boxes;return[]}
-function hoverSel(i){if(quiz){if(quiz.sel!==i)quiz.sel=i}else if(state==='title'){if(menu.sel!==i){menu.sel=i;sfx('select')}}else if(state==='pause')pmenu.sel=i}
-function clickSel(i){if(quiz)answer(i);else if(state==='title'){menu.sel=i;menuAct(i)}else if(state==='pause'){pmenu.sel=i;pauseAct(i)}}
+function uiBoxes(){if(card)return[];if(quiz)return quiz.ans==null&&!(quiz.di>0)?quiz.boxes:[];if(state==='title')return menu.boxes;if(state==='pause')return pmenu.boxes;return[]}
+function hoverSel(i){if(quiz){if(quiz.boxes[i]&&quiz.boxes[i].lib)return;if(quiz.sel!==i)quiz.sel=i}else if(state==='title'){if(menu.sel!==i){menu.sel=i;sfx('select')}}else if(state==='pause')pmenu.sel=i}
+function clickSel(i){if(quiz){if(quiz.boxes[i]&&quiz.boxes[i].lib)libro();else answer(i)}else if(state==='title'){menu.sel=i;menuAct(i)}else if(state==='pause'){pmenu.sel=i;pauseAct(i)}}
 
 /* ============ MENÚS ============ */
 function menuItems(){return['JUGAR',`EXPEDIENTE  ◀ ${menu.lvl+1} · ${LEVELS[menu.lvl].who} ▶`,'CÓMO SE JUEGA',`MÚSICA: ${A.on?'SÍ':'NO'}`]}
@@ -412,7 +415,7 @@ function updatePlay(dt){const c=L.cfg;L.time+=dt;
   e.vy=Math.min(e.vy+2000*dt,900);if(moveX(e,e.vx*dt))e.vx=-e.vx;e.onG=false;moveY(e,e.vy*dt);
   const fx_=e.vx>0?e.x+e.w+1:e.x-1;if(e.onG&&!solid(Math.floor(fx_/T),Math.floor((e.y+e.h+2)/T)))e.vx=-e.vx;
   if(P.x<e.x+e.w&&P.x+P.w>e.x&&P.y<e.y+e.h&&P.y+P.h>e.y){
-   if(P.vy>0&&P.y+P.h-e.y<16){e.dead=0.001;P.vy=-430;P.sx=1.2;P.sy=0.85;sfx('stomp');shake(4);stopT=0.06;puff(e.x+12,e.y+10,'#c39bd3',14,200);pop(e.x+12,e.y-6,'¡BULO DESMONTADO!','#e0b0ff');const b=c.bulos[e.i];say('«'+b.m+'» → '+b.t)}else hurt()}}
+   if(P.vy>0&&P.y+P.h-e.y<16){e.dead=0.001;P.vy=-430;P.sx=1.2;P.sy=0.85;sfx('stomp');shake(4);stopT=0.06;puff(e.x+12,e.y+10,'#c39bd3',14,200);pop(e.x+12,e.y-6,'¡BULO DESMONTADO!','#e0b0ff');const b=c.bulos[e.i];showCard({kind:'bulo',m:b.m,por:b.por,p:b.p})}else hurt()}}
  L.enemies=L.enemies.filter(e=>!e.dead||e.dead<0.5);
  for(const gt of L.gates){if(gt.open)gt.t+=dt;else if(Math.abs(P.x+P.w-gt.col*T)<2){const b=BANK[gt.type],ask1=first=>ask(b.title,pick(gt.type),{tema:gt.type,first,onOk:()=>{gt.open=true;shake(3);puff(gt.col*T+16,12*T,'#f6c90e',24,240)},retry:()=>ask1(false)});ask1(true);return}}
  if(!L.evald&&pcx>60*T){
@@ -435,7 +438,7 @@ function update(dt){clock+=dt;
  if(stopT>0){stopT-=dt;return}
  shakeT=Math.max(0,shakeT-dt);if(!shakeT)shakeA=0;updateAmb(dt);
  if(toast){toast.life-=dt;if(toast.life<=0)toast=null}
- if(card){card.t+=dt;if(card.t>0.35&&hit('Space','Enter')){const c=card;card=null;sfx('select');if(c.onClose)c.onClose()}}
+ if(card){card.t+=dt;if(card.t>(card.kind==='bulo'?1:0.35)&&hit('Space','Enter')){const c=card;card=null;sfx('select');if(c.onClose)c.onClose()}}
  else if(quiz)updateQuiz(dt);
  else if(state==='title'){const n=4;if(hit('ArrowUp','KeyW')){menu.sel=(menu.sel+n-1)%n;sfx('select')}if(hit('ArrowDown','KeyS')){menu.sel=(menu.sel+1)%n;sfx('select')}
   if(menu.sel===1&&hit('ArrowLeft','ArrowRight')){menu.lvl=(menu.lvl+(hit('ArrowLeft')?2:1))%3;sfx('select')}
@@ -577,7 +580,7 @@ function panel(px_,py,pw,ph,color,title,k){ctx.fillStyle='rgba(0,0,0,.5)';rr(px_
  ctx.fillStyle='#fbf6e9';rr(px_,py,pw,ph,12);ctx.fill();ctx.fillStyle=color;rr(px_,py,pw,54,{upperLeft:12,upperRight:12,lowerLeft:0,lowerRight:0});ctx.fill();
  ctx.fillStyle='rgba(255,255,255,.16)';ctx.fillRect(px_,py+2,pw,10);ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(px_,py+50,pw,4)}
 function keyChip(txt,x,y,align='right'){ctx.font=F(12,900);const w=ctx.measureText(txt).width+16;const X=align==='right'?x-w:x;ctx.fillStyle='#d9d3c3';rr(X,y-15,w,22,5);ctx.fill();ctx.fillStyle='#b5ae9c';ctx.fillRect(X+2,y+3,w-4,3);ctx.fillStyle='#3a3a4a';ctx.textAlign='center';ctx.fillText(txt,X+w/2,y);return w}
-function drawCard(){const c=card,pw=700,res=c.kind==='result';ctx.font=F(17,500);const lines=wrap(c.body,pw-64),lh=25,extra=res?96:0,ph=118+extra+lines.length*lh,px_=(W-pw)/2,py=Math.max(16,(H-ph)/2),k=eBack(c.t*3.2);
+function drawCard(){const c=card;if(c.kind==='bulo')return drawBulo(c);const pw=700,res=c.kind==='result';ctx.font=F(17,500);const lines=wrap(c.body,pw-64),lh=25,extra=res?96:0,ph=118+extra+lines.length*lh,px_=(W-pw)/2,py=Math.max(16,(H-ph)/2),k=eBack(c.t*3.2);
  ctx.fillStyle=`rgba(5,6,15,${0.62*Math.min(1,c.t*5)})`;ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(W/2,py+ph/2);ctx.scale(0.85+0.15*k,0.85+0.15*k);ctx.globalAlpha=Math.min(1,c.t*5);ctx.translate(-W/2,-(py+ph/2));
  if(res)confettiDraw(c.t);panel(px_,py,pw,ph,c.color||'#34495e');let tx=px_+28;if(c.icon!=null){ctx.fillStyle='rgba(0,0,0,.2)';ctx.beginPath();ctx.arc(px_+40,py+27,17,0,7);ctx.fill();icon(c.icon,px_+29,py+17,1.6);tx=px_+68}
  ctx.fillStyle='#fff';ctx.font=F(22,900);ctx.textAlign='left';ctx.fillText(c.title,tx,py+36);let y=py+90;
@@ -586,22 +589,55 @@ function drawCard(){const c=card,pw=700,res=c.kind==='result';ctx.font=F(17,500)
   ctx.font=F(14,800);ctx.fillStyle='#6b6f88';ctx.textAlign='center';ctx.fillText(c.stats,W/2,py+152);y+=extra}
  ctx.fillStyle='#1d1d2b';ctx.font=F(17,500);ctx.textAlign='left';lines.forEach((l,i)=>{if(/^[A-ZÁÉÍÓÚÑ]+ → /.test(l)||/→ [A-ZÁÉÍÓÚ ]+\.$/.test(l))ctx.font=F(18,900);else ctx.font=F(17,500);ctx.fillText(l,px_+32,y+i*lh)});
  if(c.t>0.35){ctx.globalAlpha*=0.6+0.4*Math.sin(clock*5);ctx.font=F(13,800);ctx.fillStyle='#7a7f99';ctx.textAlign='right';const w=keyChip('ESPACIO',px_+pw-24,py+ph-16);ctx.fillStyle='#7a7f99';ctx.font=F(13,800);ctx.textAlign='right';ctx.fillText('seguir',px_+pw-32-w,py+ph-16)}ctx.restore()}
+function drawBulo(c){const pw=780,px_=(W-pw)/2,k=eBack(Math.min(1,c.t*3.2));ctx.font=F(26,900);const ml=wrap('«'+c.m+'»',pw-260);ctx.font=F(19,600);const bl=wrap(c.por,pw-80);
+ const ph=70+ml.length*34+44+bl.length*27+64,py=Math.max(10,(H-ph)/2),s=clamp((c.t-0.35)*2.5,0,1);
+ ctx.fillStyle=`rgba(5,6,15,${0.72*Math.min(1,c.t*5)})`;ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(W/2,py+ph/2);ctx.scale(0.85+0.15*k,0.85+0.15*k);ctx.globalAlpha=Math.min(1,c.t*5);ctx.translate(-W/2,-(py+ph/2));
+ panel(px_,py,pw,ph,'#8e44ad');ctx.fillStyle='#fff';ctx.font=F(24,900);ctx.textAlign='left';ctx.fillText('¡BULO DESMONTADO!',px_+28,py+36);
+ ctx.textAlign='right';ctx.font=F(13,900);ctx.fillStyle='#e8daef';ctx.fillText('LO QUE SE DICE POR AHÍ…',px_+pw-24,py+34);
+ let y=py+96;ctx.textAlign='left';ctx.font=F(26,900);ml.forEach(l=>{ctx.fillStyle='#8a8399';ctx.fillText(l,px_+40,y);const w=ctx.measureText(l).width;ctx.fillStyle='#c0392b';ctx.fillRect(px_+36,y-10,(w+8)*s,4);y+=34});
+ if(s>0){ctx.save();ctx.translate(px_+pw-120,py+86+ml.length*12);ctx.rotate(-0.18);const z=1+(1-s)*1.5;ctx.scale(z,z);ctx.globalAlpha*=s;ctx.strokeStyle='#c0392b';ctx.lineWidth=4;rr(-72,-27,144,54,8);ctx.stroke();ctx.fillStyle='#c0392b';ctx.font=F(32,900);ctx.textAlign='center';ctx.fillText('FALSO',0,12);ctx.restore()}
+ y+=6;ctx.fillStyle='#1e8449';ctx.font=F(15,900);ctx.fillText('LO CIERTO',px_+40,y);y+=28;ctx.fillStyle='#1d1d2b';ctx.font=F(19,600);bl.forEach(l=>{ctx.fillText(l,px_+40,y);y+=27});
+ y+=8;ctx.fillStyle='#1f618d';ctx.font=F(17,900);ctx.fillText('Míralo en el libro: página '+c.p,px_+40,y);
+ if(c.t>1){ctx.globalAlpha*=0.6+0.4*Math.sin(clock*5);const w=keyChip('ESPACIO',px_+pw-24,py+ph-16);ctx.fillStyle='#7a7f99';ctx.font=F(13,800);ctx.textAlign='right';ctx.fillText('seguir',px_+pw-32-w,py+ph-16)}ctx.restore()}
 function star(x,y,r,f,s){ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr_=i%2?r*0.45:r;ctx.lineTo(x+Math.cos(a)*rr_,y+Math.sin(a)*rr_)}ctx.closePath();ctx.fillStyle='#160f1f';ctx.lineWidth=6;ctx.strokeStyle='#160f1f';ctx.stroke();ctx.fillStyle=f;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=s;ctx.stroke()}
-function drawQuiz(){const q=quiz,pw=900,px_=(W-pw)/2,LET='ABCD';ctx.font=F(24,800);const ql=wrap(q.q,pw-60);ctx.font=F(21,700);const ol=q.o.map(o=>wrap(o.t,pw-130));
- let fl=[];if(q.ans!=null){ctx.font=F(17,700);const ok=q.o[q.ans].ok;fl=wrap((ok?'¡CORRECTO!'+(q.fast?' +5 fichas por rapidez. ':' '):'NO. La buena era la '+LET[q.o.findIndex(o=>o.ok)]+'. ')+q.why+(ok?'':' Pierdes un corazón'+(L.hearts>0?': otra pregunta para abrir la puerta.':'.')),pw-60)}
- const oh=ol.map(l=>l.length*26+20),ph=64+ql.length*31+14+oh.reduce((a,b)=>a+b+8,0)+(fl.length?fl.length*22+10:0)+34,py=Math.max(2,(H-ph)/2),k=eBack(Math.min(1,(q.t+(q.ans!=null?1:0))*4));q.ph=ph;
- ctx.fillStyle='rgba(5,6,15,.72)';ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(0,(1-k)*40);ctx.globalAlpha=Math.min(1,q.t*6+(q.ans!=null?1:0));
+/* Frases de tensión antes de cada pregunta (casos inventados, sin nombres reales) */
+const DRAMA={
+ A:['Llega una carta de la Inspección: «¿Quién organiza su prevención?».','El dueño quiere firmar hoy mismo quién lleva la prevención.','La gestoría espera tu respuesta antes de las doce.'],
+ B:['El técnico deja la tabla del INSST sobre la mesa y te mira.','Si te equivocas, alguien sigue trabajando con un riesgo sin medir.','La evaluación se entrega mañana. Falta esta casilla.'],
+ C:['El delegado de prevención entra sin llamar: «Esto no me lo habéis consultado».','La plantilla está reunida esperando una respuesta.','El comité se reúne en cinco minutos y falta este dato.'],
+ S:['El médico del trabajo espera en la puerta con su maletín.','Un trabajador pregunta: «¿Esto lo tengo que hacer sí o sí?».','Los datos de salud están sobre la mesa. ¿Quién puede verlos?'],
+ R:['La Inspección de Trabajo acaba de levantar acta.','El juez levanta la vista del expediente.','El abogado de la empresa pide silencio: todo depende de tu respuesta.']};
+function drawDrama(q){const k=1-q.di/q.d0,a=0.5+0.5*Math.sin(clock*10),e=eOut(Math.min(1,k*3));
+ ctx.fillStyle='rgba(5,4,12,.88)';ctx.fillRect(0,0,W,H);glow(W/2,H/2,420,`rgba(200,40,40,${0.10+0.08*a})`);
+ ctx.fillStyle=`rgba(210,35,35,${0.35+0.35*a})`;ctx.fillRect(0,0,W,7);ctx.fillRect(0,H-7,W,7);
+ ctx.globalAlpha=Math.min(1,k*4);ctx.textAlign='center';ctx.fillStyle='#ff6b5a';ctx.font=F(16,900);ctx.fillText(q.title,W/2,H/2-70);
+ ctx.fillStyle='#fff';ctx.font=F(32,900);const ls=wrap(q.drama,800);ls.forEach((l,i)=>ctx.fillText(l,W/2,H/2-14+i*40+(1-e)*24));
+ ctx.font=F(14,800);ctx.fillStyle='#9a9ab0';ctx.fillText('ESPACIO: ir a la pregunta',W/2,H/2+40+ls.length*40);ctx.globalAlpha=1}
+function drawQuiz(){const q=quiz,pw=900,px_=(W-pw)/2,LET='ABCD';if(q.di>0){drawDrama(q);return}
+ ctx.font=F(24,800);const ql=wrap(q.q,pw-60);ctx.font=F(21,700);const ol=q.o.map(o=>wrap(o.t,pw-130));
+ let fl=[];if(q.ans!=null){ctx.font=F(17,700);const ok=q.o[q.ans].ok;
+  fl=wrap(ok?'¡CORRECTO!'+(q.fast?' +5 fichas por rapidez. ':q.lib?' Bien hecho: has mirado el libro antes de decidir. ':' ')+q.why
+   :'NO. La buena era la '+LET[q.o.findIndex(o=>o.ok)]+'. '+q.why+' Repásalo en el libro, pág. '+q.pag+'. '+(q.pen?'−'+q.pen+' fichas y ':'')+'un corazón'+(L.hearts>0?'; después, otra pregunta.':'.'),pw-60)}
+ const oh=ol.map(l=>l.length*26+20),ph=64+ql.length*31+14+oh.reduce((a,b)=>a+b+8,0)+(fl.length?fl.length*22+10:0)+38,py=Math.max(2,(H-ph)/2),k=eBack(Math.min(1,(q.t+q.tl+(q.ans!=null?1:0))*4));q.ph=ph;
+ ctx.fillStyle='rgba(5,6,15,.72)';ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(0,(1-k)*40);ctx.globalAlpha=Math.min(1,(q.t+q.tl)*6+(q.ans!=null?1:0));
  panel(px_,py,pw,ph,'#2c3e50');ctx.fillStyle='#ffd84a';rr(px_+18,py+15,100,26,13);ctx.fill();ctx.fillStyle='#2c3e50';ctx.font=F(13,900);ctx.textAlign='center';ctx.fillText('PREGUNTA',px_+68,py+33);
  ctx.fillStyle='#fff';ctx.font=F(21,900);ctx.textAlign='left';ctx.fillText(q.title,px_+132,py+35);
- if(q.ans==null){const f=Math.max(0,1-q.t/q.limit);ctx.fillStyle='#1d2836';ctx.fillRect(px_,py+54,pw,7);ctx.fillStyle=f>0.3?'#ffd84a':'#e74c3c';ctx.fillRect(px_,py+54,pw*f,7);
-  if(f>0){ctx.textAlign='right';ctx.font=F(13,900);ctx.fillStyle='#ffd84a';ctx.fillText('RÁPIDO +5',px_+pw-20,py+34)}}
+ if(q.ans==null){ctx.fillStyle='#1d2836';ctx.fillRect(px_,py+54,pw,7);ctx.textAlign='right';ctx.font=F(13,900);
+  if(q.lib){ctx.fillStyle='#5dade2';ctx.fillRect(px_,py+54,pw,7);ctx.fillStyle='#aed6f1';ctx.fillText('RELOJ PARADO · LIBRO, PÁG. '+q.pag,px_+pw-20,py+34)}
+  else{const f=Math.max(0,1-q.t/q.limit),left=q.limit-q.t,hot=left<8&&left>0;ctx.fillStyle=f>0.3?'#ffd84a':(hot&&Math.sin(clock*14)>0?'#ff2e2e':'#e74c3c');ctx.fillRect(px_,py+54,pw*f,7);
+   if(f>0){ctx.fillStyle=hot?'#ff6b5a':'#ffd84a';ctx.fillText('RÁPIDO +5 · '+Math.ceil(left)+' s',px_+pw-20,py+34)}}}
  let y=py+92;ctx.textAlign='left';ctx.fillStyle='#1d1d2b';ctx.font=F(24,800);ql.forEach(l=>{ctx.fillText(l,px_+30,y);y+=31});y-=12;q.boxes=[];
  q.o.forEach((o,i)=>{const h=oh[i],bx=px_+26,bw=pw-52,a=q.ans!=null,sel=!a&&i===q.sel;let bg='#fff',bd='#cfc8b6';if(sel){bg='#fff6d6';bd='#c48a00'}if(a&&o.ok){bg='#d6f5e0';bd='#27ae60'}if(a&&i===q.ans&&!o.ok){bg='#fadbd8';bd='#c0392b'}
   const off=sel?-2:0,pulse=a&&o.ok?Math.sin(clock*8)*1.5:0;ctx.fillStyle='rgba(0,0,0,.12)';rr(bx,y+3,bw,h,9);ctx.fill();ctx.fillStyle=bg;rr(bx-pulse,y+off-pulse,bw+pulse*2,h+pulse*2,9);ctx.fill();ctx.strokeStyle=bd;ctx.lineWidth=3;ctx.stroke();q.boxes.push({x:bx,y,w:bw,h});
   ctx.fillStyle=bd==='#cfc8b6'?'#5d6382':bd;rr(bx+12,y+off+h/2-18,36,36,8);ctx.fill();ctx.fillStyle='#fff';ctx.font=F(21,900);ctx.textAlign='center';ctx.fillText(a&&o.ok?'✓':a&&i===q.ans?'✗':LET[i],bx+30,y+off+h/2+8);
   ctx.textAlign='left';ctx.fillStyle='#1d1d2b';ctx.font=F(21,700);ol[i].forEach((l,kk)=>ctx.fillText(l,bx+62,y+off+h/2+7-(ol[i].length-1)*13+kk*26));y+=h+8});
  if(fl.length){const ok=q.o[q.ans].ok;ctx.font=F(17,700);ctx.fillStyle=ok?'#1e8449':'#a93226';y+=2;fl.forEach(l=>{y+=22;ctx.fillText(l,px_+30,y-6)})}
- ctx.font=F(13,800);ctx.textAlign='right';ctx.fillStyle='#7a7f99';if(q.ans==null)ctx.fillText('A · B · C · D (o 1-4), flechas + ESPACIO, o clic · ¿Dudas? Mira el libro',px_+pw-24,py+ph-12);else{const w=keyChip('ESPACIO',px_+pw-24,py+ph-12);ctx.fillStyle='#7a7f99';ctx.font=F(13,800);ctx.textAlign='right';ctx.fillText('seguir',px_+pw-32-w,py+ph-12)}ctx.restore()}
+ const fy=py+ph-14;
+ if(q.ans==null){
+  if(!q.lib){const bw=330,bx=px_+24,by=fy-19;const hv=inBox(mouse,{x:bx,y:by,w:bw,h:26});ctx.fillStyle=hv?'#2e86c1':'#1f618d';rr(bx,by,bw,26,13);ctx.fill();ctx.fillStyle='#fff';ctx.font=F(13,900);ctx.textAlign='center';ctx.fillText('L · PARAR Y MIRARLO EN EL LIBRO (sin +5)',bx+bw/2,by+18);q.boxes.push({x:bx,y:by,w:bw,h:26,lib:true})}
+  else{ctx.fillStyle='#1f618d';ctx.font=F(14,900);ctx.textAlign='left';ctx.fillText('Abre el libro por la página '+q.pag+'. Cuando lo tengas, responde.',px_+26,fy)}
+  ctx.font=F(13,800);ctx.textAlign='right';ctx.fillStyle='#7a7f99';ctx.fillText('A · B · C · D (o 1-4) o clic · fallar: −3 fichas',px_+pw-24,fy)}
+ else{const w=keyChip('ESPACIO',px_+pw-24,fy);ctx.fillStyle='#7a7f99';ctx.font=F(13,800);ctx.textAlign='right';ctx.fillText('seguir',px_+pw-32-w,fy)}ctx.restore()}
 function drawAmb(th){for(const a of AMB){if(th==='puerto'){ctx.fillStyle=`rgba(255,${190+a.s*50|0},140,${0.18+0.3*Math.sin(clock*2+a.p)**2})`;ctx.fillRect(a.x,a.y,2+a.s*2|0,2+a.s*2|0)}
  else if(th==='oficina'){ctx.strokeStyle='rgba(150,180,255,.22)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(a.x-6,a.y+18);ctx.stroke()}
  else{ctx.fillStyle=`rgba(255,250,210,${0.45+0.3*Math.sin(clock*2+a.p)})`;ctx.fillRect(a.x,a.y,2,2)}}}
