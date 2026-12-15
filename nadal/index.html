@@ -21,6 +21,8 @@ header{display:flex;align-items:center;gap:12px;max-width:520px;width:100%;margi
 .tit{font-size:clamp(40px,12.6vw,64px);letter-spacing:-.055em;line-height:.88;color:#fff}.tit span{display:block;color:#ffd36b}
 .video{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 14px 40px -12px rgba(0,0,0,.7);min-height:0}.video img,.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:cover}
 .video i{position:absolute;right:14px;bottom:12px;display:flex;align-items:center;gap:9px;background:#ffd36b;color:#2a0a35;border-radius:99px;padding:9px 17px 9px 14px;font-style:normal;font-weight:850;font-size:17px;line-height:1.1}.video i::before{content:"";border:8px solid transparent;border-left:13px solid currentColor;border-right:0}
+/* El reproductor del Drive no baixa d'uns 300 punts d'alt: en un mòbil es pinta més gros i s'encongeix, si no surt retallat. */
+@media(max-width:559px){.video iframe{width:160%;height:160%;transform:scale(.625);transform-origin:0 0}}
 a.boto{display:block;text-decoration:none;text-align:center;background:#ffd36b;color:#2a0a35;box-shadow:none}a.boto:focus-visible{outline:4px solid #fff;outline-offset:3px}button.tres{text-align:center;background:none;box-shadow:inset 0 0 0 2px #c9b0ee}.drive{font-size:15px;text-align:center}.drive a{color:#e8dcff}
 footer{max-width:520px;width:100%;margin:22px auto 0;font-size:15px;color:#b7a6d8}
 </style></head><body>
@@ -44,7 +46,7 @@ function pinta(){
   else { const q = Q[k]; m.innerHTML = `<p class="pas">Pregunta ${k+1} de 3</p><h2>${q.t}</h2><div class="ops">${q.o.map((o,i)=>`<button onclick="resp(${i})">${o}</button>`).join("")}</div>`; }
 }
 function posaVideo(b){ const d = document.createElement("div"); d.className = "video"; d.innerHTML = `<iframe src="https://drive.google.com/file/d/${VIDEO}/preview" allow="autoplay; fullscreen" allowfullscreen title="Vídeo del concurs"></iframe>`; b.replaceWith(d);
-  d.insertAdjacentHTML("afterend", `<p class="drive"><a href="https://drive.google.com/file/d/${VIDEO}/view" target="_blank" rel="noopener">No el veus? Obre’l en una altra pestanya</a></p>`); }
+  d.insertAdjacentHTML("afterend", `<p class="drive">Toca ▶ per començar. <a href="https://drive.google.com/file/d/${VIDEO}/view" target="_blank" rel="noopener">No el veus? Obre’l a part</a></p>`); }
 function seg(){ k++; pinta(); }
 function resp(i){
   const q = Q[k], be = i===q.b; if(be) n++;
