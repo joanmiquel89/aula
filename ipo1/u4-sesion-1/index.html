@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuando hay una emergencia · Sesión 1</title>
+<style>
+/* ESCENA · plantilla de presentacions d'aula (15-11-2026)
+   Tres idees: (1) el color diu què toca: NIT = pensar i respondre · PAPER = explicació · GROC = feina de l'alumnat ·
+   VERMELL = obrir i tancar; (2) la pregunta sempre a la vista i la resposta tapada fins que el docent la destapa;
+   (3) tot en «em» sobre una escena 16:9 que s'escala sola: el que cap a 1280×720 cap a qualsevol projector. */
+:root{
+  --nit:#0c1524; --nit2:#17243b; --paper:#f7f2e8; --blanc:#fffdf8; --tinta:#121925; --suau:#5a6474; --linia:#d9d1c1;
+  --groc:#ffc21a; --vermell:#e0392b; --verd:#1c9a57; --blau:#2a66d1;
+  --w:min(100vw,177.78vh); --h:min(56.25vw,100vh);
+  --f:"Segoe UI Variable Display","Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:#04070c;color:var(--tinta);font-family:var(--f);line-height:1.35;-webkit-font-smoothing:antialiased}
+b,strong{font-weight:800}
+a{color:inherit}
+svg{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+
+/* ───────── la diapositiva ───────── */
+.d{position:relative;display:flex;flex-direction:column;background:var(--paper);color:var(--tinta);--acc:var(--vermell);--fons2:var(--blanc);--vora:var(--linia);--tenue:var(--suau)}
+.d.to-nit{background:radial-gradient(120% 90% at 15% 0%,var(--nit2),var(--nit) 60%);color:#fff;--acc:var(--groc);--fons2:rgba(255,255,255,.07);--vora:rgba(255,255,255,.22);--tenue:#aab6c8}
+.d.to-groc{background:var(--groc);--acc:var(--tinta);--fons2:rgba(255,255,255,.55);--vora:rgba(18,25,37,.3);--tenue:#4a4326}
+.d.to-vermell{background:var(--vermell);color:#fff;--acc:#fff;--fons2:rgba(255,255,255,.14);--vora:rgba(255,255,255,.4);--tenue:#ffd9d3}
+.cap{display:flex;gap:.8em;align-items:center;font-size:.72em;font-weight:700;letter-spacing:.04em;color:var(--tenue);margin:0 0 .8em}
+.cap .sec{background:var(--acc);color:var(--paper);padding:.1em .7em;border-radius:99em}
+.to-nit .cap .sec,.to-vermell .cap .sec{color:var(--nit)}
+.cos{flex:1;min-height:0;display:flex;gap:2.2em;align-items:stretch}
+.txt{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.visual{flex:0 0 38%;min-width:0;margin:0;display:flex;flex-direction:column;justify-content:center;gap:.5em}
+.visual.ample{flex-basis:50%}
+.visual>svg,.visual>img{width:100%;height:auto;max-height:100%;object-fit:contain;border-radius:.6em}
+.visual figcaption{font-size:.62em;color:var(--tenue);line-height:1.3}
+.kicker{margin:0 0 .5em;font-size:.74em;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.to-groc .kicker{color:#7a1d12}
+h2{margin:0 0 .45em;font-size:2.35em;line-height:1.04;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
+.lead{margin:0 0 .7em;font-size:1.22em;line-height:1.38;max-width:34em}
+.lead.cas{border-left:.3em solid var(--acc);padding:.1em 0 .1em .8em}
+.nota{font-size:.82em;color:var(--tenue);margin:.5em 0 0}
+.cinta{position:absolute;top:0;right:3em;background:var(--tinta);color:var(--groc);font-size:.66em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:.45em 1em .4em;border-radius:0 0 .6em .6em;z-index:2}
+.to-nit .cinta{background:var(--groc);color:var(--tinta)}
+
+/* «Dónde lo estudias» i lleis: sempre al peu, en un requadre */
+.on{display:flex;flex-wrap:wrap;align-items:center;gap:.4em .6em;margin:.9em 0 0;font-size:.72em}
+.on .dl{font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.on .xip{border:.12em solid currentColor;border-radius:99em;padding:.12em .8em;font-weight:700}
+.on .xip.llei{border-style:dashed}
+a.font{display:inline-flex;align-items:center;gap:.3em;background:var(--blau);color:#fff;text-decoration:none;border-radius:99em;padding:.18em .9em;font-weight:800}
+a.font:hover{filter:brightness(1.15)}
+
+/* ───────── passos: tot el que es destapa ───────── */
+.pas{transition:opacity .35s,transform .35s}
+.escena .pas:not(.vist),.lectura .pas:not(.vist){opacity:0;transform:translateY(.5em);pointer-events:none}
+.lectura .pas:not(.vist){display:none}
+.ara{animation:flaix .7s ease-out}
+@keyframes flaix{0%{box-shadow:0 0 0 0 var(--groc)}40%{box-shadow:0 0 0 .5em rgba(255,194,26,.55)}100%{box-shadow:0 0 0 0 rgba(255,194,26,0)}}
+
+/* tapes: el títol i la pregunta a la vista; la resposta, sota la tapa */
+.tapes{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:.7em;margin:.2em 0 0}
+.tapa{position:relative;text-align:left;border:.14em dashed var(--vora);background:var(--fons2);border-radius:.8em;padding:.75em .9em .8em;cursor:pointer;display:flex;flex-direction:column;gap:.25em;min-height:6.4em;transition:border-color .3s,background .3s}
+.tapa:hover{border-color:var(--acc)}
+.tapa .n{position:absolute;top:-.55em;left:.7em;width:1.5em;height:1.5em;border-radius:50%;background:var(--acc);color:var(--paper);font-weight:800;font-size:.8em;display:grid;place-items:center}
+.to-nit .tapa .n{color:var(--nit)}
+.tapa .ic{width:2em;height:2em;color:var(--acc);flex:none}
+.tapa .ic svg{width:100%;height:100%}
+.tapa .t{font-weight:800;font-size:1.08em;line-height:1.15}
+.tapa .q{color:var(--tenue);font-size:.92em;line-height:1.3}
+.tapa .q::before{content:"? ";font-weight:800;color:var(--acc)}
+.tapa .r{display:none;font-weight:800;font-size:1.25em;line-height:1.15}
+.tapa .x{display:none;font-size:.86em;color:var(--tenue);line-height:1.3}
+.tapa.vist{border-style:solid;border-color:var(--verd);background:rgba(28,154,87,.14);cursor:default}
+.to-paper .tapa.vist{background:#e9f6ee}
+.tapa.vist .q{display:none}
+.tapa.vist .r,.tapa.vist .x{display:block}
+.tapa.gran .q{font-size:1.05em;color:inherit}
+
+/* vot: A, B, C grans; primer es prova, després es destapa */
+.ops{display:grid;gap:.55em;margin:.1em 0 0}
+.op{display:grid;grid-template-columns:2.1em 1fr;gap:.1em .8em;align-items:center;text-align:left;border:.14em solid var(--vora);background:var(--fons2);border-radius:.7em;padding:.55em .9em;cursor:pointer;transition:all .25s}
+.op:hover{border-color:var(--acc)}
+.op i{grid-row:span 2;font-style:normal;width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--acc);color:var(--nit)}
+.to-paper .op i{color:#fff}
+.op span{font-weight:700;font-size:1.08em;line-height:1.25}
+.op small{display:none;grid-column:2;font-size:.86em;line-height:1.3;opacity:.92}
+.op.provat small,.resolt .op small{display:block}
+.op.provat.ok,.resolt .op.ok{background:var(--verd);border-color:var(--verd);color:#fff}
+.op.provat.ok i,.resolt .op.ok i{background:#fff;color:var(--verd)}
+.op.provat:not(.ok){border-color:var(--vermell);background:rgba(224,57,43,.18)}
+.op.provat:not(.ok) i{background:var(--vermell);color:#fff}
+.resolt .op:not(.ok):not(.provat){opacity:.62}
+.sol{display:none}
+.idea{display:flex;flex-direction:column;border-left:.3em solid var(--groc);background:var(--fons2);border-radius:.5em;padding:.45em .9em;margin:.7em 0 0;max-width:36em}
+.idea b{font-size:1.06em}
+.idea span{font-size:.92em;color:var(--tenue)}
+
+/* revisa: «hi ha N errors»: peces penjades a la paret; clic = veredicte */
+.paret{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:.6em;margin:.1em 0 0}
+.it{position:relative;display:grid;grid-template-columns:4.6em 1fr;gap:.1em .7em;align-items:center;text-align:left;border:.14em solid var(--vora);background:var(--fons2);border-radius:.7em;padding:.55em .65em;cursor:pointer;min-height:5.6em}
+.it:hover{border-color:var(--acc)}
+.it .n{position:absolute;top:-.55em;left:-.4em;width:1.6em;height:1.6em;border-radius:50%;background:var(--acc);color:var(--nit);font-weight:800;font-size:.85em;display:grid;place-items:center;z-index:1}
+.it .img{grid-row:span 2;position:relative;height:4.4em;display:grid;place-items:center}
+.it .img svg,.it .img img{max-height:4.4em;width:auto;max-width:100%;filter:drop-shadow(0 .15em .25em rgba(0,0,0,.35))}
+.it .img .bo{display:none}
+.it b{font-size:.95em;line-height:1.15;align-self:end}
+.it small{font-size:.74em;color:var(--tenue);line-height:1.25;align-self:start}
+.it em{display:none;grid-column:1/-1;font-style:normal;font-size:.8em;font-weight:700;line-height:1.25;margin-top:.2em}
+.it.vist em,.tot .it em{display:block}
+.it.mal.vist,.tot .it.mal{border-color:var(--vermell);background:rgba(224,57,43,.2)}
+.it.be.vist,.tot .it.be{border-color:var(--verd);background:rgba(28,154,87,.2)}
+.it.mal.vist .img .dol,.tot .it.mal .img .dol{display:none}
+.it.mal.vist .img .bo,.tot .it.mal .img .bo{display:block;animation:gira .5s ease-out}
+@keyframes gira{from{transform:rotateY(90deg)}to{transform:none}}
+.it.mal.vist .n,.tot .it.mal .n{background:var(--vermell);color:#fff}
+.it.be.vist .n,.tot .it.be .n{background:var(--verd);color:#fff}
+
+/* llista de passos, cadena i xifres */
+.passos{list-style:none;counter-reset:p;margin:.1em 0 0;padding:0;display:grid;gap:.55em}
+.passos li{counter-increment:p;position:relative;padding:.05em 0 .05em 2.6em;font-size:1.1em;line-height:1.3}
+.passos li::before{content:counter(p);position:absolute;left:0;top:0;width:1.75em;height:1.75em;border-radius:50%;background:var(--acc);color:var(--paper);font-weight:800;display:grid;place-items:center}
+.to-nit .passos li::before{color:var(--nit)}
+.passos li.pas>b{display:block}
+.passos li span{color:var(--tenue);font-size:.9em}
+.fil{display:flex;align-items:stretch;gap:.45em;margin:.3em 0 .8em}
+.fil>span{flex:1 1 0;border:.14em solid var(--vora);background:var(--fons2);border-radius:.6em;padding:.5em .7em;font-weight:700;line-height:1.2;display:grid;align-content:center}
+.fil>span:last-of-type{background:var(--acc);border-color:var(--acc);color:var(--paper)}
+.to-nit .fil>span:last-of-type{color:var(--nit)}
+.fil>i{align-self:center;font-style:normal;font-weight:800;color:var(--acc);font-size:1.3em}
+.xifres{display:flex;flex-wrap:wrap;gap:.8em;margin:.2em 0 0}
+.xifra{flex:1 1 8em;border-top:.3em solid var(--acc);padding:.3em 0 0}
+.xifra b{display:block;font-size:3.4em;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.xifra b i{font-style:normal;font-size:.36em;letter-spacing:0;margin-left:.2em;color:var(--tenue)}
+.xifra span{font-size:.9em;color:var(--tenue)}
+.llista{margin:.1em 0 0;padding:0;list-style:none;display:grid;gap:.4em;font-size:1.08em}
+.llista li{padding-left:1.4em;position:relative}
+.llista li::before{content:"";position:absolute;left:.1em;top:.45em;width:.6em;height:.6em;background:var(--acc);border-radius:.12em}
+.dues{display:grid;grid-template-columns:1fr 1fr;gap:1em}
+.dues h3{margin:0 0 .4em;font-size:.8em;letter-spacing:.12em;text-transform:uppercase}
+.dues>div{border-top:.3em solid var(--verd);padding-top:.5em}
+.dues>div+div{border-color:var(--tenue)}
+.dues .llista{font-size:.86em;gap:.28em}
+
+/* captura de web, amb el marc del navegador i la marca que es destapa */
+.nav{margin:0;border-radius:.7em;overflow:hidden;box-shadow:0 .5em 1.6em rgba(0,0,0,.35);background:#fff;color:var(--tinta)}
+.nav .barra{display:flex;align-items:center;gap:.35em;background:#e7e3db;padding:.4em .7em;font-size:.6em}
+.nav .barra i{width:.75em;height:.75em;border-radius:50%;background:#c9c2b4}
+.nav .barra span{flex:1;margin-left:.6em;background:#fff;border-radius:99em;padding:.2em .9em;color:var(--suau);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .pant{position:relative;line-height:0}
+.nav .pant img{width:100%;height:auto;display:block}
+.nav mark{position:absolute;background:rgba(255,194,26,.38);outline:.18em solid var(--groc);border-radius:.2em}
+.visual .peu-cap{display:flex;align-items:center;justify-content:space-between;gap:.8em;font-size:.66em;color:var(--tenue);margin-top:.5em}
+
+/* retall de premsa fet a codi (titular amb paraules pròpies + enllaç) */
+.retall{background:#fbf8f1;color:var(--tinta);border-radius:.5em;padding:1em 1.1em;box-shadow:0 .5em 1.6em rgba(0,0,0,.35);transform:rotate(-1.2deg);border-top:.5em solid var(--tinta)}
+.retall .mitja{display:flex;justify-content:space-between;font-size:.62em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-bottom:.1em solid var(--tinta);padding-bottom:.4em;margin-bottom:.6em}
+.retall h3{margin:0 0 .5em;font-family:Georgia,"Times New Roman",serif;font-size:1.35em;line-height:1.15}
+.retall p{margin:0 0 .7em;font-family:Georgia,serif;font-size:.86em;line-height:1.4;color:#333}
+
+/* feina de l'alumnat: consigna gran i compte enrere */
+.feina-g{display:grid;grid-template-columns:1fr auto;gap:1.5em;align-items:center}
+.crono{width:8.5em;height:8.5em;border-radius:50%;border:.5em solid var(--tinta);display:grid;place-items:center;text-align:center;background:rgba(255,255,255,.5);cursor:pointer}
+.crono b{font-size:2.3em;line-height:1;font-variant-numeric:tabular-nums}
+.crono span{display:block;font-size:.6em;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.crono.fi{background:var(--vermell);border-color:var(--vermell);color:#fff}
+
+/* portada i tancament */
+.t-portada h2,.t-tanca h2{font-size:4em;line-height:.98}
+.t-portada .lead,.t-tanca .lead{font-size:1.3em}
+.agenda{display:grid;gap:.45em;margin:.6em 0 0;padding:0;list-style:none;counter-reset:a}
+.agenda li{counter-increment:a;display:flex;gap:.7em;align-items:baseline;font-size:1.12em;font-weight:700}
+.agenda li::before{content:counter(a);font-size:1.5em;font-weight:800;min-width:1em;opacity:.75}
+.agenda li small{font-weight:500;opacity:.8}
+.t-obre .num{font-size:9em;line-height:.8;font-weight:800;letter-spacing:-.05em;color:var(--acc);margin:0 0 .12em}
+.t-obre h2{font-size:3.2em}
+
+.llegeix,.guio{display:none}
+
+/* ───────── mode ESCENA (projectar) ───────── */
+body.escena{overflow:hidden}
+body.escena .d{display:none;position:fixed;left:50%;top:50%;width:var(--w);height:var(--h);transform:translate(-50%,-50%);font-size:calc(var(--w)/64);padding:3.4em 3em 2.9em;overflow:hidden}
+body.escena .d.actual{display:flex;animation:entra .3s ease-out}
+@keyframes entra{from{opacity:.2}to{opacity:1}}
+body.escena .cap,body.escena .barra-lectura,body.escena .fi-lectura{display:none}
+#crom{display:none}
+body.escena #crom{display:block;position:fixed;left:50%;top:50%;width:var(--w);height:var(--h);transform:translate(-50%,-50%);font-size:calc(var(--w)/64);pointer-events:none;z-index:5;color:var(--tinta)}
+#crom.clar{color:#fff}
+#crom .dalt{position:absolute;left:3em;right:3em;top:.9em;display:flex;align-items:center;gap:.9em;font-size:.62em;font-weight:700}
+#crom .nom{font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.75;white-space:nowrap}
+#crom .secs{display:flex;gap:.35em;flex:1;min-width:0}
+#crom .secs a{pointer-events:auto;cursor:pointer;padding:.2em .8em;border-radius:99em;border:.12em solid currentColor;opacity:.45;white-space:nowrap}
+#crom .secs a{flex:none}
+#crom .secs a.ara{opacity:1;background:currentColor}
+#crom .secs a.ara span{color:var(--paper);mix-blend-mode:normal}
+#crom.clar .secs a.ara span{color:var(--nit)}
+#crom .secs a.extra{border-style:dashed}
+#crom .tema{opacity:.8;white-space:nowrap;text-align:right}
+#crom .baix{position:absolute;left:3em;right:3em;bottom:.8em;display:flex;align-items:center;gap:.8em;font-size:.66em;font-weight:700}
+#crom .punts{letter-spacing:.2em;font-size:1.1em}
+#crom .queda{opacity:.7}
+#crom .esp{flex:1}
+#crom .temps{font-variant-numeric:tabular-nums;padding:.1em .7em;border-radius:99em;background:var(--groc);color:var(--tinta);display:none}
+#crom .temps.on{display:inline-block}
+#crom .temps.fi{background:var(--vermell);color:#fff}
+#crom .hora{font-variant-numeric:tabular-nums;opacity:.8}
+/* 30-11 · l'hora prevista de la pantalla (horari), al costat de la real: discreta; si vas 5 min o més tard, una mica més visible */
+#crom .rell{display:inline-flex;gap:.55em;align-items:baseline}
+#crom .rell.amb{border:.1em solid currentColor;border-radius:99em;padding:.12em .75em;opacity:.62;font-weight:500}
+#crom .rell.amb .hora{opacity:1}
+#crom .rell.amb .hora::before{content:"ahora ";font-weight:500}
+#crom .rell b,#crom .rell.amb .hora{font-weight:800;font-variant-numeric:tabular-nums}
+#crom .rell.amb .prev::after{content:"·";margin-left:.55em;opacity:.6}
+#crom .prev.tard b{text-decoration:underline dotted;text-underline-offset:.25em}
+#crom button{pointer-events:auto;cursor:pointer;border:.12em solid currentColor;background:transparent;border-radius:.5em;width:2.1em;height:1.7em;font-weight:800;opacity:.7}
+#crom button:hover{opacity:1}
+
+/* ───────── mode LECTURA (mòbil, estudiar a casa, imprimir) ───────── */
+body.lectura{background:#e9e3d6}
+body.lectura main{max-width:54em;margin:0 auto;padding:4.2em 1em 5em;font-size:17px}
+body.lectura .d{border-radius:1em;padding:1.4em 1.5em 1.2em;margin:0 0 1.2em;overflow:hidden}
+body.lectura h2{font-size:1.7em}
+body.lectura .t-portada h2,body.lectura .t-tanca h2{font-size:2.3em}
+body.lectura .t-obre .num{font-size:4em}
+body.lectura .t-obre h2{font-size:2em}
+body.lectura .cos{flex-direction:column;gap:1em}
+body.lectura .visual{flex:none;max-width:26em}
+body.lectura .llegeix{display:block;margin:.9em 0 0;font-size:.92em;border-top:.1em dashed var(--vora);padding-top:.6em}
+body.lectura .llegeix summary{cursor:pointer;font-weight:800;color:var(--acc)}
+body.lectura .cinta{right:1em}
+.barra-lectura{position:fixed;top:0;left:0;right:0;z-index:9;background:var(--nit);color:#fff;display:flex;align-items:center;gap:.8em;padding:.55em 1em;font-size:15px}
+.barra-lectura b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barra-lectura button,.fi-lectura button{border:0;border-radius:.5em;background:var(--groc);color:var(--tinta);font-weight:800;padding:.4em .9em;cursor:pointer}
+.fi-lectura{text-align:center;margin:2em 0 0}
+@media (max-width:720px){
+  body.lectura main{font-size:16px}
+  body.lectura .tapes,body.lectura .paret,body.lectura .dues,body.lectura .feina-g{grid-template-columns:1fr}
+  body.lectura .fil{flex-direction:column}
+  body.lectura .fil>i{transform:rotate(90deg)}
+  body.lectura .crono{display:none}
+}
+
+/* ───────── GUIÓ (mòbil del docent) i finestra del PRESENTADOR ───────── */
+body.guio-m,body.pres-m{background:var(--nit);color:#fff;font-size:17px}
+body.guio-m main,body.pres-m main,body.guio-m #crom,body.pres-m #crom,body.guio-m .barra-lectura,body.pres-m .barra-lectura{display:none}
+#guio{max-width:46em;margin:0 auto;padding:1em}
+#guio h1{font-size:1.3em;margin:.2em 0 .1em}
+#guio .ajuda{color:#aab6c8;font-size:.86em;margin:0 0 1.2em}
+.gd{border-top:.1em solid rgba(255,255,255,.2);padding:.9em 0}
+.gd .k{font-size:.74em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--groc);margin:0}
+.gd h2{font-size:1.25em;margin:.15em 0 .4em;letter-spacing:0}
+.gd ul{margin:.2em 0;padding-left:1.2em}
+.gd li{margin:.25em 0}
+.gd .clau,.pr .clau{background:rgba(28,154,87,.25);border-left:.3em solid var(--verd);border-radius:.4em;padding:.5em .8em;margin:.5em 0}
+.gd .clau::before,.pr .clau::before{content:"La respuesta · ";font-weight:800;color:#8fe3b6}
+.gd ol.ps,.pr ol.ps{margin:.5em 0 0;padding-left:1.4em;color:#cfd8e6;font-size:.92em}
+.pr ol.ps li.fet{opacity:.4;text-decoration:line-through}
+.pr ol.ps li.seg{color:var(--groc);font-weight:800}
+.pr{display:grid;grid-template-rows:auto 1fr auto;height:100vh}
+.pr header,.pr footer{display:flex;align-items:center;gap:1.2em;padding:.6em 1.2em;background:rgba(255,255,255,.08)}
+.pr header b{font-size:1.9em;font-variant-numeric:tabular-nums}
+.pr header .t{font-size:1.9em;font-weight:800;color:var(--groc);font-variant-numeric:tabular-nums}
+.pr header .t.fi{color:#ff8a7f}
+.pr header .e{flex:1}
+.pr header .pv{font-size:1.3em;opacity:.6;font-variant-numeric:tabular-nums}
+.pr header .pv.tard b{text-decoration:underline dotted}
+.pr .dos{display:grid;grid-template-columns:2fr 1fr;gap:1.5em;padding:1.2em;overflow:auto}
+.pr .k{font-size:.8em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--groc);margin:0}
+.pr h1{font-size:1.9em;line-height:1.1;margin:.15em 0 .5em}
+.pr .g{font-size:1.25em;line-height:1.4}
+.pr .g ul{margin:.2em 0;padding-left:1.1em}
+.pr .g li{margin:.35em 0}
+.pr .despres{border-left:.1em solid rgba(255,255,255,.2);padding-left:1.2em;color:#cfd8e6}
+.pr .despres h2{font-size:1.2em;letter-spacing:0;color:#fff}
+.pr footer button{border:0;border-radius:.6em;background:var(--groc);color:var(--tinta);font-weight:800;font-size:1.2em;padding:.5em 1.6em;cursor:pointer}
+.pr footer span{color:#aab6c8;font-size:.86em}
+
+@media print{
+  body{background:#fff!important}
+  .barra-lectura,.fi-lectura,#crom{display:none!important}
+  body.lectura main{padding:0;max-width:none;font-size:11pt}
+  .d{break-inside:avoid;border:1px solid #bbb;background:#fff!important;color:#000!important;--tenue:#444;--acc:#000;--fons2:#fff;--vora:#999}
+  .pas:not(.vist){display:block!important;opacity:1!important;transform:none!important}
+  .tapa .q{display:none}.tapa .r,.tapa .x,.op small,.it em{display:block!important}
+  .llegeix{display:block!important}
+}
+
+/* afegits: el text no pot empènyer la pantalla; a un vot o a un «hi ha N errors», on s'estudia surt quan ja s'ha resolt */
+.txt{min-height:0}
+.escena .t-vot:not(.resolt) .on,.escena .t-revisa:not(.tot) .on,.lectura .t-vot:not(.resolt) .on{visibility:hidden}
+.escena .fil i.vist+.segueix{opacity:1;transform:none;pointer-events:auto}
+.tapa .tim{height:5.2em;display:grid;place-items:center;margin:.1em 0 .3em}
+.tapa .tim svg,.tapa .tim img{height:5.2em;width:auto;filter:drop-shadow(0 .15em .25em rgba(0,0,0,.3))}
+.op.amb-img{grid-template-columns:2.1em 3.4em 1fr}
+.op.amb-img .oim{grid-row:span 2;display:grid;place-items:center}
+.op.amb-img .oim svg,.op.amb-img .oim img{height:3em;width:auto}
+.op.amb-img small{grid-column:3}
+
+.dues{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+.fitxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:.7em;margin:.1em 0 .7em}
+.fitxes>div{border:.14em solid var(--vora);background:var(--fons2);border-radius:.7em;padding:.6em .8em;display:flex;flex-direction:column;gap:.2em}
+.fitxes .ic{width:1.8em;height:1.8em;color:var(--acc)}
+.fitxes b{font-size:1.1em}
+.fitxes span{font-size:.9em;line-height:1.3}
+.yt{position:relative;aspect-ratio:16/9;border-radius:.6em;overflow:hidden;background:#000;box-shadow:0 .5em 1.6em rgba(0,0,0,.35)}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-fora{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;padding:1em;text-align:center;text-decoration:none;color:#fff;background:radial-gradient(circle at 50% 40%,#3a1620,#0b0b10 70%)}
+.yt-fora i{font-style:normal;font-size:1.5em;line-height:1;background:#e62117;border-radius:.45em;padding:.38em .8em .42em .9em;box-shadow:0 .2em .8em rgba(0,0,0,.5)}
+.yt-fora b{font-size:1.05em}.yt-fora span{font-size:.6em;opacity:.75;max-width:22em}
+.yt-fora:hover i,.yt-fora:focus i{background:#ff3b30}
+.cinta.clau{background:var(--verd);color:#fff}
+.lectura .it{cursor:default}
+div.it{cursor:default}
+
+/* polit del 15-11 (mirant les captures a 1280×720) */
+body.escena #crom.clar{color:#fff}
+.cinta{top:2.45em;right:3em;border-radius:99em;padding:.35em 1em}
+body.lectura .cinta{top:.8em}
+.it{grid-template-columns:4.2em 1fr;min-height:0}
+.it .img{height:3.7em}
+.it .img svg,.it .img img{height:3.7em;max-height:none;width:auto}
+.tapa.gran.vist .q{display:block}
+.tapa.vist .r{color:#0e7a41}
+.to-nit .tapa.vist .r{color:#7fe6b0}
+.tapa.gran .q::before{content:""}
+.it .img{height:4.3em}
+.it .img svg,.it .img img{height:4.3em}
+.it{grid-template-columns:4.9em 1fr}
+.it.vist small,.tot .it small{display:none}
+.t-revisa h2{margin-bottom:.3em}
+.t-revisa .lead{margin-bottom:.6em;font-size:1.1em}
+.retall{margin:0 .5em}
+.visual{overflow:visible}
+.it .img,.it .img svg,.it .img img{height:4em}
+.t-revisa .nota{margin-top:.3em}
+.t-revisa .on{margin-top:.45em}
+.t-revisa .paret{gap:.5em}
+
+/* lectura: res d'alçades de projector; cada pantalla és una targeta que creix amb el que porta */
+body.lectura .d,body.lectura .cos,body.lectura .txt{display:block}
+body.lectura .visual{display:block;margin:1em auto 0;max-width:24em}
+body.lectura .tapa{min-height:0}
+body.lectura .cap{flex-wrap:wrap;gap:.3em .6em;margin-bottom:.9em}
+body.lectura .cinta{position:static;display:inline-block;margin:0 0 .7em}
+body.lectura .t-obre .num{line-height:1}
+body.lectura .feina-g{display:block}
+@media (max-width:720px){
+  body.lectura .xifra b{font-size:2.4em}
+  body.lectura .it{grid-template-columns:3.6em 1fr}
+  body.lectura .agenda li{font-size:1em}
+}
+a.xip{text-decoration:none}
+a.xip:hover{background:var(--fons2)}
+.tapa.gran:has(.tim).vist .q{display:none}
+
+/* ───────── dibuixos que expliquen (29-11-2026): escala · matriu · línia · roda · balança · embut ───────── */
+.nv1{--nvc:#1c9a57;--nvf:rgba(28,154,87,.26)}
+.nv2{--nvc:#6fae2e;--nvf:rgba(111,174,46,.30)}
+.nv3{--nvc:#e0a800;--nvf:rgba(240,190,30,.34)}
+.nv4{--nvc:#f07828;--nvf:rgba(240,120,40,.40)}
+.nv5{--nvc:#d83a2b;--nvf:rgba(216,58,43,.48)}
+.tapa[class*=" nv"]{border-left:.5em solid var(--nvc)}
+.tapa[class*=" nv"].vist{border-color:var(--nvc);background:var(--nvf)}
+.tapa[class*=" nv"].vist .r{color:inherit}
+.visual.amb-dibuix{justify-content:center}
+
+/* escala: una xifra decideix */
+.esc{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr);gap:1.4em;align-items:center;margin:.4em 0 0}
+.esc.apila{grid-template-columns:minmax(0,1fr);gap:.8em}
+.esc-ctl{display:flex;flex-direction:column;gap:.45em;min-width:0}
+.esc-cap{display:flex;align-items:baseline;gap:.35em;flex-wrap:wrap}
+.esc-t{flex-basis:100%;font-weight:800;font-size:.76em;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.esc-v{font-size:4.2em;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--acc)}
+.to-paper .esc-v{color:var(--vermell)}
+.esc-u{font-weight:800;font-size:1.15em}
+.esc-in{font:inherit;width:100%;height:2em;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent}
+.esc-in:focus{outline:none}
+.esc-in::-webkit-slider-runnable-track{height:.6em;border-radius:99em;background:var(--vora)}
+.esc-in::-webkit-slider-thumb{-webkit-appearance:none;width:1.8em;height:1.8em;margin-top:-.6em;border-radius:50%;background:var(--acc);border:.28em solid var(--paper);box-shadow:0 .15em .5em rgba(0,0,0,.4)}
+.esc-in::-moz-range-track{height:.6em;border-radius:99em;background:var(--vora)}
+.esc-in::-moz-range-thumb{width:1.3em;height:1.3em;border-radius:50%;background:var(--acc);border:.28em solid var(--paper)}
+.to-paper .esc-in::-webkit-slider-thumb{background:var(--vermell);border-color:var(--blanc)}
+.esc-tk{position:relative;height:1.3em;margin:-.15em .9em 0;font-size:.74em;font-weight:800;color:var(--tenue)}
+.esc-tk span{position:absolute;top:.15em;transform:translateX(-50%);white-space:nowrap}
+.esc-tk span::before{content:"";position:absolute;left:50%;top:-.55em;width:.13em;height:.45em;background:currentColor}
+.esc-cond{align-self:flex-start;display:inline-flex;align-items:center;gap:.45em;border:.14em solid var(--vora);background:var(--fons2);border-radius:99em;padding:.25em .35em .25em .65em;cursor:pointer;font-weight:700;font-size:.92em}
+.esc-cond .ic{width:1.3em;height:1.3em;color:var(--vermell)}
+.esc-cond .ic svg{width:100%;height:100%}
+.esc-cond b{padding:.08em .6em;border-radius:99em;opacity:.4}
+.esc-cond:not(.on) b:nth-of-type(1){opacity:1;background:var(--verd);color:#fff}
+.esc-cond.on b:nth-of-type(2){opacity:1;background:var(--vermell);color:#fff}
+.esc-cond.on{border-color:var(--vermell)}
+.esc-pr{display:flex;flex-wrap:wrap;align-items:center;gap:.35em .45em;margin-top:.15em}
+.esc-pr>span{font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.esc-p{border:.14em solid var(--acc);background:transparent;border-radius:99em;padding:.18em .8em;font-weight:800;font-size:.9em;cursor:pointer}
+.to-paper .esc-p{border-color:var(--vermell)}
+.esc-p.triat{background:var(--acc);color:var(--paper)}
+.to-nit .esc-p.triat{color:var(--nit)}
+.to-paper .esc-p.triat{background:var(--vermell);color:#fff}
+.esc-out{display:flex;flex-direction:column;gap:.6em;min-width:0}
+.portes{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.5em}
+.porta{position:relative;display:flex;flex-direction:column;gap:.15em;border:.16em solid var(--vora);background:var(--fons2);border-radius:.7em;padding:.5em .6em .55em;min-height:7em;transition:opacity .35s,background .35s,border-color .35s,box-shadow .35s}
+.porta .ic{width:1.8em;height:1.8em;color:var(--acc)}
+.to-paper .porta .ic{color:var(--vermell)}
+.porta .ic svg{width:100%;height:100%}
+.porta b{font-size:.95em;line-height:1.15}
+.porta small{font-size:.72em;color:var(--tenue);line-height:1.25}
+.porta em{margin-top:auto;align-self:flex-start;font-style:normal;font-weight:900;font-size:.85em;padding:.12em .5em;border-radius:.35em;line-height:1.2}
+.esc:not(.obert) .porta em{visibility:hidden}
+.esc.obert .porta.e-si{border-color:var(--verd);background:rgba(28,154,87,.18)}
+.esc.obert .porta.e-si em{background:var(--verd);color:#fff}
+.esc.obert .porta.e-si em::before{content:"✔ "}
+.esc.obert .porta.e-obl{border-color:var(--groc);background:rgba(255,194,26,.26);box-shadow:0 0 0 .22em rgba(255,194,26,.45)}
+.esc.obert .porta.e-obl em{background:var(--groc);color:var(--tinta)}
+.esc.obert .porta.e-obl em::before{content:"★ "}
+.esc.obert .porta.e-no{opacity:.45}
+.esc.obert .porta.e-no em{color:var(--vermell);padding-left:0}
+.to-nit .esc.obert .porta.e-no em{color:#ff8a7f}
+.esc.obert .porta.e-no em::before{content:"✘ "}
+.esc.obert .porta.e-neutre{opacity:.6}
+.esc.obert .porta.e-neutre em{color:var(--tenue);padding-left:0}
+.esc.obert .porta.e-neutre em::before{content:"– "}
+.figs{display:flex;flex-direction:column;gap:.4em}
+.figs:empty{display:none}
+.esc:not(.obert) .figs{visibility:hidden}
+.fg{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:center;gap:.6em}
+.fg-t{font-weight:800;font-size:.9em;line-height:1.15}
+.fg-p{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.2em;min-height:2.5em}
+.pf svg{display:block;width:1.75em;height:2.35em;fill:currentColor;animation:salta .4s ease-out both}
+.pf:nth-child(2) svg{animation-delay:.06s}.pf:nth-child(3) svg{animation-delay:.12s}.pf:nth-child(4) svg{animation-delay:.18s}
+@keyframes salta{from{transform:translateY(.5em);opacity:0}to{transform:none;opacity:1}}
+.pf.c-groc{color:var(--groc)}.to-paper .pf.c-groc,.to-groc .pf.c-groc{color:#d99a00}
+.pf.c-blau{color:#79a9ff}.to-paper .pf.c-blau{color:var(--blau)}
+.pf.c-verd{color:#5fd696}.to-paper .pf.c-verd{color:var(--verd)}
+.pf.c-gris{color:var(--tenue)}
+.pf-mes,.pf-cap{font-weight:800;color:var(--tenue)}
+.esc-r{position:relative;border-left:.3em solid var(--acc);padding:.1em 0 .1em .8em;min-height:3em}
+.to-paper .esc-r{border-color:var(--vermell)}
+.esc-r b{display:block;font-size:1.3em;line-height:1.15}
+.esc-r span{display:block;font-size:.88em;color:var(--tenue);line-height:1.3;margin-top:.15em}
+.esc:not(.obert) .esc-r b,.esc:not(.obert) .esc-r span{visibility:hidden}
+.esc:not(.obert) .esc-r::after{content:"?";position:absolute;left:.55em;top:-.05em;font-size:2.2em;font-weight:900;color:var(--acc)}
+
+/* matriu: dues entrades, el nivell a la casella; es destapa en diagonal o seguint un exemple */
+.mx{display:flex;flex-direction:column;gap:.45em;margin:.3em 0 0}
+.mx-ex{margin:0 0 -.1em 9.5em;font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.mx-cos{display:flex;gap:.45em;align-items:stretch}
+.mx-ey{margin:2.6em 0 0;writing-mode:vertical-rl;transform:rotate(180deg);font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue);text-align:right}
+.mx-g{flex:1;min-width:0;display:grid;grid-template-columns:8em repeat(var(--nc),minmax(0,1fr));gap:.4em}
+.mx-0{display:block}
+.mx-h{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-weight:800;font-size:.86em;line-height:1.15;padding:.35em .45em;border-radius:.5em;background:var(--fons2);border:.14em solid transparent;transition:background .3s,color .3s,border-color .3s}
+.mx-h small{font-weight:500;font-size:.78em;color:var(--tenue)}
+.mx-h.fila{align-items:flex-start;text-align:left}
+.mx-h.on{background:var(--acc);border-color:var(--acc);color:var(--paper)}
+.to-nit .mx-h.on{color:var(--nit)}
+.to-paper .mx-h.on{background:var(--tinta);border-color:var(--tinta)}
+.mx-h.on small{color:inherit;opacity:.8}
+.mx-cel{position:relative;min-height:2.9em;border:.14em dashed var(--vora);background:transparent;border-radius:.55em;font-weight:800;font-size:1.05em;cursor:pointer;transition:background .4s,border-color .4s,opacity .3s,transform .3s,box-shadow .3s}
+.mx-cel b{opacity:0;transition:opacity .35s}
+.mx-cel.vist{border-style:solid;border-color:var(--nvc);background:var(--nvf)}
+.mx-cel.vist b{opacity:1}
+.mx.amb-creu .mx-cel:not(.en-fila):not(.en-col){opacity:.28}
+.mx-cel.creu{opacity:1;transform:scale(1.07);z-index:1;box-shadow:0 0 0 .22em var(--acc),0 .5em 1.2em rgba(0,0,0,.35)}
+.to-paper .mx-cel.creu{box-shadow:0 0 0 .22em var(--tinta),0 .5em 1.2em rgba(0,0,0,.25)}
+.mx-ll{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:.4em}
+.mx-nv{border-top:.35em solid var(--nvc);background:var(--nvf);border-radius:.3em;padding:.22em .5em .3em;font-size:.84em;line-height:1.2}
+.mx-nv b{display:block}
+.mx-nv small{display:block;font-size:.86em;opacity:.9}
+.mx-cami{list-style:none;margin:.15em 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45em;counter-reset:c}
+.mx-pas{counter-increment:c;display:flex;align-items:center;gap:.45em;border:.14em solid var(--acc);border-radius:99em;padding:.18em .9em .18em .3em;font-weight:700;font-size:.92em}
+.mx-pas::before{content:counter(c);width:1.5em;height:1.5em;border-radius:50%;background:var(--acc);color:var(--paper);display:grid;place-items:center;font-weight:800;font-size:.85em;flex:none}
+.to-nit .mx-pas::before{color:var(--nit)}
+.mx-out{display:flex;visibility:hidden;align-items:center;flex-wrap:wrap;gap:.25em .5em;min-height:1.9em;margin:.1em 0 0;font-weight:800;font-size:1.05em}
+.mx-out.on{visibility:visible}
+.mx-out i{font-style:normal;color:var(--acc);font-size:1.2em}
+.mx-out b{padding:.12em .7em;border-radius:.4em;background:var(--nvc);color:#fff}
+.mx-out em{flex-basis:100%;font-style:normal;font-weight:600;font-size:.86em;color:var(--tenue)}
+
+/* línia: moments a la vista, què passa a cada un, tapat */
+.lnw{margin:.6em 0 0}
+.ln{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 .9em}
+.ln-i{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.45em}
+.ln-q{height:2.6em;display:flex;align-items:flex-end;justify-content:center;font-weight:800;line-height:1.2}
+.ln-dot{position:relative;z-index:1;flex:none;width:3.3em;height:3.3em;border-radius:50%;background:var(--acc);color:var(--paper);display:grid;place-items:center;font-weight:900;font-size:1em}
+.to-nit .ln-dot{color:var(--nit)}
+.to-paper .ln-dot{background:var(--tinta)}
+.ln-dot i{font-style:normal;font-size:1.3em}
+.ln-dot .ic{width:1.9em;height:1.9em}.ln-dot .ic svg{width:100%;height:100%}
+.ln-i.c-verd .ln-dot{background:var(--verd);color:#fff}
+.ln-i.c-vermell .ln-dot{background:var(--vermell);color:#fff}
+.ln-i.c-groc .ln-dot{background:var(--groc);color:var(--tinta)}
+.ln-i:not(:last-child)::before{content:"";position:absolute;left:50%;width:calc(100% + .9em);top:4.5em;height:.32em;margin-top:-.16em;background:var(--vora);border-radius:99em}
+.ln-i:not(:last-child)::after{content:"";position:absolute;left:calc(150% + .9em - 1.65em - .95em);top:4.5em;margin-top:-.5em;border:.5em solid transparent;border-left:.8em solid var(--vora);border-right:0}
+.ln-r{width:100%;display:flex;flex-direction:column;gap:.15em;border-top:.28em solid var(--acc);background:var(--fons2);border-radius:.5em;padding:.45em .6em .5em;line-height:1.25}
+.to-paper .ln-r{border-top-color:var(--vermell)}
+.ln-r b{font-size:1.02em;line-height:1.2}
+.ln-r span{font-size:.84em;color:var(--tenue)}
+.ln-torna{display:flex;align-items:center;gap:.5em;width:max-content;max-width:100%;margin:.8em auto 0;border:.14em dashed var(--acc);border-radius:99em;padding:.22em 1em;font-weight:700}
+.to-paper .ln-torna{border-color:var(--vermell)}
+.ln-torna i{font-style:normal;font-size:1.4em;line-height:1;color:var(--acc)}
+.to-paper .ln-torna i{color:var(--vermell)}
+
+/* roda: el cas al mig, les preguntes a banda i banda, amb una línia cap al centre que s'encén en destapar */
+.roda{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 21% minmax(0,1fr);column-gap:3.2em;align-items:center;margin:.3em 0 0}
+.roda-l{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.roda-l line{stroke:var(--vora);stroke-width:3;stroke-dasharray:7 6;transition:stroke .4s}
+.roda-l line.on{stroke:var(--verd);stroke-dasharray:none;stroke-width:4}
+.roda-e,.roda-d{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:.8em}
+.roda-c{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:.2em;text-align:center;background:var(--acc);color:var(--paper);border-radius:1em;padding:.8em .8em;box-shadow:0 .4em 1.2em rgba(0,0,0,.3)}
+.to-nit .roda-c{color:var(--nit)}
+.to-paper .roda-c{background:var(--tinta);color:#fff}
+.roda-c .ic{width:2.2em;height:2.2em}.roda-c .ic svg{width:100%;height:100%}
+.roda-c b{font-size:1.08em;line-height:1.15}
+.roda-c span{font-size:.8em;line-height:1.25;opacity:.9}
+.roda .roda-s{min-height:0;padding:.5em .8em .55em 2.9em;gap:.1em}
+.roda .roda-s .ic{position:absolute;left:.6em;top:.65em;width:1.7em;height:1.7em}
+.roda .roda-s .r{font-size:1.1em}
+.roda .roda-s .x{font-size:.82em}
+.to-nit .roda .roda-s{background:#172338}
+.to-nit .roda .roda-s.vist{background:#123430}
+.to-paper .roda .roda-s{background:var(--blanc)}
+.to-paper .roda .roda-s.vist{background:#e9f6ee}
+
+/* balança: el que es veu contra el que pesa */
+.bal{position:relative;width:100%;max-width:46em;height:17.5em;margin:.3em auto 0;--a:0deg}
+.bal-pal{position:absolute;left:50%;top:2.2em;bottom:1em;width:.55em;margin-left:-.275em;background:var(--tenue);border-radius:.3em}
+.bal-base{position:absolute;left:50%;bottom:0;width:9em;margin-left:-4.5em;height:1.1em;border-radius:.6em .6em .2em .2em;background:var(--tenue)}
+.bal-biga{position:absolute;left:20%;right:20%;top:2.2em;height:.6em;margin-top:-.3em;border-radius:.3em;background:var(--acc);transform:rotate(var(--a));transition:transform .9s cubic-bezier(.3,1.5,.5,1);z-index:1}
+.to-paper .bal-biga{background:var(--tinta)}
+.bal-biga::before{content:"";position:absolute;left:50%;top:50%;width:1.5em;height:1.5em;margin:-.75em 0 0 -.75em;border-radius:50%;background:inherit}
+.bal-plat{position:absolute;top:50%;width:0;height:0;transform:rotate(calc(-1 * var(--a)));transition:transform .9s cubic-bezier(.3,1.5,.5,1)}
+.bal-plat.bp-e{left:0}.bal-plat.bp-d{left:100%}
+.bal-fil{position:absolute;left:-.08em;top:0;width:.16em;height:1.6em;background:var(--tenue)}
+.bal-cub{position:absolute;top:1.6em;left:0;transform:translateX(-50%);width:17.5em;background:var(--fons2);border:.16em solid var(--vora);border-top:.45em solid var(--verd);border-radius:.3em .3em 1.4em 1.4em;padding:.5em .85em .75em;box-shadow:0 .35em 1em rgba(0,0,0,.18)}
+.to-paper .bal-cub{background:var(--blanc)}
+.bal-plat.bp-d .bal-cub{border-top-color:var(--vermell)}
+.bal-cub b{display:block;margin:0 0 .3em;font-size:.78em;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.bal-cub ul{margin:0;padding:0;list-style:none;display:grid;gap:.3em}
+.bal-cub li{position:relative;padding-left:1em;font-size:.92em;font-weight:700;line-height:1.25}
+.bal-cub li::before{content:"";position:absolute;left:0;top:.42em;width:.5em;height:.5em;border-radius:50%;background:currentColor;opacity:.55}
+
+/* embut: de molt a poc */
+.emb{list-style:none;margin:.4em 0 0;padding:0;display:flex;flex-direction:column;align-items:center;gap:.35em}
+.emb-n{width:calc(100% - var(--k) * 12%);display:flex;align-items:center;gap:.9em;padding:.4em 1.1em;border-radius:.6em;background:var(--fons2);border:.14em solid var(--vora);border-left:.5em solid var(--acc)}
+.to-paper .emb-n{border-left-color:var(--vermell)}
+.emb-n b{flex:none;min-width:2.3em;text-align:right;font-size:2.2em;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--acc)}
+.to-paper .emb-n b{color:var(--vermell)}
+.emb-n strong{display:block;font-size:1.05em;line-height:1.2}
+.emb-n small{display:block;font-size:.84em;color:var(--tenue);line-height:1.25}
+.emb-n:last-child{background:var(--acc);border-color:var(--acc);color:var(--paper)}
+.to-nit .emb-n:last-child{color:var(--nit)}
+.to-paper .emb-n:last-child{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.emb-n:last-child b,.emb-n:last-child small{color:inherit}
+
+/* els dibuixos, en mode lectura (mòbil i casa) */
+body.lectura .roda{display:flex;flex-direction:column;gap:.7em}
+body.lectura .roda-l{display:none}
+body.lectura .roda-c{order:-1}
+body.lectura .bal{height:auto;max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:.8em}
+body.lectura .bal-pal,body.lectura .bal-base,body.lectura .bal-fil{display:none}
+body.lectura .bal-biga{display:contents}
+body.lectura .bal-plat,body.lectura .bal-cub{position:static;transform:none;width:auto;height:auto}
+body.lectura .mx-ex{margin-left:0}
+@media (max-width:720px){
+  body.lectura .esc,body.lectura .bal{grid-template-columns:1fr}
+  body.lectura .portes{grid-template-columns:1fr 1fr}
+  body.lectura .ln{grid-template-columns:1fr;gap:.7em}
+  body.lectura .ln-i{display:grid;grid-template-columns:3.3em 1fr;text-align:left;align-items:start;gap:.2em .7em}
+  body.lectura .ln-i::before,body.lectura .ln-i::after{display:none}
+  body.lectura .ln-q{height:auto;justify-content:flex-start;grid-column:2}
+  body.lectura .ln-dot{grid-row:1 / span 2;grid-column:1}
+  body.lectura .ln-r{grid-column:2}
+  body.lectura .mx-g{grid-template-columns:5.5em repeat(var(--nc),minmax(0,1fr));font-size:.8em}
+  body.lectura .emb-n{width:100%}
+}
+@media print{.bal-biga,.bal-plat{transition:none}}
+/* escala apilada: la xifra a l'esquerra i el control a la dreta, perquè hi càpiguen les portes */
+.esc.apila .esc-ctl{display:grid;grid-template-columns:minmax(8.5em,auto) minmax(0,1fr);column-gap:1.6em;row-gap:.35em;align-items:center}
+.esc.apila .esc-cap{grid-column:1;grid-row:1 / span 4;align-self:center}
+.esc.apila .esc-ctl>*:not(.esc-cap){grid-column:2}
+body.lectura .esc.apila .esc-ctl{display:flex}
+.esc-cond small{font-size:.78em;font-weight:500;color:var(--tenue)}
+.esc-cond span{text-align:left;line-height:1.2}
+.esc.apila .porta{min-height:5.6em}
+.esc.apila .esc-cond{justify-self:start}
+
+/* ───────── 30-11-2026 · «Imagina, por ejemplo…»: l'exemple, lligat a la part de la pantalla de la qual surt ─────────
+   A dalt, la pantalla mare en petit (els moments de la línia, amb el d'aquest exemple encès); l'etiqueta groga amb la
+   bombeta; i, en passar de la mare a l'exemple, la transició fa que el moment es faci petit i es quedi a dalt. */
+.ex-cap{display:flex;flex-direction:column;gap:.3em;margin:0 0 .5em}
+.ex-de{font-size:.62em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.ex-mini{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:0;flex-wrap:wrap}
+.ex-m{position:relative;display:flex;align-items:center;gap:.4em;font-size:.78em;font-weight:700;color:var(--tenue);border:.12em solid var(--vora);border-radius:99em;padding:.15em .8em .15em .2em;background:var(--fons2);opacity:.75}
+.ex-m+.ex-m{margin-left:1.6em}
+.ex-m+.ex-m::before{content:"";position:absolute;right:100%;top:50%;width:1.6em;height:.14em;background:var(--vora)}
+.ex-m i{font-style:normal;width:1.6em;height:1.6em;border-radius:50%;display:grid;place-items:center;background:var(--vora);color:var(--paper);font-weight:900;font-size:.85em}
+.ex-m.tit{padding:.2em .9em}
+.ex-m.on{opacity:1;color:var(--tinta);background:var(--groc);border-color:var(--groc);box-shadow:0 .25em .8em rgba(255,194,26,.45);font-size:.9em}
+.ex-m.on i{background:var(--tinta);color:var(--groc)}
+.ex-m.on::after{content:"";position:absolute;left:1.05em;top:100%;width:.18em;height:1.15em;background:var(--groc)}
+.ex-tag{display:inline-flex;align-self:flex-start;width:max-content;align-items:center;gap:.45em;margin:.55em 0 .2em;background:var(--groc);color:var(--tinta);font-weight:900;font-size:.86em;letter-spacing:.04em;border-radius:.45em;padding:.25em .8em .25em .45em;box-shadow:0 .2em .6em rgba(0,0,0,.18)}
+.ex-tag .ic{width:1.35em;height:1.35em}.ex-tag .ic svg{width:100%;height:100%}
+.es-exemple .cos{background-image:radial-gradient(rgba(255,194,26,.16) 1px,transparent 1.2px);background-size:1.1em 1.1em}
+.es-exemple h2{border-left:.22em solid var(--groc);padding-left:.45em}
+.es-exemple .cas{border-left-color:var(--groc)}
+/* a la mare: la marca que diu que aquell moment té un exemple */
+.ex-ve{display:inline-flex;align-items:center;gap:.3em;align-self:center;margin:.35em 0 0;background:var(--groc);color:var(--tinta)!important;font-weight:800;font-size:.78em!important;border-radius:99em;padding:.08em .7em .08em .35em}
+.ex-ve .ic{width:1.2em;height:1.2em}.ex-ve .ic svg{width:100%;height:100%}
+/* un «Ej.» dins d'una resposta (la mateixa família visual) */
+.ej{display:inline-block;background:var(--groc);color:var(--tinta);font-weight:900;font-size:.82em;border-radius:.3em;padding:0 .35em;margin-right:.25em}
+/* la transició (Chrome i Edge; on no n'hi ha, el canvi és el de sempre) */
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.75,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* ───── ⓘ Per entendre el cas (14-12-2026): la finestra de context d'una empresa o d'una idea ───── */
+.ins{display:none}
+.ins.obert{display:flex;position:fixed;inset:0;z-index:60;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,14,24,.66);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:ins-fons .3s ease-out;cursor:pointer}
+.ins-c{position:relative;display:flex;gap:1.5em;align-items:center;width:min(84%,58em);background:#fffdf8;color:#121925;border-radius:1em;padding:1.5em 2em 1.4em;box-shadow:0 1.4em 3.2em rgba(0,0,0,.5);text-align:left;cursor:default;animation:ins-entra .55s cubic-bezier(.2,.85,.25,1.04)}
+.ins-im{flex:none;width:9em;display:grid;place-items:center}
+.ins-im svg,.ins-im img{width:100%;height:auto;max-height:9em;object-fit:contain;border-radius:.4em}
+.ins-tx{min-width:0}
+.ins-k{margin:0 0 .25em;font-size:.72em;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--vermell)}
+.ins h3{margin:0 0 .4em;font-size:2.05em;line-height:1.1;color:#121925}
+.ins ul{margin:0;padding:0 0 0 1.1em;font-size:1.18em;line-height:1.36}
+.ins li{margin:.3em 0}
+.ins li::marker{color:var(--vermell)}
+.ins-l{margin:.8em 0 0;display:flex;gap:.6em;flex-wrap:wrap}
+.ins-l a{font-size:.8em;font-weight:700;color:#121925;border:.1em solid #121925;border-radius:2em;padding:.25em .85em;text-decoration:none}
+.ins-l a:hover{background:#121925;color:#fffdf8}
+.ins-x{position:absolute;top:.35em;right:.55em;border:0;background:none;font:inherit;font-size:1.6em;line-height:1;cursor:pointer;color:#68707e}
+.ins-h{margin:.9em 0 0;color:#fff;opacity:.7;font-size:.78em}
+.ins-b{font:inherit;font-size:.82em;font-weight:800;border:.1em solid currentColor;border-radius:2em;padding:.02em .55em;margin-left:.35em;background:none;color:inherit;cursor:pointer;white-space:nowrap;vertical-align:baseline}
+.ins-b:hover{background:var(--acc);border-color:var(--acc);color:var(--paper)}
+.tapa:not(.vist) .ins-b{display:none}
+.ins-solt{margin:.35em 0 0}
+.ins-solt .ins-b{margin:0;font-size:.8em;padding:.12em .75em}
+@keyframes ins-fons{from{opacity:0}}
+@keyframes ins-entra{from{opacity:0;transform:scale(.1)}}
+@media (prefers-reduced-motion:reduce){.ins.obert,.ins-c{animation:none}}
+@media print{.ins,.ins-b,.ins-solt{display:none!important}}
+.tapa .x:has(>.ins-b:only-child){position:absolute;top:.4em;right:.5em}
+.tapa .x:has(>.ins-b:only-child) .ins-b{margin:0}
+
+/* 16-12 · fondos con luz (los mismos de la U8 de IPO 2), sin mover ninguna pieza */
+body.escena .d>.cos{position:relative;z-index:1}
+body.escena .d.to-nit{background:radial-gradient(60% 70% at 100% 0%,rgba(84,120,255,.20),transparent 70%),radial-gradient(55% 60% at 0% 100%,rgba(255,194,26,.10),transparent 70%),radial-gradient(120% 90% at 15% 0%,#1b2a45,#0a1220 62%)}
+body.escena .d.to-paper{background:radial-gradient(70% 60% at 100% 0%,rgba(255,194,26,.13),transparent 70%),radial-gradient(60% 60% at 0% 100%,rgba(224,57,43,.06),transparent 70%),linear-gradient(180deg,#fbf7ef,#f3ecdf)}
+body.escena .d.to-vermell{background:radial-gradient(70% 80% at 100% 0%,rgba(255,140,90,.45),transparent 65%),radial-gradient(60% 70% at 0% 100%,rgba(120,10,20,.45),transparent 70%),linear-gradient(135deg,#e8412f,#c62a1f)}
+body.escena .d.to-groc{background:radial-gradient(70% 70% at 100% 0%,rgba(255,255,255,.45),transparent 65%),radial-gradient(60% 70% at 0% 100%,rgba(230,140,0,.30),transparent 70%),linear-gradient(160deg,#ffd03f,#ffb800)}
+/* los dibujos: el plano y los servidores */
+.plano,.sv{display:block;width:100%;height:auto;border-radius:.9em;box-shadow:0 1em 2.2em -1.1em rgba(0,0,0,.5)}
+.plano{border:.12em solid rgba(18,25,37,.18)}
+/* la corrección del plano: cinco tarjetas bajas, una debajo de otra */
+body.escena section:has(.pl-m) .tapes{gap:.5em}
+body.escena section:has(.pl-m) .tapa{min-height:0;padding:.42em .9em .46em 1.5em;font-size:.86em}
+body.escena section:has(.pl-m) .tapa.vist .q{display:block;font-size:.86em;font-weight:600;opacity:.75}
+/* el plano corregido: cada número sale cuando se destapa su tarjeta */
+.pl-m{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.25,1.4)}
+section:has(.tapa:nth-child(1).vist) .m1,section:has(.tapa:nth-child(2).vist) .m2,section:has(.tapa:nth-child(3).vist) .m3,section:has(.tapa:nth-child(4).vist) .m4,section:has(.tapa:nth-child(5).vist) .m5,body:not(.escena) .pl-m{opacity:1;transform:none}
+
+.llegeix ol{padding-left:1.3em;margin:.4em 0}.llegeix li{margin:.3em 0}
+.llegeix .ley,.llegeix .ref{display:inline-block;font-size:.82em;font-weight:700;border:1.5px solid currentColor;border-radius:99em;padding:.05em .7em;margin:.4em .3em 0 0}
+.llegeix table{border-collapse:collapse;width:100%;font-size:.9em;margin:.5em 0}.llegeix th,.llegeix td{border:1px solid #bdb39d;padding:.3em .5em;text-align:left;vertical-align:top}
+.llegeix a{color:var(--blau)}
+a.taula{display:inline-block;white-space:nowrap;text-decoration:none;font-weight:800;border:.12em solid currentColor;border-radius:99em;padding:0 .5em;line-height:1.25}
+a.taula::after{content:" ↗"}
+a.taula:hover{background:rgba(42,102,209,.18)}
+.llegeix a.taula{color:var(--blau)}
+/* la barra de «lo que llevamos del temario» (norma 48), a la pantalla de salida */
+.progres{margin:.9em 0 0;max-width:34em}
+.progres .pc{margin:0 0 .3em;font-size:.72em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.progres .pb{height:1.05em;border-radius:99em;background:rgba(255,255,255,.28);overflow:hidden}
+.progres .pb i{display:block;height:100%;border-radius:99em;background:var(--groc)}
+.progres .pt{margin:.4em 0 0;font-size:.8em;line-height:1.35}
+/* el perquè de les targetes de correcció, llegible a la projecció */
+.tapa .x:has(br){font-size:1.02em;line-height:1.4;color:inherit}
+/* 02-12 · el metrònom de la RCP */
+.mt{display:flex;align-items:center;gap:1.2em;margin:.5em 0 0;padding:.7em .9em;border-radius:.8em;background:var(--fons2);border:.12em solid var(--vora)}
+.mt-cor{flex:none;width:6.2em;height:6.2em;border-radius:50%;display:grid;place-items:center;background:var(--vermell);color:#fff;font-weight:900;font-size:1em;box-shadow:0 0 0 0 rgba(224,57,43,.5)}
+.mt-cor b{font-size:2.3em;line-height:1}
+.mt-cor small{display:block;font-size:.62em;font-weight:700;opacity:.9;text-align:center;margin-top:-.2em}
+.mt-cor.bat{animation:mtbat var(--mt-ms,545ms) ease-out}
+@keyframes mtbat{0%{transform:scale(1.16);box-shadow:0 0 0 .5em rgba(224,57,43,.35)}100%{transform:scale(1);box-shadow:0 0 0 1.3em rgba(224,57,43,0)}}
+.mt-c{display:flex;flex-direction:column;gap:.45em;min-width:0}
+.mt-t{margin:0;font-weight:800;font-size:.95em;line-height:1.25}
+.mt-b{display:flex;flex-wrap:wrap;gap:.45em}
+.mt-b button{font:inherit;font-size:.78em;font-weight:800;border:.12em solid currentColor;background:transparent;color:inherit;border-radius:99em;padding:.3em .9em;cursor:pointer}
+.mt-b button[aria-pressed="true"]{background:var(--groc);color:var(--nit);border-color:var(--groc)}
+.mt-r{margin:0;font-size:.82em;min-height:1.3em;line-height:1.3}
+.mt-r .ok{color:var(--verd);font-weight:800}.mt-r .no{color:var(--vermell);font-weight:800}
+.d.to-nit .mt-r .ok{color:#6fe0a0}.d.to-nit .mt-r .no{color:#ff8a7e}
+/* 02-12 · el joc de sí o no (el botiquín) */
+.jc{margin:.5em 0 0;padding:.8em 1em;border-radius:.8em;background:var(--fons2);border:.12em solid var(--vora);max-width:44em}
+.jc-p{margin:0 0 .4em;font-size:.8em;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.jc-it{margin:.1em 0 .5em;font-size:1.5em;font-weight:900;line-height:1.15}
+.jc-b{display:flex;gap:.6em;flex-wrap:wrap}
+.jc-b button{font:inherit;font-weight:800;font-size:.95em;border:0;border-radius:.5em;padding:.45em 1.1em;cursor:pointer;color:#fff}
+.jc-b .jc-si{background:var(--verd)}.jc-b .jc-no{background:var(--vermell)}.jc-b .jc-seg{background:var(--tinta)}
+.d.to-nit .jc-b .jc-seg{background:#fff;color:var(--nit)}
+.jc-r{margin:.55em 0 0;font-size:.9em;line-height:1.35;min-height:2.7em}
+.jc-r b.ok{color:var(--verd)}.jc-r b.no{color:var(--vermell)}
+.d.to-nit .jc-r b.ok{color:#6fe0a0}.d.to-nit .jc-r b.no{color:#ff8a7e}
+.jc-punts{font-size:.75em;opacity:.8;margin:.3em 0 0}
+@media (max-width:720px){.mt{flex-direction:column;align-items:flex-start}}
+
+</style>
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" data-llicencia>
+</head>
+<body data-nom="IPO I · U4 · Sesión 1">
+<main>
+<section class="d to-vermell t-portada" id="d1" data-sec="Inicio"><div class="cap"><span class="sec">Inicio</span></div><div class="cos"><div class="txt"><p class="kicker">IPO I · Unidad 4 · Sesión 1 · lunes 21 de diciembre</p><h2>Cuando hay una emergencia</h2><p class="lead">Empieza la unidad 4, Emergencias y primeros auxilios. Hoy, dos casos de verdad y dos trabajos tuyos.</p><ol class="agenda"><li><span>Dos preguntas para entrar <small></small></span></li><li><span>La noche que ardió un centro de datos <small>págs. 82-83</small></span></li><li><span>Quién hace qué: humo en los servidores, tú solo <small>pág. 84</small></span></li><li><span>Evacuar: un plano con cinco fallos, tú solo <small>pág. 85</small></span></li><li><span>Por qué se ensaya <small>pág. 85</small></span></li></ol><p class="nota">Entra en el examen de la unidad 4, de hoy: qué tiene que prever la empresa, la gravedad de una emergencia, quién hace qué, cómo se evacua y la cultura preventiva. Para leer, no entra: los tipos de planes y las causas. Hoy no cuenta nada.</p></div></div></section>
+<section class="d to-nit t-idea" id="d2" data-sec="1 · Para entrar" data-min="4"><div class="cap"><span class="sec">1 · Para entrar</span></div><div class="cos"><div class="txt"><p class="kicker">Sin mirar · una del lunes 14 y otra del 6 de noviembre</p><h2>Dos preguntas, sin mirar</h2><div class="tapes" style="--cols:2"><div class="tapa gran" data-pas data-etq="Un técnico desconecta la alarma de incendios de su planta porque «salta sola y molesta». ¿Le pueden sancionar a él? (Caso inventado) → Sí: él también incumple" tabindex="0"><span class="n">1</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v5M12 17.5v.5"/></svg></span><span class="q">Un técnico desconecta la alarma de incendios de su planta porque «salta sola y molesta». <b>¿Le pueden sancionar a él?</b> <small>(Caso inventado)</small></span><span class="r">Sí: él también incumple</span><span class="x">Dejar sin funcionar un dispositivo de seguridad es incumplir sus deberes (LPRL, art. 29.2): la empresa le puede sancionar. · Libro, pág. 73</span></div><div class="tapa gran" data-pas data-etq="En el taller de ordenadores sale humo de una regleta, todavía enchufada. Un compañero viene con una garrafa de agua. ¿Le dejas? (Caso inventado) → No: con corriente, nunca agua" tabindex="0"><span class="n">2</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.500 10.900c.5.4.5 1 .5 1.600h6c0-.6 0-1.200.5-1.600A6 6 0 0012 3z"/></svg></span><span class="q">En el taller de ordenadores sale humo de una regleta, todavía enchufada. Un compañero viene con una garrafa de agua. <b>¿Le dejas?</b> <small>(Caso inventado)</small></span><span class="r">No: con corriente, nunca agua</span><span class="x">Primero, cortar la corriente, si se puede sin riesgo; y un extintor que valga para algo enchufado. · Libro, págs. 31-32</span></div></div></div></div></section>
+<section class="d to-nit t-obre" id="d3" data-sec="2 · La emergencia" data-tema="4.1 · Emergencias · &lt;b&gt;Libro, pág. 82&lt;/b&gt;"><div class="cap"><span class="sec">2 · La emergencia</span><span>4.1 · Emergencias · <b>Libro, pág. 82</b></span></div><div class="cos"><div class="txt"><p class="num">2</p><p class="kicker">De qué hablamos · un caso real</p><h2>00.35 de la noche. Suena la alarma</h2><p class="lead">Estrasburgo (Francia), 10 de marzo de 2021. En un centro de datos de OVHcloud, un edificio lleno de servidores, trabajan esa noche <b>dos técnicos y un vigilante</b>.</p><ul class="llista"><li>Eres uno de los tres. ¿Qué haces en el primer minuto?</li><li>¿Quién tenía que haberlo pensado antes?</li></ul><div class="ins-solt"><button type="button" class="ins-b" title="¿Qué es OVHcloud?">ⓘ ¿Qué es OVHcloud?</button></div><!--ins--><div class="ins" role="dialog" aria-label="¿Qué es OVHcloud?"><div class="ins-c"><div class="ins-tx"><p class="ins-k">Para entender el caso</p><h3>¿Qué es OVHcloud?</h3><ul><li>Una empresa francesa que <b>alquila servidores</b>: ordenadores donde viven las webs y las aplicaciones de otras empresas.</li><li>Es uno de los grandes proveedores europeos de «la nube». La nube es esto: edificios llenos de máquinas enchufadas.</li><li>Aquella noche se quedaron sin servicio clientes de varios países, también de España.</li></ul><p class="ins-l"><a href="https://www.eldiario.es/tecnologia/incendio-destruye-parte-centro-datos-ovh-estrasburgo-importantes-europa_1_7293797.html" target="_blank" rel="noopener">La noticia (elDiario.es) ↗</a></p></div><button type="button" class="ins-x" aria-label="×">×</button></div><p class="ins-h">Esc o un clic fuera, para cerrar</p></div><!--/ins--></div><figure class="visual"><svg class="sv" viewBox="0 0 520 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dibujo: una sala de servidores de noche, con humo y la alarma encendida. El reloj marca las 00.35." font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif">
+<style>
+.sv .led{fill:#5fe3a1}.sv .led.a{fill:#ffc21a}.sv .led.v{fill:#ff6b5e}.sv .hm{opacity:.34}
+@media (prefers-reduced-motion:no-preference){
+.sv .led{animation:sv-led 1.9s steps(2) infinite}.sv .led:nth-child(3n){animation-delay:.5s}.sv .led:nth-child(4n){animation-delay:1.1s}
+.sv .llum{animation:sv-llum 1s ease-in-out infinite}
+.sv .hm{animation:sv-hm 6s ease-in-out infinite}.sv .hm:nth-of-type(2n){animation-delay:-2s}.sv .hm:nth-of-type(3n){animation-delay:-4s}
+.sv .dp{animation:sv-dp 1s steps(2) infinite}}
+@keyframes sv-led{50%{opacity:.25}}@keyframes sv-llum{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes sv-hm{0%{opacity:0;transform:translateY(26px)}35%{opacity:.42}100%{opacity:0;transform:translateY(-70px)}}@keyframes sv-dp{50%{opacity:.15}}
+</style>
+<defs><linearGradient id="svf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16233c"/><stop offset="1" stop-color="#0a1220"/></linearGradient><radialGradient id="svl"><stop offset="0" stop-color="#ff5a4a" stop-opacity=".75"/><stop offset="1" stop-color="#ff5a4a" stop-opacity="0"/></radialGradient><filter id="svb" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="13"/></filter><clipPath id="svc"><rect width="520" height="440" rx="20"/></clipPath></defs>
+<g clip-path="url(#svc)">
+<rect width="520" height="440" fill="url(#svf)"/><path d="M0 372H520V440H0z" fill="#070d18"/>
+<circle class="llum" cx="402" cy="62" r="150" fill="url(#svl)"/>
+<path d="M382 62a20 20 0 0 1 40 0v14h-40z" fill="#ff5a4a"/><rect x="374" y="76" width="56" height="10" rx="4" fill="#c9d3e6"/>
+<rect x="34" y="34" width="168" height="66" rx="10" fill="#050a13" stroke="#3a4a68" stroke-width="3"/>
+<g font-size="46" font-weight="800" fill="#ff6b5e" letter-spacing="2"><text x="50" y="84">00</text><text class="dp" x="113" y="81">:</text><text x="130" y="84">35</text></g>
+<g fill="#22314f" stroke="#48597c" stroke-width="3"><rect x="40" y="140" width="130" height="246" rx="8"/><rect x="194" y="140" width="130" height="246" rx="8"/><rect x="348" y="140" width="130" height="246" rx="8"/></g>
+<g fill="#101a2d"><path d="M52 156h106v24H52zM52 190h106v24H52zM52 224h106v24H52zM52 258h106v24H52zM52 292h106v24H52zM52 326h106v24H52zM206 156h106v24H206zM206 190h106v24H206zM206 224h106v24H206zM206 258h106v24H206zM206 292h106v24H206zM206 326h106v24H206zM360 156h106v24H360zM360 190h106v24H360zM360 224h106v24H360zM360 258h106v24H360zM360 292h106v24H360zM360 326h106v24H360z"/></g>
+<g><circle class="led" cx="66" cy="168" r="4"/><circle class="led a" cx="80" cy="168" r="4"/><circle class="led" cx="66" cy="202" r="4"/><circle class="led" cx="80" cy="202" r="4"/><circle class="led" cx="66" cy="236" r="4"/><circle class="led a" cx="80" cy="236" r="4"/><circle class="led" cx="66" cy="270" r="4"/><circle class="led" cx="66" cy="304" r="4"/><circle class="led" cx="80" cy="304" r="4"/><circle class="led" cx="66" cy="338" r="4"/>
+<circle class="led" cx="220" cy="168" r="4"/><circle class="led" cx="234" cy="168" r="4"/><circle class="led a" cx="220" cy="202" r="4"/><circle class="led" cx="220" cy="236" r="4"/><circle class="led" cx="234" cy="236" r="4"/><circle class="led v" cx="220" cy="270" r="4"/><circle class="led v" cx="220" cy="304" r="4"/><circle class="led v" cx="234" cy="304" r="4"/><circle class="led v" cx="220" cy="338" r="4"/>
+<circle class="led" cx="374" cy="168" r="4"/><circle class="led a" cx="374" cy="202" r="4"/><circle class="led v" cx="374" cy="236" r="4"/><circle class="led v" cx="388" cy="236" r="4"/><circle class="led v" cx="374" cy="270" r="4"/><circle class="led v" cx="374" cy="304" r="4"/><circle class="led v" cx="374" cy="338" r="4"/><circle class="led v" cx="388" cy="338" r="4"/></g>
+<g fill="#aeb9cc" filter="url(#svb)"><circle class="hm" cx="300" cy="350" r="46"/><circle class="hm" cx="360" cy="320" r="54"/><circle class="hm" cx="420" cy="352" r="50"/><circle class="hm" cx="336" cy="262" r="48"/><circle class="hm" cx="410" cy="240" r="56"/><circle class="hm" cx="370" cy="180" r="50"/></g>
+</g></svg></figure></div></section>
+<section class="d to-paper t-idea" id="d4" data-sec="2 · La emergencia" data-tema="4.1 · Emergencias · &lt;b&gt;Libro, pág. 82&lt;/b&gt;"><div class="cap"><span class="sec">2 · La emergencia</span><span>4.1 · Emergencias · <b>Libro, pág. 82</b></span></div><div class="cos"><div class="txt"><p class="kicker">Estrasburgo, 10 de marzo de 2021 · minuto a minuto</p><h2>¿Qué hicieron?</h2><div class="lnw"><ol class="ln" style="--n:5"><li class="ln-i c-groc"><span class="ln-q">00.35</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v5M12 17.5v.5"/></svg></span></span><div class="ln-r pas" data-pas data-etq="00.35 → Suena la alarma"><b>Suena la alarma</b><span>un detector avisa al puesto del vigilante</span></div></li><li class="ln-i c-groc"><span class="ln-q">00.37</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span></span><div class="ln-r pas" data-pas data-etq="00.37 → Van a mirar"><b>Van a mirar</b><span>humo negro y espeso en la sala de las baterías</span></div></li><li class="ln-i c-verd"><span class="ln-q">00.39</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M5 21v-3a7 7 0 0114 0v3"/></svg></span></span><div class="ln-r pas" data-pas data-etq="00.39 → Todos fuera"><b>Todos fuera</b><span>el edificio, evacuado: cuatro minutos después de la alarma</span></div></li><li class="ln-i c-verd"><span class="ln-q">00.42</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9a5 5 0 0110 0c0 3-3 4-3 7a3 3 0 01-6 0"/><path d="M10 10a2 2 0 014 0c0 1.5-1.5 2-1.5 3.5"/></svg></span></span><div class="ln-r pas" data-pas data-etq="00.42 → Llaman a los bomberos"><b>Llaman a los bomberos</b><span>que llegan a las 00.59</span></div></li><li class="ln-i c-vermell"><span class="ln-q">Hacia las 10</span><span class="ln-dot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/><path d="M4 12h4l1.5-3 2 6 1.5-3h7"/></svg></span></span><div class="ln-r pas" data-pas data-etq="Hacia las 10 → Fuego apagado"><b>Fuego apagado</b><span>el edificio, destruido; <b>heridos, ninguno</b></span></div></li></ol></div><div class="idea pas" data-pas data-etq="Las máquinas, perdidas; las personas, a salvo: Los detectores avisaron, había un procedimiento y los tres sabían qué les tocaba. Alguien lo había pensado antes."><b>Las máquinas, perdidas; las personas, a salvo</b><span>Los detectores avisaron, había un procedimiento y los tres sabían qué les tocaba. Alguien lo había pensado antes.</span></div><p class="nota">Horas del informe oficial francés (BEA-RI, 2022). La noticia da otras: las que dijo la empresa aquel mismo día.</p><div class="on"><a class="font" href="https://www.eldiario.es/tecnologia/incendio-destruye-parte-centro-datos-ovh-estrasburgo-importantes-europa_1_7293797.html" target="_blank" rel="noopener">Leer la noticia (elDiario.es) ↗</a></div></div></div></section>
+<section class="d to-paper t-idea" id="d5" data-sec="2 · La emergencia" data-tema="4.1.1 · Medidas · &lt;b&gt;Libro, pág. 82&lt;/b&gt;"><span class="cinta">★ Entra en el examen</span><div class="cap"><span class="sec">2 · La emergencia</span><span>4.1.1 · Medidas · <b>Libro, pág. 82</b></span></div><div class="cos"><div class="txt"><p class="kicker"><a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u4-tablas/index.html#t-4-1" target="_blank" rel="noopener">Tabla 4.1</a> · es un deber de la empresa, no de los bomberos</p><h2>Lo que tiene que prever la empresa</h2><div class="tapes" style="--cols:4"><div class="tapa" data-pas data-etq="Analizar → Tamaño, actividad y gente de fuera" tabindex="0"><span class="n">1</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><span class="t">Analizar</span><span class="q">¿Según qué?</span><span class="r">Tamaño, actividad y gente de fuera</span><span class="x">no es lo mismo una oficina de diez que un centro de datos o una tienda llena</span></div><div class="tapa" data-pas data-etq="Organizar → Primeros auxilios, incendios y evacuación" tabindex="0"><span class="n">2</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg></span><span class="t">Organizar</span><span class="q">¿Qué tres medidas?</span><span class="r">Primeros auxilios, incendios y evacuación</span><span class="x">pensadas antes y por escrito</span></div><div class="tapa" data-pas data-etq="Designar → Personas formadas y suficientes, con material" tabindex="0"><span class="n">3</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M5 21v-3a7 7 0 0114 0v3"/></svg></span><span class="t">Designar</span><span class="q">¿A quién?</span><span class="r">Personas formadas y suficientes, con material</span><span class="x">y comprobar de vez en cuando que todo funciona</span></div><div class="tapa" data-pas data-etq="Coordinar → 112, bomberos, ambulancias" tabindex="0"><span class="n">4</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v5M12 17.5v.5"/></svg></span><span class="t">Coordinar</span><span class="q">¿Con quién de fuera?</span><span class="r">112, bomberos, ambulancias</span><span class="x">para que la ayuda llegue rápido</span></div></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u4-tablas/index.html#t-4-1" target="_blank" rel="noopener">Libro · pág. 82 · tabla 4.1 ↗</a><span class="xip llei">LPRL · art. 20</span></div></div></div></section>
+<section class="d to-paper t-idea" id="d6" data-sec="2 · La emergencia" data-tema="4.1.2 · Planes · &lt;b&gt;Libro, pág. 83&lt;/b&gt;"><span class="cinta">★ Entra en el examen</span><div class="cap"><span class="sec">2 · La emergencia</span><span>4.1.2 · Planes · <b>Libro, pág. 83</b></span></div><div class="cos"><div class="txt"><p class="kicker"><a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u4-tablas/index.html#t-4-3" target="_blank" rel="noopener">Tabla 4.3</a> · ¿hasta dónde llega y quién lo controla?</p><h2>¿Qué gravedad tiene?</h2><div class="lnw"><ol class="ln" style="--n:3"><li class="ln-i c-verd"><span class="ln-q">Un sitio, un momento</span><span class="ln-dot"><i>1</i></span><div class="ln-r pas" data-pas data-etq="Un sitio, un momento → Conato"><b>Conato</b><span>arde una papelera: se apaga allí mismo, con un extintor</span></div></li><li class="ln-i c-groc"><span class="ln-q">Una zona</span><span class="ln-dot"><i>2</i></span><div class="ln-r pas" data-pas data-etq="Una zona → Emergencia parcial"><b>Emergencia parcial</b><span>arde una sala: la controlan los equipos de la empresa; quizá se desaloja esa zona</span></div></li><li class="ln-i c-vermell"><span class="ln-q">Todo el centro</span><span class="ln-dot"><i>3</i></span><div class="ln-r pas" data-pas data-etq="Todo el centro → Emergencia general"><b>Emergencia general</b><span>hacen falta todos los equipos y la ayuda de fuera; se evacua el centro</span></div></li></ol></div><div class="idea pas" data-pas data-etq="¿Y Estrasburgo?: General: hubo que vaciar el edificio y llamar a los bomberos."><b>¿Y Estrasburgo?</b><span>General: hubo que vaciar el edificio y llamar a los bomberos.</span></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u4-tablas/index.html#t-4-3" target="_blank" rel="noopener">Libro · pág. 83 · tabla 4.3 ↗</a></div></div></div></section>
+<section class="d to-paper t-idea" id="d7" data-sec="3 · Papeles" data-tema="4.1.2 · Planes · &lt;b&gt;Libro, pág. 84&lt;/b&gt;"><span class="cinta">★ Entra en el examen</span><div class="cap"><span class="sec">3 · Papeles</span><span>4.1.2 · Planes · <b>Libro, pág. 84</b></span></div><div class="cos"><div class="txt"><p class="kicker"><a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u4-tablas/index.html#t-4-5" target="_blank" rel="noopener">Tabla 4.5</a> · en el plan, cada uno sabe qué le toca</p><h2>Quién hace qué en una emergencia</h2><div class="roda" data-viu="roda" style="--n:6"><svg class="roda-l" aria-hidden="true"></svg><div class="roda-e"><div class="tapa roda-s" data-pas data-etq="Jefe de emergencia → Decide evacuar y pide ayuda fuera" tabindex="0"><span class="n">1</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M5 21v-3a7 7 0 0114 0v3"/></svg></span><span class="t">Jefe de emergencia</span><span class="q">¿Quién manda?</span><span class="r">Decide evacuar y pide ayuda fuera</span><span class="x">la máxima autoridad en el centro durante la emergencia</span></div><div class="tapa roda-s" data-pas data-etq="Jefe de intervención → Dirige a los equipos donde está el problema" tabindex="0"><span class="n">2</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 00-5 5L4 17l3 3 5.500-5.5a4 4 0 005-5L15 12l-3-3z"/></svg></span><span class="t">Jefe de intervención</span><span class="q">¿Quién dirige en el sitio?</span><span class="r">Dirige a los equipos donde está el problema</span><span class="x">depende del jefe de emergencia</span></div><div class="tapa roda-s" data-pas data-etq="Primera intervención → Intenta controlarlo con extintores" tabindex="0"><span class="n">3</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="t">Primera intervención</span><span class="q">¿Quién llega primero?</span><span class="r">Intenta controlarlo con extintores</span><span class="x">en su zona, enseguida</span></div></div><div class="roda-c"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v5M12 17.5v.5"/></svg></span><b>La emergencia</b><span>cada uno, su papel</span></div><div class="roda-d"><div class="tapa roda-s" data-pas data-etq="Segunda intervención → Entra cuando la primera no basta" tabindex="0"><span class="n">4</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="t">Segunda intervención</span><span class="q">¿Y si no puede?</span><span class="r">Entra cuando la primera no basta</span><span class="x">y apoya a los bomberos</span></div><div class="tapa roda-s" data-pas data-etq="Alarma y evacuación → Da la alarma y dirige la salida" tabindex="0"><span class="n">5</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9a5 5 0 0110 0c0 3-3 4-3 7a3 3 0 01-6 0"/><path d="M10 10a2 2 0 014 0c0 1.5-1.5 2-1.5 3.5"/></svg></span><span class="t">Alarma y evacuación</span><span class="q">¿Quién saca a la gente?</span><span class="r">Da la alarma y dirige la salida</span><span class="x">y cuenta en el punto de reunión que no falte nadie</span></div><div class="tapa roda-s" data-pas data-etq="Primeros auxilios → Los atiende hasta que llega la ambulancia" tabindex="0"><span class="n">6</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/><path d="M4 12h4l1.5-3 2 6 1.5-3h7"/></svg></span><span class="t">Primeros auxilios</span><span class="q">¿Y los heridos?</span><span class="r">Los atiende hasta que llega la ambulancia</span><span class="x">es lo de después del patio</span></div></div></div><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u4-tablas/index.html#t-4-5" target="_blank" rel="noopener">Libro · pág. 84 · tabla 4.5 ↗</a></div></div></div></section>
+<section class="d to-groc t-feina" id="d8" data-sec="3 · Papeles" data-tema="4.1.2 · Planes · &lt;b&gt;Libro, pág. 84&lt;/b&gt;" data-min="6"><div class="cap"><span class="sec">3 · Papeles</span><span>4.1.2 · Planes · <b>Libro, pág. 84</b></span></div><div class="cos"><div class="txt"><p class="kicker">Cada uno solo · seis minutos · con la <a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u4-tablas/index.html#t-4-5" target="_blank" rel="noopener">tabla 4.5</a></p><h2>Humo en la sala de servidores</h2><p class="lead cas">Una empresa de software de 120 personas, en tres plantas. Un lunes sale humo de un SAI (la batería que mantiene encendidos los servidores) en el cuarto de los ordenadores. <small>(Caso inventado)</small></p><div class="feina-g"><ol class="passos"><li>¿Quién llega primero con el extintor?</li><li>El fuego no se apaga: ¿quién entra después, y con quién?</li><li>¿Quién decide evacuar el edificio y pide ayuda fuera?</li><li>¿Quién comprueba en la calle que no falta nadie?</li><li>Un técnico se ha quemado la mano: ¿quién lo atiende?</li></ol><div class="crono" title="Clic o tecla T: empieza la cuenta atrás"><div><b>6:00</b><span>minutos</span></div></div></div><p class="nota">En la libreta o en el móvil: el número y el papel. Hoy no cuenta: lo que falte sale en la corrección.</p><div class="on"><span class="dl">Dónde lo estudias</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u4-tablas/index.html#t-4-5" target="_blank" rel="noopener">Libro · pág. 84 · tabla 4.5 ↗</a></div></div></div></section>
+<section class="d to-paper t-idea" id="d9" data-sec="4 · Evacuar" data-tema="4.1.3 · Evacuación · &lt;b&gt;Libro, pág. 85&lt;/b&gt;"><span class="cinta">★ Entra en el examen</span><div class="cap"><span class="sec">4 · Evacuar</span><span>4.1.3 · Evacuación · <b>Libro, pág. 85</b></span></div><div class="cos"><div class="txt"><p class="kicker"><a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u4-tablas/index.html#f-4-2" target="_blank" rel="noopener">Figuras 4.2</a> y <a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u4-tablas/index.html#f-4-3" target="_blank" rel="noopener">4.3</a> · cómo se sale y cómo son las puertas</p><h2>Evacuar: salir rápido y en orden</h2><ol class="passos"><li class="pas" data-pas data-etq="Cuando lo ordenan, y sigues al equipo de evacuación"><b>Cuando lo ordenan, y sigues al equipo de evacuación</b><span>sin recoger nada y sin volver a entrar</span></li><li class="pas" data-pas data-etq="Con calma, sin correr ni empujar"><b>Con calma, sin correr ni empujar</b><span>por la escalera: el ascensor, nunca</span></li><li class="pas" data-pas data-etq="Sin abrir ventanas; con humo, agachado"><b>Sin abrir ventanas; con humo, agachado</b><span>el aire aviva el fuego; abajo queda el aire más limpio</span></li><li class="pas" data-pas data-etq="Hasta el punto de reunión"><b>Hasta el punto de reunión</b><span>y avisas si falta alguien</span></li></ol><div class="dues"><div><h3>Las puertas de emergencia</h3><ul class="llista"><li>Se abren hacia fuera, sin llave</li><li>Nunca correderas ni giratorias</li><li>Señalizadas y con luz de emergencia</li><li>El camino, sin cajas ni obstáculos</li></ul></div></div><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · pág. 85 · figuras 4.2 y 4.3</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u4-tablas/index.html#f-4-2" target="_blank" rel="noopener">figura 4.2 ↗</a><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u4-tablas/index.html#f-4-3" target="_blank" rel="noopener">figura 4.3 ↗</a><span class="xip llei">RD 486/1997 · anexo I.A.10</span></div></div></div></section>
+<section class="d to-groc t-feina" id="d10" data-sec="4 · Evacuar" data-tema="4.1.3 · Evacuación · &lt;b&gt;Libro, pág. 85&lt;/b&gt;" data-min="6"><div class="cap"><span class="sec">4 · Evacuar</span><span>4.1.3 · Evacuación · <b>Libro, pág. 85</b></span></div><div class="cos"><div class="txt"><p class="kicker">Cada uno solo · seis minutos · con la página 85</p><h2>Este plano tiene cinco fallos</h2><p class="lead cas">La primera planta de un estudio de videojuegos. Si hoy hay fuego, la gente no sale. <small>(Caso inventado)</small></p><div class="feina-g"><ol class="passos"><li>Busca los <b>cinco fallos</b> del plano.</li><li>De cada uno: <b>qué regla incumple</b>.</li><li>Y <b>cómo lo arreglas</b>.</li></ol><div class="crono" title="Clic o tecla T: empieza la cuenta atrás"><div><b>6:00</b><span>minutos</span></div></div></div><p class="nota">Las tres salidas están bien señalizadas: ahí no hay fallo. Hoy no cuenta.</p><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · pág. 85 · figuras 4.2 y 4.3</span><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u4-tablas/index.html#f-4-2" target="_blank" rel="noopener">figura 4.2 ↗</a><a class="xip" href="https://joanmiquel89.github.io/aula/ipo1/u4-tablas/index.html#f-4-3" target="_blank" rel="noopener">figura 4.3 ↗</a></div></div><figure class="visual ample"><svg class="plano" viewBox="0 0 780 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plano de la primera planta de un estudio de videojuegos: tres salidas de emergencia, un pasillo con cajas, un ascensor, un extintor, una luz de emergencia y el punto de reunión en la calle" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif">
+<rect width="780" height="560" rx="18" fill="#fffdf8"/>
+
+<rect x="70" y="70" width="640" height="360" fill="#f3ecdf"/>
+<rect x="70" y="205" width="640" height="100" fill="#dfe8fb"/>
+<g font-size="22" font-weight="700" fill="#5b6475" text-anchor="middle">
+<text x="165" y="130">Programación</text><text x="390" y="130">Servidores</text><text x="608" y="130">Sonido</text>
+<text x="165" y="390">Arte</text><text x="600" y="375">Comedor</text></g>
+
+<g stroke="#121925" stroke-width="8" stroke-linecap="square" fill="none">
+<path d="M70 205V70H710V205M70 305V430H540M660 430H710V305"/>
+<path d="M70 205H130M200 205H355M425 205H575M645 205H710M260 70V205M505 70V205"/>
+<path d="M70 305H130M200 305H260V430M260 305H326M404 305H470V430M470 305H560M640 305H710"/></g>
+
+<rect x="322" y="305" width="86" height="78" fill="#fff" stroke="#121925" stroke-width="5"/>
+<path d="M365 305V383" stroke="#121925" stroke-width="4"/><path d="M343 334l12 16h-24zM387 358l-12-16h24z" fill="#121925"/>
+<text x="365" y="411" font-size="21" font-weight="700" text-anchor="middle" fill="#5b6475">Ascensor</text>
+
+<rect x="293" y="222" width="144" height="38" rx="6" fill="#0b8f4d"/><text x="365" y="249" font-size="23" font-weight="800" fill="#fff" text-anchor="middle">SALIDA ↓</text>
+<path d="M365 264v18" stroke="#0b8f4d" stroke-width="8"/><path d="M365 300l-14-18h28z" fill="#0b8f4d"/>
+
+<path d="M70 222V288" stroke="#0b8f4d" stroke-width="8"/>
+<path d="M70 222H136" stroke="#121925" stroke-width="7"/><path d="M136 222A66 66 0 0 1 70 288" fill="none" stroke="#121925" stroke-width="3" stroke-dasharray="7 6"/>
+
+<path d="M710 218V292" stroke="#0b8f4d" stroke-width="8"/>
+<path d="M727 214V272" stroke="#121925" stroke-width="9"/><path d="M748 226v48M748 218l-8 13h16zM748 282l-8-13h16z" stroke="#121925" stroke-width="4" fill="#121925"/>
+
+<path d="M545 430H655" stroke="#0b8f4d" stroke-width="10"/>
+
+<g font-size="20" font-weight="800" fill="#0b6b3a"><text x="12" y="52">Salida 1 · escalera</text><text x="768" y="52" text-anchor="end">Salida 2 · escalera</text><text x="600" y="463" text-anchor="middle">Salida 3 · escalera de fuera</text></g>
+<path d="M40 60V240" stroke="#0b6b3a" stroke-width="3" stroke-dasharray="3 6"/><path d="M62 255H24M36 245l-13 10 13 10" stroke="#0b6b3a" stroke-width="5" fill="none"/>
+<path d="M764 62V200" stroke="#0b6b3a" stroke-width="3" stroke-dasharray="3 6"/>
+<g><rect x="494" y="474" width="212" height="32" rx="6" fill="#fff" stroke="#b3261e" stroke-width="3"/><text x="600" y="497" font-size="18.5" font-weight="700" fill="#b3261e" text-anchor="middle">La llave, en recepción</text></g>
+
+<g stroke="#6b4423" stroke-width="3" fill="#d39a5b"><rect x="478" y="212" width="44" height="40"/><rect x="524" y="208" width="40" height="44"/><rect x="482" y="254" width="40" height="46"/><rect x="524" y="254" width="44" height="46"/>
+<path d="M478 232h44M524 230h40M482 277h40M524 277h44" fill="none"/></g>
+
+<g><rect x="222" y="266" width="18" height="33" rx="7" fill="#e0392b"/><path d="M226 266v-8h14" stroke="#121925" stroke-width="4" fill="none"/></g>
+<g><rect x="208" y="214" width="46" height="18" rx="5" fill="#ffc21a" stroke="#121925" stroke-width="3"/><path d="M214 238l-4 9M231 239v10M248 238l4 9" stroke="#e0a100" stroke-width="4"/></g>
+
+<g><rect x="20" y="452" width="58" height="58" rx="8" fill="#0b8f4d"/><path d="M49 461v40M29 481h40" stroke="#fff" stroke-width="5"/><circle cx="49" cy="481" r="9" fill="#fff"/><text x="90" y="476" font-size="20" font-weight="800" fill="#0b6b3a">Punto de reunión</text><text x="90" y="500" font-size="18" fill="#0b6b3a">en la calle</text></g>
+<g font-size="17.5" fill="#3a4254"><rect x="300" y="482" width="13" height="24" rx="5" fill="#e0392b"/><text x="321" y="501">extintor</text>
+<rect x="22" y="530" width="30" height="13" rx="3" fill="#ffc21a" stroke="#121925" stroke-width="2.5"/><text x="60" y="543">luz de emergencia</text>
+<path d="M232 526v22" stroke="#0b8f4d" stroke-width="6"/><path d="M232 526h23" stroke="#121925" stroke-width="5"/><path d="M255 526a23 23 0 0 1-23 23" fill="none" stroke="#121925" stroke-width="2.5" stroke-dasharray="4 3"/><text x="266" y="543">hacia dónde se abre la puerta</text>
+<path d="M540 528v20" stroke="#121925" stroke-width="6"/><path d="M552 532v12M552 525l-6 9h12zM552 551l-6-9h12z" stroke="#121925" stroke-width="2" fill="#121925"/><text x="566" y="543">puerta corredera</text></g>
+
+</svg></figure></div></section>
+<section class="d to-paper t-idea" id="d11" data-sec="5 · Ensayar" data-tema="4.1.3 · Evacuación · &lt;b&gt;Libro, pág. 85&lt;/b&gt;"><span class="cinta">★ Entra en el examen</span><div class="cap"><span class="sec">5 · Ensayar</span><span>4.1.3 · Evacuación · <b>Libro, pág. 85</b></span></div><div class="cos"><div class="txt"><p class="kicker">Un caso real · la cultura preventiva</p><h2>Se reían de él por los simulacros</h2><p class="lead">Rick Rescorla dirigía la seguridad de Morgan Stanley, un banco que ocupaba 22 plantas de una de las Torres Gemelas. Hacía <b>ensayar la evacuación</b> al menos dos veces al año. El <b>11-S de 2001</b>, cuando un avión chocó contra la otra torre, no hizo caso a la orden de quedarse: sacó a su gente por la escalera.</p><div class="xifres"><div class="xifra pas" data-pas data-etq="2.687 · personas salieron antes del derrumbe (según el Ejército de EE. UU.)"><b>2.687<i></i></b><span>personas salieron antes del derrumbe (según el Ejército de EE. UU.)</span></div><div class="xifra pas" data-pas data-etq="13 · no salieron: él, que volvió a subir a buscar a los que faltaban, y doce empleados más"><b>13<i></i></b><span>no salieron: él, que volvió a subir a buscar a los que faltaban, y doce empleados más</span></div></div><div class="idea pas" data-pas data-etq="Cultura preventiva: que la prevención sea cosa de todos y de cada día, también cuando nadie lo pide: se conoce el plan, se ensaya y se avisa. Donde hay plan de autoprotección, simulacro al menos una vez al año."><b>Cultura preventiva</b><span>que la prevención sea cosa de todos y de cada día, también cuando nadie lo pide: se conoce el plan, se ensaya y se avisa. Donde hay plan de autoprotección, simulacro al menos una vez al año.</span></div><div class="on"><span class="xip llei">Directriz Básica de autoprotección (2026) · 2.5.2</span><a class="font" href="https://tn.com.ar/internacional/2026/09/11/la-historia-del-exmilitar-britanico-que-predijo-el-11-s-y-salvo-a-mas-de-2600-personas-de-la-torre-sur/" target="_blank" rel="noopener">Leer la historia (TN) ↗</a></div><div class="llegeix"><b>Para leer, no entra en el examen</b> (libro, págs. 83-84):
+<ul><li><b>Los planes</b> (<a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u4-tablas/index.html#t-4-2" target="_blank" rel="noopener">tabla 4.2</a>): el de la empresa, el de autoprotección (centros con riesgo o con mucho público) y el exterior, de protección civil.</li>
+<li><b>Las causas</b> (<a class="taula" href="https://joanmiquel89.github.io/aula/ipo1/u4-tablas/index.html#t-4-4" target="_blank" rel="noopener">tabla 4.4</a>): la propia actividad, el entorno tecnológico (la fábrica de al lado), el natural (una inundación) y el social (un sabotaje).</li>
+<li><b>Ha cambiado la norma:</b> el libro cita la Norma Básica de Autoprotección de 2007; desde octubre de 2026 la sustituye la Directriz Básica de autoprotección (BOE del 10-10-2026).</li></ul></div></div></div></section>
+<section class="d to-vermell t-tanca" id="d12" data-sec="Salida"><div class="cap"><span class="sec">Salida</span></div><div class="cos"><div class="txt"><p class="kicker">Para salir</p><h2>Después del patio: si alguien se hace daño</h2><p class="lead">Esta hora, qué prepara la empresa y cómo se sale. A las 18.15: qué haces tú si alguien se hace daño delante de ti (págs. 86-87).</p><div class="progres"><p class="pc">Unidad 4 · lo que llevamos del temario</p><div class="pb"><i style="width:30%"></i></div><p class="pt"><b>30 %</b> · Falta: qué hacer ante un accidente, la RCP, las hemorragias, las quemaduras, el botiquín y las fracturas. Al 100 %, el examen de la unidad.</p></div></div></div></section>
+<section class="d to-paper t-idea" id="d13" data-sec="➕ Sesión 2" data-tema="4.2 · Primeros auxilios · &lt;b&gt;Libro, pág. 86&lt;/b&gt;" data-extra><span class="cinta">➕ Si sobra tiempo · el comienzo de la sesión 2</span><div class="cap"><span class="sec">➕ Sesión 2</span><span>4.2 · Primeros auxilios · <b>Libro, pág. 86</b></span></div><div class="cos"><div class="txt"><p class="kicker">De qué hablamos</p><h2>¿Qué son los primeros auxilios?</h2><p class="lead">La ayuda que se da <b>enseguida</b> a quien ha tenido un accidente o se ha puesto enfermo, <b>hasta que llega el personal sanitario</b>. No curan: evitan que empeore y le mantienen con vida.</p><div class="fitxes"><div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M5 21v-3a7 7 0 0114 0v3"/></svg></span><b>¿Quién?</b><span>Cualquiera que esté allí. En la empresa, además, el equipo de primeros auxilios.</span></div><div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg></span><b>¿En qué orden?</b><span>Siempre tres pasos, y siempre en el mismo orden. ¿Cuál va primero? Es la pantalla siguiente.</span></div></div><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · pág. 86 · 4.2</span></div></div></div></section>
+<section class="d to-nit t-vot" id="d14" data-sec="➕ Sesión 2" data-tema="4.2.1 · Ante un accidente · &lt;b&gt;Libro, pág. 86&lt;/b&gt;" data-extra><span class="cinta">➕ Si sobra tiempo · el comienzo de la sesión 2</span><div class="cap"><span class="sec">➕ Sesión 2</span><span>4.2.1 · Ante un accidente · <b>Libro, pág. 86</b></span></div><div class="cos"><div class="txt"><p class="kicker">A la de tres, con los dedos</p><h2>Lo primero</h2><p class="lead cas">Vas en coche a las prácticas y ves un coche volcado en la cuneta, con una persona dentro. <b>¿Qué haces primero?</b> <small>(Caso inventado)</small></p><div class="ops"><button type="button" class="op"><i>A</i><span>Corres a sacarla del coche</span><small>Te saltas proteger: puede venir otro coche, contigo allí en medio</small></button><button type="button" class="op"><i>B</i><span>Llamas al 112 mientras sigues conduciendo</span><small>Avisar va después de proteger, y conduciendo no proteges a nadie</small></button><button type="button" class="op ok"><i>C</i><span>Paras en un sitio seguro y enciendes la baliza V-16</span><small>Proteger, con el chaleco puesto: que no haya un segundo accidente</small></button><button type="button" class="op"><i>D</i><span>Le llevas agua y esperas a que llegue alguien</span><small>Así no proteges ni avisas: nadie sabe que estáis allí</small></button></div><div class="sol" data-pas data-etq="Respuesta: C · Paras en un sitio seguro y enciendes la baliza V-16"></div><div class="on"><span class="dl">Dónde lo estudias</span><span class="xip">Libro · pág. 86 · 4.2.1</span></div></div></div></section>
+</main>
+<script>
+/* ESCENA · el motor de la presentació (15-11-2026). Sense dependències: un sol fitxer HTML funciona sol, també obert des del disc.
+   Modes: escena (projectar) · lectura (mòbil, casa, imprimir) · #guio (el guió al mòbil del docent) · #presentador (segona finestra).
+   Tecles: → espai AvPàg = destapa el següent o avança · ← RePàg = torna a tapar o recula · ↓ ↑ = pantalla sencera ·
+   1-9 / A-D = toca aquella peça o opció · T = compte enrere · N = finestra del docent · P = projectar · L = llegir · R = torna a tapar · F = pantalla completa */
+(function(){
+'use strict';
+var $=function(s,e){return (e||document).querySelector(s)};
+var $$=function(s,e){return Array.prototype.slice.call((e||document).querySelectorAll(s))};
+var D=$$('main > section.d'), i=0, pres=null, crom=null;
+var T={queda:0,run:false,int:null},calma=false;
+var h=location.hash;
+var mode=h==='#presentador'?'pres':(h==='#guio'?'guio':(window.innerWidth>=900?'escena':'lectura'));
+var TITOL=document.title;
+/* obert des del disc (file://), YouTube no deixa incrustar el vídeo (error 153): al seu lloc, un botó gran que l'obre en una pestanya */
+if(location.protocol==='file:')$$('.yt iframe').forEach(function(f){
+  var m=/embed\/([^?]+)/.exec(f.getAttribute('src')||''),a=document.createElement('a');
+  a.className='yt-fora';a.target='_blank';a.rel='noopener';a.href='https://www.youtube.com/watch?v='+(m?m[1]:'');
+  a.innerHTML='<i>▶</i><b>Ver el vídeo en YouTube</b><span>Se abre en otra pestaña: desde un archivo del ordenador, YouTube no deja verlo aquí.</span>';
+  f.replaceWith(a);
+});
+
+function passos(d){return $$('[data-pas]',d)}
+/* ⓘ la finestra de context (14-12): s'obre des de la seva tapa o el seu botó, com si hi entrassis */
+function obreIns(x,on){var era=x.classList.contains('obert');x.classList.toggle('obert',!!on);if(!on||era)return;
+  var c=$('.ins-c',x),s=x.previousElementSibling;if(s&&!s.classList.contains('tapa'))s=$('.ins-b',s)||s;
+  if(!c||!s)return;c.style.animation='none';var cr=c.getBoundingClientRect(),sr=s.getBoundingClientRect();
+  c.style.transformOrigin=(sr.left+sr.width/2-cr.left)+'px '+(sr.top+sr.height/2-cr.top)+'px';void c.offsetWidth;c.style.animation=''}
+function titol(d){var t=$('h2',d);return t?t.textContent.trim():''}
+function minuts(n){for(var k=n;k>=0;k--){var m=D[k].getAttribute('data-min');if(m)return +m;if(D[k].getAttribute('data-sec')!==D[n].getAttribute('data-sec'))break}return 0}
+function mmss(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function hora(){var n=new Date();return ('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2)}
+
+/* ───── destapar ───── */
+function sync(d){
+  d.classList.toggle('resolt',!!$('.sol.vist',d));
+  d.classList.toggle('tot',!!$('[data-tot].vist',d));
+  if(mode==='lectura'&&d.classList.contains('resolt'))passos(d).forEach(function(p){p.classList.add('vist')});
+  if(mode==='escena'){var ult=null;passos(d).forEach(function(p){if(p.classList.contains('vist'))ult=p});$$('.ins',d).forEach(function(x){obreIns(x,x===ult)})}
+  vida(d);pinta();envia();
+}
+
+/* ───── dibuixos que es toquen (29-11-2026): escala, matriu, balança, roda ───── */
+var VIU={};
+function vida(d){$$('[data-viu]',d).forEach(function(c){var f=VIU[c.getAttribute('data-viu')];if(f)try{f(c)}catch(e){if(window.console)console.error(e)}})}
+function persones(n,cl){var s='',k;for(k=0;k<Math.min(n,12);k++)s+='<i class="pf '+cl+'"><svg viewBox="0 0 24 32"><circle cx="12" cy="7" r="5.5"/><path d="M2 31v-7a10 10 0 0120 0v7z"/></svg></i>';return s+(n>12?'<span class="pf-mes">× '+n+'</span>':'')}
+VIU.escala=function(c){
+  var S=c._s;
+  if(!S){
+    S=c._s=JSON.parse($('script',c).textContent);S.v=S.val;S.cond=S.cond0;S.toc=false;S.ult=null;
+    var inp=$('.esc-in',c),K=S.nusos,n=K.length-1;
+    S.dePos=function(p){if(S.lineal)return Math.round(K[0]+p/1000*(K[n]-K[0]));var x=p/1000*n,s=Math.min(Math.floor(x),n-1);return Math.round(K[s]+(x-s)*(K[s+1]-K[s]))};
+    S.aPos=function(v){if(S.lineal)return (v-K[0])/(K[n]-K[0])*1000;for(var s=0;s<n;s++)if(v<=K[s+1])return (s+(v-K[s])/((K[s+1]-K[s])||1))/n*1000;return 1000};
+    inp.value=S.aPos(S.v);
+    inp.addEventListener('input',function(){S.v=S.dePos(+inp.value);S.toc=true;pintaEsc(c)});
+    inp.addEventListener('change',function(){inp.blur()});
+    var b=$('.esc-cond',c);if(b)b.addEventListener('click',function(e){e.stopPropagation();S.cond=!S.cond;S.toc=true;pintaEsc(c);b.blur()});
+    $$('.esc-p',c).forEach(function(p){p.addEventListener('click',function(e){if(!p.classList.contains('vist'))return;e.stopPropagation();posa(p)})});
+  }
+  function posa(p){S.v=+p.getAttribute('data-v');var pc=p.getAttribute('data-cond');if(pc!==null)S.cond=pc==='1';S.toc=true;$('.esc-in',c).value=S.aPos(S.v);$$('.esc-p',c).forEach(function(x){x.classList.toggle('triat',x===p)})}
+  var vs=$$('.esc-p.vist',c),ult=vs[vs.length-1]||null;
+  if(mode==='lectura')ult=null;
+  if(ult&&ult!==S.ult)posa(ult);
+  else if(!ult&&S.ult){S.v=S.val;S.cond=S.cond0;S.toc=false;$('.esc-in',c).value=S.aPos(S.v);$$('.esc-p',c).forEach(function(x){x.classList.remove('triat')})}
+  S.ult=ult;pintaEsc(c);
+};
+function pintaEsc(c){
+  var S=c._s,v=S.v,t=null;
+  S.trams.forEach(function(x){if(!t&&v<=x.fins&&(x.cond===undefined||x.cond===S.cond))t=x});
+  $('.esc-v',c).textContent=v;$('.esc-u',c).textContent=v===1?S.u1:S.u;
+  var b=$('.esc-cond',c);if(b){b.setAttribute('aria-pressed',S.cond?'true':'false');b.classList.toggle('on',S.cond)}
+  c.classList.toggle('obert',!c.classList.contains('tapat')||S.toc||mode==='lectura');
+  var r=$('.esc-r',c);$('b',r).innerHTML=t?(t.r||''):'';$('span',r).innerHTML=t?(t.x||''):'';
+  $$('.porta',c).forEach(function(p,k){var e=t&&t.estat?String(t.estat[k]||''):'',cl=e.split(':')[0],et=e.indexOf(':')>=0?e.slice(e.indexOf(':')+1):(S.et[cl]||'');
+    p.className='porta'+(cl?' e-'+cl:'');$('em',p).textContent=et});
+  var f=$('.figs',c),fh=t&&t.figures?t.figures.map(function(g){return '<div class="fg"><span class="fg-t">'+g.t+'</span><span class="fg-p">'+(g.n?persones(g.n,'c-'+(g.c||'groc')):'<span class="pf-cap">—</span>')+'</span></div>'}).join(''):'';
+  if(f._h!==fh){f._h=fh;f.innerHTML=fh}
+}
+VIU.matriu=function(c){
+  if(!c._ini){c._ini=1;$$('.mx-cel',c).forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var f=+b.getAttribute('data-f'),k=+b.getAttribute('data-c');c._tria=(c._tria&&c._tria.f===f&&c._tria.c===k)?null:{f:f,c:k};b.classList.add('obert');VIU.matriu(c)})})}
+  $$('.mx-nv',c).forEach(function(l){var on=l.classList.contains('vist');$$('.mx-cel[data-nv="'+l.getAttribute('data-nv')+'"]',c).forEach(function(b){b.classList.toggle('vist',on||b.classList.contains('obert'))})});
+  var f=-1,k=-1,cel=false;
+  $$('.mx-pas.vist',c).forEach(function(p){var pf=p.getAttribute('data-f'),pc=p.getAttribute('data-c');if(pf!==null)f=+pf;if(pc!==null)k=+pc;cel=pf!==null&&pc!==null});
+  if(c._tria){f=c._tria.f;k=c._tria.c;cel=true}
+  c.classList.toggle('amb-creu',f>=0||k>=0);
+  $$('.mx-h.fila',c).forEach(function(h){h.classList.toggle('on',+h.getAttribute('data-f')===f)});
+  $$('.mx-h.col',c).forEach(function(h){h.classList.toggle('on',+h.getAttribute('data-c')===k)});
+  $$('.mx-cel',c).forEach(function(b){var bf=+b.getAttribute('data-f'),bc=+b.getAttribute('data-c');
+    b.classList.toggle('en-fila',bf===f);b.classList.toggle('en-col',bc===k);b.classList.toggle('creu',cel&&bf===f&&bc===k);if(cel&&bf===f&&bc===k)b.classList.add('vist')});
+  var o=$('.mx-out',c);if(!o)return;
+  if(cel){var b=$('.mx-cel[data-f="'+f+'"][data-c="'+k+'"]',c),hc=$('.mx-h.col[data-c="'+k+'"]',c),hf=$('.mx-h.fila[data-f="'+f+'"]',c),a=c.classList.contains('amb-accio')?b.getAttribute('data-a'):'';
+    o.innerHTML='<span>'+hc.getAttribute('data-t')+'</span><i>×</i><span>'+hf.getAttribute('data-t')+'</span><i>=</i><b class="'+b.className.replace(/mx-cel|vist|en-fila|en-col|creu|obert/g,'')+'">'+$('b',b).textContent+'</b>'+(a?'<em>'+a+'</em>':'');o.classList.add('on')}
+  else{o.innerHTML='';o.classList.remove('on')}
+};
+VIU.balanca=function(c){
+  var pes=function(costat){return $$('.bal-plat.'+costat+' li',c).filter(function(l){return !l.classList.contains('pas')||l.classList.contains('vist')}).reduce(function(s,l){return s+(+l.getAttribute('data-p')||1)},0)};
+  var mx=+c.getAttribute('data-max')||13,u=+c.getAttribute('data-pes')||4.5,a=Math.max(-mx,Math.min(mx,(pes('bp-d')-pes('bp-e'))*u));
+  c.style.setProperty('--a',a.toFixed(1)+'deg');
+};
+/* roda: les línies van del centre a la vora de cada targeta; es dibuixen quan la pantalla es veu (abans no té mida) */
+VIU.roda=function(c){
+  var sv=$('.roda-l',c),R=c.getBoundingClientRect(),h=$('.roda-c',c).getBoundingClientRect();
+  if(!R.width||!h.width)return;
+  var cx=h.left+h.width/2-R.left,cy=h.top+h.height/2-R.top,out='';
+  $$('.roda-s',c).forEach(function(s){var r=s.getBoundingClientRect(),esq=r.left<h.left,x1=esq?h.left-R.left:h.right-R.left,x2=esq?r.right-R.left:r.left-R.left,y2=r.top+r.height/2-R.top;
+    out+='<line x1="'+x1.toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'"'+(s.classList.contains('vist')?' class="on"':'')+'/>'});
+  sv.setAttribute('viewBox','0 0 '+R.width.toFixed(1)+' '+R.height.toFixed(1));sv.innerHTML=out;
+};
+window.addEventListener('resize',function(){if(D[i])vida(D[i])});
+function destapa(p){
+  if(!p||p.classList.contains('vist'))return;
+  p.classList.add('vist','ara');setTimeout(function(){p.classList.remove('ara')},700);
+  sync(p.closest('.d'));
+}
+function tapa(p){
+  var d=p.closest('.d');p.classList.remove('vist');
+  if(p.classList.contains('sol'))$$('.op.provat',d).forEach(function(o){o.classList.remove('provat')});
+  sync(d);
+}
+function seg(){var p=passos(D[i]).filter(function(e){return !e.classList.contains('vist')})[0];if(p)destapa(p);else ves(i+1)}
+function ant(){var v=passos(D[i]).filter(function(e){return e.classList.contains('vist')});if(v.length)tapa(v[v.length-1]);else ves(i-1)}
+function reinicia(){var d=D[i];$$('.vist,.provat,.obert',d).forEach(function(e){e.classList.remove('vist','provat','obert')});$$('[data-viu]',d).forEach(function(c){c._tria=null;if(c._s){c._s.ult='x'}});sync(d)}
+function totes(d){passos(d).forEach(function(p){if(!p.classList.contains('ins'))p.classList.add('vist')});$$('.it',d).forEach(function(e){e.classList.add('vist')});sync(d)}
+function ves(n){
+  if(n<0||n>=D.length)return;
+  var a=D[i],b=D[n];
+  function fes(){a.classList.remove('actual');i=n;b.classList.add('actual');
+    try{history.replaceState(null,'','#d'+(i+1))}catch(e){}
+    vida(D[i]);pinta();envia()}
+  /* 30-11 · d'una pantalla a un exemple seu (o a l'inrevés): la transició lliga les peces que porten el mateix nom */
+  if(mode==='escena'&&!calma&&document.startViewTransition&&a!==b&&a.hasAttribute('data-ex')&&b.hasAttribute('data-ex'))document.startViewTransition(fes);
+  else fes();
+}
+function toca(el){
+  var d=el.closest('.d');
+  if(el.classList.contains('op')){el.classList.add('provat');if(el.classList.contains('ok'))destapa($('.sol',d));else sync(d)}
+  else if(el.classList.contains('it')){if(el.hasAttribute('data-pas'))destapa(el);else{el.classList.add('vist');sync(d)}
+    if(mode==='lectura'&&!$('.it.mal:not(.vist)',d))destapa($('[data-tot]',d))}
+  else if(el.classList.contains('tapa'))destapa(el);
+}
+
+/* ───── el compte enrere ───── */
+function crono(){
+  if(T.run){clearInterval(T.int);T.run=false}
+  else{if(T.queda<=0)T.queda=(minuts(i)||3)*60;T.run=true;T.int=setInterval(function(){T.queda--;if(T.queda<=0){clearInterval(T.int);T.run=false}pintaTemps();envia()},1000)}
+  pintaTemps();envia();
+}
+function pintaTemps(){
+  var on=T.run||T.queda>0,fi=on&&T.queda<=0&&!T.run;
+  if(crom){var t=$('.temps',crom);t.textContent='⏱ '+mmss(T.queda);t.classList.toggle('on',T.run||T.queda>0);t.classList.toggle('fi',T.queda<=0&&!T.run&&t.classList.contains('on'))}
+  $$('.crono').forEach(function(c){var m=+c.closest('.d').getAttribute('data-min')||3;$('b',c).textContent=(T.run||T.queda>0)?mmss(T.queda):m+':00';c.classList.toggle('fi',fi)});
+}
+
+/* ───── l'hora prevista de cada pantalla (30-11-2026): body[data-horari] = {"secció": "17.04", "secció#k": "…", fi: "…"};
+   les pantalles del mig es reparteixen el temps entre una hora i la següent. Les ➕ (data-extra) no en porten ───── */
+function aMin(s){var m=/^(\d{1,2})[.:](\d\d)$/.exec(String(s||''));return m?+m[1]*60+ +m[2]:null}
+function deMin(x){x=Math.round(x);return Math.floor(x/60)+'.'+('0'+x%60).slice(-2)}
+(function(){
+  var H=null;try{H=JSON.parse(document.body.getAttribute('data-horari')||'null')}catch(e){}
+  if(!H)return;
+  var L=D.filter(function(d){return !d.hasAttribute('data-extra')}),A=[],cnt={};
+  L.forEach(function(d,j){var s=d.getAttribute('data-sec')||'';cnt[s]=(cnt[s]||0)+1;var t=aMin(H[s+'#'+cnt[s]]);if(t==null&&cnt[s]===1)t=aMin(H[s]);if(t!=null)A.push([j,t])});
+  if(aMin(H.fi)!=null)A.push([L.length,aMin(H.fi)]);
+  if(!A.length)return;
+  L.forEach(function(d,j){var a=null,b=null;A.forEach(function(p){if(p[0]<=j)a=p;else if(!b)b=p});
+    d.setAttribute('data-h',deMin(!a?A[0][1]:(!b?a[1]:a[1]+(j-a[0])*(b[1]-a[1])/(b[0]-a[0]))))});
+})();
+function prevista(n){return D[n]&&D[n].getAttribute('data-h')||''}
+function tard(p){var t=aMin(p),n=new Date();return t!=null&&n.getHours()*60+n.getMinutes()-t>=5}
+function pintaPrev(e,n){var p=prevista(n);e.innerHTML=p?'previsto <b>'+p+'</b>':'';e.classList.toggle('tard',!!p&&tard(p));if(e.parentNode)e.parentNode.classList.toggle('amb',!!p)}
+
+/* ───── el marc de l'escena: seccions, tema, punts, hora ───── */
+function fesCrom(){
+  crom=document.createElement('div');crom.id='crom';
+  var secs=[],vist={};
+  D.forEach(function(d,k){var s=d.getAttribute('data-sec');if(s&&!(s in vist)){vist[s]=1;secs.push({s:s,k:k,x:d.hasAttribute('data-extra')})}});
+  crom.innerHTML='<div class="dalt"><span class="nom"></span><span class="secs">'+secs.map(function(o){return '<a data-k="'+o.k+'"'+(o.x?' class="extra"':'')+'><span>'+o.s+'</span></a>'}).join('')+'</span><span class="tema"></span></div>'+
+    '<div class="baix"><span class="punts"></span><span class="queda"></span><span class="esp"></span><span class="temps"></span><span class="rell" title="Hora prevista de esta pantalla · hora real"><span class="prev"></span><span class="hora"></span></span><span class="num"></span><button data-c="ant" title="Atrás (←)">‹</button><button data-c="seg" title="Siguiente (→)">›</button></div>';
+  document.body.appendChild(crom);
+  $('.nom',crom).textContent=document.body.getAttribute('data-nom')||'';
+  crom.addEventListener('click',function(e){var a=e.target.closest('a[data-k]'),b=e.target.closest('button');if(a)ves(+a.getAttribute('data-k'));else if(b)(b.getAttribute('data-c')==='seg'?seg:ant)()});
+  setInterval(function(){$('.hora',crom).textContent=hora();pintaPrev($('.prev',crom),i)},15000);
+}
+function pinta(){
+  if(mode!=='escena'||!crom)return;
+  var d=D[i],ps=passos(d),fets=ps.filter(function(p){return p.classList.contains('vist')}).length;
+  crom.classList.toggle('clar',d.classList.contains('to-nit')||d.classList.contains('to-vermell'));
+  $$('.secs a',crom).forEach(function(a){if(!a.title)a.title=a.textContent;a.classList.toggle('ara',a.title===d.getAttribute('data-sec'));a.firstChild.textContent=a.title});
+  $('.tema',crom).innerHTML=d.getAttribute('data-tema')||'';
+  /* si no hi caben totes, les que no són l'actual es queden amb el número (11-12) */
+  var ss=$('.secs',crom);if(ss.scrollWidth>ss.clientWidth+1)$$('a:not(.ara)',ss).forEach(function(a){a.firstChild.textContent=a.title.split(' · ')[0]});
+  $('.punts',crom).textContent=ps.map(function(p,k){return k<fets?'●':'○'}).join('');
+  $('.queda',crom).textContent=ps.length&&fets<ps.length?(ps.length-fets)+' por destapar':'';
+  $('.num',crom).textContent=(i+1)+' / '+D.length;
+  $('.hora',crom).textContent=hora();pintaPrev($('.prev',crom),i);
+}
+
+/* ───── la finestra del docent ───── */
+function estat(){return {escena:1,i:i,vist:passos(D[i]).map(function(p){return p.classList.contains('vist')?1:0}),queda:T.queda,run:T.run}}
+function envia(){if(pres&&!pres.closed)pres.postMessage(estat(),'*')}
+function obrePres(){pres=window.open(location.href.split('#')[0]+'#presentador','escena-docent','width=980,height=720');setTimeout(envia,800)}
+function guioDe(d){var g=$('.guio',d);return g?g.innerHTML:'<p class="nota">(sin guion)</p>'}
+function llistaPassos(d,vist){
+  var ps=passos(d),seg=false;if(!ps.length)return '';
+  return '<ol class="ps">'+ps.map(function(p,k){var f=vist&&vist[k],c=f?'fet':(!seg?(seg=true,'seg'):'');return '<li class="'+c+'">'+(p.getAttribute('data-etq')||'…')+'</li>'}).join('')+'</ol>';
+}
+function modePres(){
+  var c=document.createElement('div');c.className='pr';document.body.appendChild(c);
+  c.innerHTML='<header><span class="pv"></span><b class="h"></b><span class="t"></span><span class="e"></span><span class="n"></span></header><div class="dos"><section class="ara-d"></section><aside class="despres"></aside></div>'+
+    '<footer><button data-c="ant">←</button><button data-c="seg">Siguiente →</button><span>Esta ventana es solo para ti. Las flechas mueven la pantalla proyectada. T = cuenta atrás.</span></footer>';
+  function cmd(x){if(window.opener)window.opener.postMessage({escena:1,cmd:x},'*')}
+  c.addEventListener('click',function(e){var b=e.target.closest('button');if(b)cmd(b.getAttribute('data-c'))});
+  document.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();cmd('seg')}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();cmd('ant')}else if(k==='t'||k==='T')cmd('crono')});
+  window.addEventListener('message',function(e){
+    var s=e.data;if(!s||!s.escena||s.cmd)return;var d=D[s.i],n=D[s.i+1];
+    $('.ara-d',c).innerHTML='<p class="k">'+(d.getAttribute('data-sec')||'')+'</p><h1>'+titol(d)+'</h1><div class="g">'+guioDe(d)+'</div>'+llistaPassos(d,s.vist);
+    $('.despres',c).innerHTML=n?'<p class="k">Después</p><h2>'+titol(n)+'</h2><div>'+guioDe(n)+'</div>':'<p class="k">Fin</p>';
+    $('.n',c).textContent=(s.i+1)+' / '+D.length;pintaPrev($('.pv',c),s.i);
+    var t=$('.t',c);t.textContent=(s.run||s.queda>0)?'⏱ '+mmss(s.queda):'';t.classList.toggle('fi',!s.run&&s.queda<=0);
+  });
+  setInterval(function(){$('.h',c).textContent=hora()},1000);$('.h',c).textContent=hora();
+  cmd('hola');
+}
+function modeGuio(){
+  var c=document.createElement('div');c.id='guio';document.body.appendChild(c);
+  c.innerHTML='<h1>'+TITOL+'</h1><p class="ajuda">El guion para tu móvil: qué preguntar en cada pantalla y la respuesta. La clase no lo ve.</p>'+
+    D.map(function(d,k){return '<div class="gd"><p class="k">'+(k+1)+' · '+(d.getAttribute('data-sec')||'')+(d.getAttribute('data-min')?' · '+d.getAttribute('data-min')+' min':'')+(d.getAttribute('data-h')?' · ≈ '+d.getAttribute('data-h'):'')+'</p><h2>'+titol(d)+'</h2>'+guioDe(d)+llistaPassos(d)+'</div>'}).join('');
+}
+
+/* ───── mode lectura ───── */
+function modeLectura(){
+  var b=document.createElement('div');b.className='barra-lectura';
+  b.innerHTML='<b>'+TITOL+'</b><button data-c="proj">▶ Proyectar</button>';document.body.appendChild(b);
+  var f=document.createElement('div');f.className='fi-lectura';f.innerHTML='<button data-c="print">Imprimir · guardar en PDF</button>';$('main').appendChild(f);
+  D.forEach(function(d){
+    $$('.pas',d).forEach(function(p){if(!d.classList.contains('t-vot')&&!p.hasAttribute('data-tot')&&!p.classList.contains('tapa'))p.classList.add('vist')});
+    var l=$('.llegeix',d);if(l&&l.tagName!=='DETAILS'){var det=document.createElement('details');det.className='llegeix';det.innerHTML='<summary>Léelo entero</summary><div>'+l.innerHTML+'</div>';l.replaceWith(det)}
+  });
+  document.addEventListener('click',function(e){var b=e.target.closest('button[data-c]');if(!b)return;if(b.getAttribute('data-c')==='print'){D.forEach(totes);window.print()}else canvia('escena')});
+}
+function canvia(m){location.hash='';mode=m;document.body.className=m;if(m==='escena'){if(!crom)fesCrom();ves(i);var b=$('.barra-lectura');if(b)b.remove();var f=$('.fi-lectura');if(f)f.remove()}else{D.forEach(function(d){d.classList.remove('actual')});modeLectura()}}
+
+/* ───── comprovació de maqueta: res no pot sobrar amb tot destapat (la crida munta.py comprova) ───── */
+window.escena={
+  comprova:function(){
+    var mal=[];calma=true;
+    D.forEach(function(d,k){
+      var abans=$$('.vist',d);ves(k);totes(d);
+      [d,$('.cos',d),$('.txt',d),$('.visual',d)].forEach(function(e){
+        if(e&&(e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2))mal.push({n:k+1,titol:titol(d),on:e.className.split(' ')[0],sobra_alt:e.scrollHeight-e.clientHeight,sobra_ample:e.scrollWidth-e.clientWidth});
+      });
+      $$('.vist',d).forEach(function(e){if(abans.indexOf(e)<0)e.classList.remove('vist')});$$('.provat',d).forEach(function(e){e.classList.remove('provat')});sync(d);
+    });
+    ves(0);calma=false;return mal;
+  },
+  ves:function(n){ves(n-1)},totes:function(){totes(D[i])},n:function(){return D.length}
+};
+
+/* ───── arrencada ───── */
+if(mode==='pres'){document.body.className='pres-m';modePres();return}
+if(mode==='guio'){document.body.className='guio-m';modeGuio();return}
+document.body.className=mode;
+document.addEventListener('click',function(e){
+  var ib=e.target.closest('.ins-b');if(ib){e.stopPropagation();var tp=ib.closest('.tapa'),ix=tp?tp.nextElementSibling:ib.parentNode.nextElementSibling;if(ix&&ix.classList.contains('ins'))obreIns(ix,!ix.classList.contains('obert'));return}
+  var io=e.target.closest('.ins');if(io){if(!e.target.closest('a')&&(e.target.closest('.ins-x')||!e.target.closest('.ins-c')))obreIns(io,false);return}
+  var el=e.target.closest('.op,.it,.tapa,.crono');if(!el||e.target.closest('a'))return;
+  if(el.classList.contains('crono'))crono();else toca(el);
+});
+window.addEventListener('message',function(e){var s=e.data;if(!s||!s.escena||!s.cmd)return;if(s.cmd==='seg')seg();else if(s.cmd==='ant')ant();else if(s.cmd==='crono')crono();else envia()});
+document.addEventListener('keydown',function(e){
+  if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+  var k=e.key,d=D[i];
+  if(k==='p'||k==='P'){if(mode!=='escena')canvia('escena');return}   // P = projectar (si ja es projecta, no fa res)
+  if((k==='l'||k==='L')&&mode==='escena'){canvia('lectura');return}
+  if(k==='Escape'&&$('.ins.obert')){$$('.ins.obert').forEach(function(x){obreIns(x,false)});return}
+  if(mode!=='escena')return;
+  if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();seg()}
+  else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();ant()}
+  else if(k==='ArrowDown'){e.preventDefault();ves(i+1)}
+  else if(k==='ArrowUp'){e.preventDefault();ves(i-1)}
+  else if(k==='Home')ves(0);else if(k==='End')ves(D.length-1)
+  else if(k==='t'||k==='T')crono()
+  else if(k==='n'||k==='N')obrePres()
+  else if(k==='r'||k==='R')reinicia()
+  else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}
+  else{
+    var n=/^[1-9]$/.test(k)?+k:(/^[a-dA-D]$/.test(k)&&$('.ops',d)?k.toLowerCase().charCodeAt(0)-96:0);
+    if(n){var el=$$('.op,.it,.tapa',d)[n-1];if(el)toca(el)}
+  }
+});
+if(mode==='escena'){fesCrom();var m=/^#d(\d+)$/.exec(h);i=m?Math.min(D.length,Math.max(1,+m[1]))-1:0;D[i].classList.add('actual');pinta()}
+else modeLectura();
+D.forEach(vida);
+pintaTemps();
+})();
+
+</script>
+<style data-llicencia>.llic{max-width:900px;margin:2.2em auto 1.6em;padding:0 16px;font:12.5px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:inherit;opacity:.62;text-align:center}.llic a{color:inherit;font-weight:700}.llic .cc{display:inline-block;margin-right:.45em;font-weight:800;letter-spacing:.02em;border:1.5px solid currentColor;border-radius:99px;padding:0 .5em;font-size:.9em}body.escena .llic{display:none}#crom .cc-crom{pointer-events:auto;color:inherit;text-decoration:none;opacity:.5;font-weight:700;letter-spacing:.03em;font-size:.86em;white-space:nowrap}#crom .cc-crom:hover{opacity:.9}@media print{.llic{opacity:.8}}</style>
+<footer class="llic" data-llicencia><span class="cc">cc</span>© 2026 Joan Miquel. Puedes copiar, adaptar y compartir este material citando al autor, sin uso comercial y con la misma licencia: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>. Las fotos, vídeos, capturas, logotipos y citas de otros autores conservan su licencia. La marca «jm» de la esquina de las diapositivas es del autor y queda fuera de esta licencia.</footer>
+<script data-llicencia>(function(){function posa(){var c=document.getElementById('crom');if(!c)return false;var b=c.querySelector('.baix');if(!b||b.querySelector('.cc-crom'))return true;var a=document.createElement('a');a.className='cc-crom';a.href='https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es';a.target='_blank';a.rel='license noopener';a.title='Licencia Creative Commons: se puede compartir citando al autor, sin uso comercial';a.textContent='CC BY-NC-SA 4.0 · Joan Miquel';var e=b.querySelector('.esp');b.insertBefore(a,e?e.nextSibling:null);return true}if(!posa()){var o=new MutationObserver(function(){if(posa())o.disconnect()});o.observe(document.body,{childList:true})}})();</script>
+<style data-marca-jm>#crom .marca-jm{position:absolute;top:.25em;right:.5em;height:1.5em;width:1.56em;pointer-events:none;opacity:.92;background:center/contain no-repeat}#crom .dalt{right:3.95em!important}#crom .secs{overflow:hidden}#crom .secs a{padding-left:.62em;padding-right:.62em}main>section.d .cinta{margin-right:2.7em}@media print{#crom .marca-jm{display:none}}</style>
+<script data-marca-jm>(function(){function posa(){var c=document.getElementById('crom');if(!c)return false;if(c.querySelector('.marca-jm'))return true;var m=document.createElement('div');m.className='marca-jm';m.setAttribute('aria-hidden','true');m.style.backgroundImage='url(data:image/png;base64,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)';c.appendChild(m);return true}if(!posa()){var o=new MutationObserver(function(){if(posa())o.disconnect()});o.observe(document.body,{childList:true})}})();</script>
+</body>
+</html>
