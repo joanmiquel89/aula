@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Código Humo · simulacro de emergencia</title>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","bgu":"./vendor/BufferGeometryUtils.js","gltf":"./vendor/GLTFLoader.js"}}</script>
+<style>
+:root{--fos:#7dffb0;--fos2:#cfe9d9;--fosc:#4f8f6a;--ambre:#ffb347;--err:#ff6b6b;--blau:#9ccfff;--verd:#2fbf71;--verm:#e5484d;
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,"DejaVu Sans Mono","Courier New",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#050607;color:#eee;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;overflow:hidden;touch-action:none}
+canvas#c{display:block;width:100vw;height:100vh}
+body.joc canvas#c{cursor:crosshair}
+.amaga{display:none!important}
+/* ---------- portada ---------- */
+#portada{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:flex-start;background:#000}
+#portada video,#portada .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+#portada::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.65) 42%,rgba(0,0,0,.1) 75%),linear-gradient(0deg,rgba(0,0,0,.7),rgba(0,0,0,0) 40%)}
+.port{position:relative;z-index:2;max-width:620px;padding:0 0 7vh 6vw}
+.port small{font-family:var(--mono);letter-spacing:.18em;font-size:12px;color:#ff6a5a;text-transform:uppercase}
+.port h1{font-size:clamp(44px,7vw,92px);line-height:.92;letter-spacing:-.02em;margin:10px 0 14px;font-weight:800}
+.port h1 span{color:#ff4a3a}
+.port p{font-size:17px;line-height:1.5;color:#d8dde2;margin-bottom:12px;max-width:540px}
+.port p b{color:#fff}
+.port .tecles{font-family:var(--mono);font-size:12.5px;color:#9aa6ad;line-height:1.7;margin:16px 0 18px}
+.port .tecles kbd{display:inline-block;border:1px solid #556;border-bottom-width:2px;border-radius:4px;padding:0 6px;color:#e6e6e6;font-family:var(--mono);font-size:12px;margin-right:2px}
+.port .fila{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.port button.gran{font:inherit;font-size:18px;font-weight:700;border:0;border-radius:12px;padding:15px 26px;background:#ff4a3a;color:#fff;cursor:pointer;box-shadow:0 10px 40px rgba(255,74,58,.35)}
+.port button.gran:hover{background:#ff5f50}
+.opc{font-family:var(--mono);font-size:12px;color:#aab;display:flex;gap:6px;align-items:center}
+.opc button{font:inherit;border:1px solid #445;background:rgba(0,0,0,.4);color:#ccd;border-radius:999px;padding:6px 11px;cursor:pointer}
+.opc button.on{background:#e8e8e8;color:#111;border-color:#e8e8e8}
+.port .ref{font-size:12.5px;color:#8a949b;margin-top:16px}
+#carregant{font-family:var(--mono);font-size:12px;color:#8a949b;margin-top:10px}
+/* ---------- HUD ---------- */
+#hud{position:fixed;left:18px;top:16px;z-index:4;display:none;font-family:var(--mono);max-width:min(440px,calc(100vw - 240px))}
+body.joc #hud{display:block}
+#hud .mis{background:rgba(2,8,6,.82);border:1px solid rgba(125,255,176,.3);border-radius:10px;padding:10px 12px;color:var(--fos2);font-size:13px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#hud .mis .k{color:var(--fosc);font-size:11px;letter-spacing:.1em;display:flex;justify-content:space-between;margin-bottom:4px}
+#hud .mis em{font-style:normal;color:var(--ambre)}
+#hud .barra{display:flex;gap:3px;margin:6px 0 2px}
+#hud .barra b{flex:1;height:5px;border-radius:2px;background:rgba(125,255,176,.15)}
+#hud .barra b.fet{background:var(--fos)} #hud .barra b.ara{background:var(--ambre);animation:parpa 1.2s infinite}
+#hud .mis.flash{animation:flash .9s 2}
+@keyframes flash{50%{border-color:var(--ambre);box-shadow:0 0 22px rgba(255,179,71,.45)}}
+@keyframes parpa{50%{opacity:.35}}
+#estat{position:fixed;right:18px;top:16px;z-index:4;display:none;font-family:var(--mono);font-size:12px;color:#cfd;text-align:right}
+body.joc #estat{display:block}
+#estat .caixa{background:rgba(2,8,6,.82);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:9px 12px;min-width:190px}
+#estat .t{font-size:22px;color:#fff;letter-spacing:.04em}
+#estat .lbl{color:#7d8a85;font-size:10.5px;letter-spacing:.12em}
+#aire{height:7px;border-radius:4px;background:rgba(255,255,255,.12);margin:4px 0 6px;overflow:hidden}
+#aire i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff5a4a,#ffb347 35%,#7dffb0 70%);transition:width .25s}
+#estat .fum{color:#ffb347}
+#estat .fallos{margin-top:4px;color:var(--fos2)}
+#postura{margin-top:8px;display:inline-block;background:rgba(2,8,6,.82);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 11px;font-size:12px}
+#postura.baix{border-color:var(--fos);color:var(--fos)}
+#mira{position:fixed;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);pointer-events:none;display:none;z-index:3}
+#mira::before{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+#mira::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.55);transform:scale(.55);transition:transform .15s,border-color .15s}
+#mira.actiu::after{transform:scale(1.15);border-color:var(--fos);box-shadow:0 0 14px rgba(125,255,176,.6)}
+#mira.insp::after{transform:scale(1.15);border-color:var(--ambre);box-shadow:0 0 14px rgba(255,179,71,.6)}
+body.joc #mira{display:block}
+#avis{position:fixed;left:50%;top:calc(50% + 28px);transform:translateX(-50%);font-family:var(--mono);font-size:13px;color:var(--fos);
+  background:rgba(2,10,6,.86);border:1px solid rgba(125,255,176,.45);border-radius:6px;padding:5px 10px;white-space:nowrap;display:none;z-index:3;pointer-events:none}
+#avis.ambre{color:var(--ambre);border-color:rgba(255,179,71,.5)}
+#objectiu{position:fixed;transform:translate(-50%,-50%);display:none;align-items:center;gap:9px;z-index:2;pointer-events:none;white-space:nowrap}
+#objectiu i{width:26px;height:26px;border-radius:50%;border:3px solid var(--fos);background:rgba(125,255,176,.18);animation:polsv 1.6s infinite;flex:none}
+#objectiu span{font-family:var(--mono);font-size:12.5px;color:var(--fos);background:rgba(2,10,6,.86);border:1px solid rgba(125,255,176,.45);border-radius:6px;padding:4px 8px}
+#objectiu.vora i{border-radius:4px;transform:rotate(45deg);animation:none}
+body.tactil #objectiu{pointer-events:auto;cursor:pointer}
+@keyframes polsv{0%{box-shadow:0 0 0 0 rgba(125,255,176,.6)}100%{box-shadow:0 0 0 18px rgba(125,255,176,0)}}
+#radio{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);z-index:28;width:min(560px,94vw);font-family:var(--mono);
+  background:linear-gradient(180deg,#1d2126,#0f1114);border:1px solid #3a3f45;border-radius:14px;padding:12px 14px;box-shadow:0 20px 60px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#radio.obert{transform:translate(-50%,0)}
+#radio .cap{display:flex;gap:10px;align-items:center;font-size:11px;letter-spacing:.12em;color:#9aa}
+#radio .cap .led{width:9px;height:9px;border-radius:50%;background:#ff4a3a;box-shadow:0 0 10px #ff4a3a;animation:parpa .8s infinite}
+#radio .qui{color:var(--ambre);font-size:13px;margin:6px 0 3px}
+#radio .diu{color:#e9eef0;font-size:15px;line-height:1.45;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+#radio .peu{margin-top:8px;font-size:11.5px;color:var(--fosc)}
+#pausa{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;display:none;cursor:pointer;
+  font-family:var(--mono);color:var(--fos2);background:rgba(2,10,6,.92);border:1px solid rgba(125,255,176,.45);border-radius:14px;
+  padding:22px 26px;min-width:min(440px,92vw);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#pausa h2{font-size:20px;color:var(--fos);margin-bottom:12px}
+#pausa table{border-collapse:collapse;font-size:13.5px} #pausa td{padding:3px 14px 3px 0} #pausa td:first-child{color:var(--ambre);white-space:nowrap}
+#pausa p{margin-top:14px;font-size:12px;color:var(--fosc)}
+#pausa .opc{margin-top:12px}
+#negre{position:fixed;inset:0;background:#000;z-index:20;opacity:0;pointer-events:none;transition:opacity .6s;display:flex;align-items:center;justify-content:center}
+#negre.on{opacity:1;pointer-events:auto}
+#negre p{font-size:clamp(18px,2.4vw,28px);color:#e8ecef;max-width:720px;text-align:center;line-height:1.45;padding:20px;opacity:0;transition:opacity .8s .3s}
+#negre.on p{opacity:1}
+#negre p small{display:block;font-family:var(--mono);font-size:13px;color:#8a949b;margin-top:12px}
+/* ---------- els botons de pantalla (tàctil i ratolí): joystick, girar, acció, agacharse, terminal ---------- */
+#ctl{display:none} body.joc #ctl{display:block}
+#joy{position:fixed;left:22px;bottom:22px;z-index:5;width:132px;height:132px;border-radius:50%;touch-action:none;cursor:grab;
+  background:radial-gradient(circle,rgba(125,255,176,.10),rgba(2,8,6,.55) 70%);border:2px solid rgba(125,255,176,.35);box-shadow:0 8px 30px rgba(0,0,0,.45)}
+#joy::before{content:"▲";position:absolute;left:50%;top:6px;transform:translateX(-50%);font-size:11px;color:rgba(125,255,176,.55)}
+#joy::after{content:"▼";position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:11px;color:rgba(125,255,176,.55)}
+#joy i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(125,255,176,.30);border:2px solid var(--fos);box-shadow:0 0 18px rgba(125,255,176,.35);pointer-events:none}
+#joy span{position:absolute;left:0;right:0;top:-22px;text-align:center;font-family:var(--mono);font-size:11px;color:#9aa6ad;pointer-events:none}
+.gira{position:fixed;bottom:64px;z-index:5;width:52px;height:52px;border-radius:50%;font-size:24px;line-height:1;color:#fff;cursor:pointer;touch-action:none;
+  background:rgba(2,8,6,.78);border:1px solid rgba(255,255,255,.3);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#gE{left:166px} #gD{left:226px}
+.gira.on,.bt.on{background:rgba(125,255,176,.25);border-color:var(--fos)}
+#bts{position:fixed;right:18px;bottom:22px;z-index:5;display:grid;grid-template-columns:auto auto;gap:10px;align-items:end;justify-items:end}
+.bt{font:inherit;font-size:15px;font-weight:600;color:#fff;cursor:pointer;touch-action:none;border-radius:999px;padding:12px 16px;white-space:nowrap;
+  background:rgba(2,8,6,.82);border:1px solid rgba(255,255,255,.3);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.bt kbd{font-family:var(--mono);font-size:11px;color:#9aa6ad;margin-left:6px;font-weight:400}
+#bAccio{grid-row:span 2;width:96px;height:96px;border-radius:50%;padding:0;font-size:15px;background:rgba(10,60,32,.85);border:2px solid var(--fos);box-shadow:0 0 22px rgba(125,255,176,.35)}
+#bAccio.llest{background:var(--fos);color:#03140a;animation:polsv 1.4s infinite}
+#bAccio.llest kbd{color:#03140a}
+#bAccio b{display:block;font-size:26px;line-height:1.1}
+body.tactil .bt kbd,body.tactil #joy span{display:none}
+/* ---------- terminal ---------- */
+#term{position:fixed;inset:0;z-index:27;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.42)}
+#term.obert{display:flex}
+.disp{width:min(900px,96vw);height:min(600px,90vh);display:flex;flex-direction:column;border-radius:22px;padding:12px 14px 14px;
+  background:linear-gradient(160deg,#2b2e33,#16181b 55%,#0e0f11);border:1px solid #3a3e44;
+  box-shadow:0 40px 100px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08);animation:puja .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes puja{from{transform:translateY(40px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.disp .barra-sup{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#8b929b;padding:2px 6px 9px}
+.disp .barra-sup .led{width:8px;height:8px;border-radius:50%;background:var(--ambre);box-shadow:0 0 8px var(--ambre);animation:parpa 1.4s infinite}
+.disp .barra-sup .esp{flex:1}
+.disp .barra-sup .prog{display:flex;gap:3px} .disp .barra-sup .prog b{width:14px;height:6px;border-radius:2px;background:#33383e}
+.disp .barra-sup .prog b.fet{background:var(--fos)} .disp .barra-sup .prog b.ara{background:var(--ambre)}
+.pant{position:relative;flex:1;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#06170d 0%,#030c07 60%,#010503 100%);
+  border:1px solid #000;box-shadow:inset 0 0 60px rgba(0,0,0,.8),inset 0 0 2px rgba(125,255,176,.4)}
+.pant::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,0,0,.22) 3px);mix-blend-mode:multiply}
+.pant::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 60%,rgba(0,0,0,.45) 100%)}
+#tx{position:absolute;inset:0;overflow-y:auto;padding:22px 26px 70px;font-family:var(--mono);font-size:15px;line-height:1.6;color:var(--fos);
+  text-shadow:0 0 6px rgba(125,255,176,.45);scrollbar-width:thin;scrollbar-color:#1f4a30 transparent}
+#tx .l{white-space:pre-wrap;word-wrap:break-word;min-height:1.6em}
+#tx .p{color:var(--fos)} #tx .c{color:var(--fosc)} #tx .t{color:var(--fos2);text-shadow:none} #tx .w{color:var(--ambre);text-shadow:0 0 6px rgba(255,179,71,.4)}
+#tx .e{color:var(--err);text-shadow:0 0 6px rgba(255,107,107,.4)} #tx .ok{color:#5dff9a;font-weight:700} #tx .ref{color:var(--blau);text-shadow:none}
+#tx .h{color:#fff;font-weight:700;letter-spacing:.04em} #tx .sep{color:#1f4a30} #tx .r{color:#ffd27a;text-shadow:none}
+#tx .cur{display:inline-block;width:.6em;height:1.1em;vertical-align:-2px;background:var(--fos);margin-left:1px;animation:cursor 1s steps(1) infinite;box-shadow:0 0 8px var(--fos)}
+@keyframes cursor{50%{opacity:0}}
+#tx .ops{margin:10px 0 6px;display:flex;flex-direction:column;gap:7px;animation:apareix .25s}
+@keyframes apareix{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#tx .op{display:flex;gap:12px;align-items:baseline;width:100%;text-align:left;font:inherit;color:var(--fos2);text-shadow:none;cursor:pointer;
+  background:rgba(125,255,176,.04);border:1px solid rgba(125,255,176,.3);border-radius:6px;padding:8px 12px}
+#tx .op b{color:var(--ambre);flex:none}
+#tx .op:hover,#tx .op:focus-visible{background:rgba(125,255,176,.13);border-color:var(--fos);outline:none}
+#tx .op.ko{color:#8a5050;border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.05);text-decoration:line-through;cursor:default}
+#tx .op.ko b{color:#8a5050}
+#tx .op.bo{color:#03140a;background:var(--fos);border-color:var(--fos);font-weight:700;cursor:default} #tx .op.bo b{color:#03140a}
+#tx .op[disabled]:not(.bo):not(.ko){opacity:.45;cursor:default}
+#tx .seg{margin-top:12px;font:inherit;color:#03140a;background:var(--fos);border:0;border-radius:6px;padding:8px 16px;cursor:pointer;font-weight:700;
+  box-shadow:0 0 14px rgba(125,255,176,.4);animation:apareix .25s}
+#tx .seg.sec{background:transparent;color:var(--fos);border:1px solid var(--fos);box-shadow:none;margin-left:8px}
+.peu-term{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:9px 26px;font-family:var(--mono);font-size:11.5px;color:var(--fosc);
+  background:linear-gradient(to top,rgba(1,5,3,.96),rgba(1,5,3,.6));border-top:1px solid rgba(125,255,176,.12);display:flex;justify-content:space-between;gap:12px}
+/* ---------- el plànol a pantalla completa ---------- */
+#plano{position:fixed;inset:0;z-index:14;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.75);padding:20px;cursor:pointer}
+#plano.obert{display:flex}
+#plano canvas{max-width:min(1100px,96vw);max-height:84vh;border-radius:6px;box-shadow:0 30px 90px rgba(0,0,0,.7);background:#f3f1ea}
+#plano p{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:12px;color:#aab}
+/* ---------- final ---------- */
+#final{position:fixed;inset:0;z-index:25;display:none;background:#000 center/cover no-repeat;overflow-y:auto}
+#final.obert{display:block}
+#final::before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(3,4,6,.95) 0%,rgba(3,4,6,.82) 50%,rgba(3,4,6,.55) 100%);pointer-events:none}
+.fin{position:relative;max-width:820px;padding:6vh 6vw 8vh}
+.fin small{font-family:var(--mono);letter-spacing:.16em;font-size:12px;color:var(--fos);text-transform:uppercase}
+.fin h1{font-size:clamp(36px,5vw,60px);line-height:1;margin:8px 0 14px;letter-spacing:-.01em}
+.fin .estrelles{font-size:48px;letter-spacing:6px;color:#ffc94a;text-shadow:0 0 24px rgba(255,201,74,.4);margin:4px 0 10px}
+.fin .estrelles .no{color:#3b3f44;text-shadow:none}
+.fin .xifres{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 22px}
+.fin .xifres div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 12px}
+.fin .xifres b{display:block;font-size:24px;color:#fff} .fin .xifres span{font-size:12px;color:#9aa6ad;font-family:var(--mono)}
+.fin h2{font-size:18px;margin:22px 0 8px;color:#fff}
+.fin ol{padding-left:22px;line-height:1.5;color:#d6dbdf;font-size:15px} .fin li{margin-bottom:6px} .fin li b{color:#fff}
+.fin li.mal{color:#ffb4ae}
+.fin .codi{font-family:var(--mono);font-size:15px;background:rgba(125,255,176,.08);border:1px solid rgba(125,255,176,.35);color:var(--fos);border-radius:8px;padding:10px 14px;display:inline-block;margin-top:6px}
+.fin .ref{font-size:13px;color:#8a949b;margin-top:16px}
+.fin .botons{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.fin .botons button{font:inherit;font-size:15px;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;background:#fff;color:#111;font-weight:600}
+.fin .botons button.sec{background:rgba(255,255,255,.12);color:#fff}
+.full{display:none}
+@media (max-width:640px){#tx{font-size:13px;padding:16px 16px 70px} .disp{padding:8px} #hud{max-width:calc(100vw - 170px)} #estat .caixa{min-width:120px}}
+@media (max-height:500px){#joy{width:110px;height:110px;bottom:14px;left:14px} #gE{left:134px;bottom:44px} #gD{left:192px;bottom:44px} #bts{bottom:14px;gap:8px} .bt{padding:9px 12px;font-size:13px} #bAccio{width:82px;height:82px} #hud .mis{font-size:12px;padding:7px 9px}}
+@media print{
+  body{background:#fff;color:#000;overflow:visible}
+  body>*:not(.full){display:none!important}
+  .full{display:block;padding:10mm;font-size:11.5pt;line-height:1.45}
+  .full h1{font-size:19pt;margin-bottom:4mm} .full h2{font-size:13pt;margin:5mm 0 2mm} .full li{margin-bottom:2mm}
+}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="portada">
+  <video id="vid" muted loop playsinline autoplay preload="auto" poster="poster.jpg"><source src="intro.mp4" type="video/mp4"></video>
+  <div class="port">
+    <small>IPO I · Unidad 4 · Simulacro · caso inventado</small>
+    <h1>Código<br><span>Humo</span></h1>
+    <p>Lunes, 9:14. En el cuarto de los servidores de <b>NubeSur</b> (una empresa de software de 120 personas, en tres plantas) sale humo de un <b>SAI</b>, la batería que mantiene encendidos los servidores.</p>
+    <p><b>Tú eres el jefe o la jefa de emergencia.</b> Tienes que tomar nueve decisiones y salir del edificio. El humo no espera: si respiras demasiado, te quedas sin aire.</p>
+    <div class="tecles"><kbd>Ratón</kbd> mirar · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> moverse · <kbd>C</kbd> agacharse · <kbd>E</kbd> o clic: decidir e inspeccionar · <kbd>T</kbd> tu terminal · <kbd>Esc</kbd> pausa<br>Sin teclado: los botones de la pantalla (mover, girar, acción, agacharse, terminal).</div>
+    <div class="fila">
+      <button class="gran" id="juga" disabled>Cargando…</button>
+      <div class="opc">Calidad <button data-q="alta" class="on">alta</button><button data-q="baja">baja</button></div>
+      <div class="opc">Sonido <button data-s="1" class="on">sí</button><button data-s="0">no</button></div>
+    </div>
+    <div id="carregant"></div>
+    <p class="ref">Libro, págs. 82-85: la gravedad (tabla 4.3), quién hace qué (tabla 4.5) y cómo se evacua (figuras 4.2 y 4.3). Con auriculares, mejor.</p>
+  </div>
+</div>
+
+<div id="hud"><div class="mis" id="mis"></div></div>
+<div id="estat"><div class="caixa">
+  <div class="lbl">TIEMPO</div><div class="t" id="temps">0:00</div>
+  <div class="lbl" style="margin-top:6px">AIRE</div><div id="aire"><i></i></div>
+  <div class="fum" id="fumtxt"></div><div class="fallos" id="fallostxt"></div>
+</div><div id="postura">De pie · [C] agacharse</div></div>
+<div id="mira"></div>
+<div id="avis"></div>
+<div id="objectiu"><i></i><span></span></div>
+<div id="ctl">
+  <div id="joy" title="Arrastra para moverte"><span>moverse · WASD</span><i></i></div>
+  <button class="gira" id="gE" title="Girar a la izquierda">⟲</button><button class="gira" id="gD" title="Girar a la derecha">⟳</button>
+  <div id="bts">
+    <button class="bt" id="bTerm">☰ Terminal<kbd>T</kbd></button>
+    <button class="bt" id="bAccio"><b>✋</b>Acción<kbd>E</kbd></button>
+    <button class="bt" id="baixa">⬇ Agacharse<kbd>C</kbd></button>
+  </div>
+</div>
+<div id="radio"><div class="cap"><span class="led"></span><span>RADIO · CANAL 1 · EMERGENCIAS</span></div><div class="qui" id="rqui"></div><div class="diu" id="rdiu"></div><div class="peu" id="rpeu">Se abre tu terminal para responder…</div></div>
+<div id="pausa">
+  <h2>▶ Clic para seguir</h2>
+  <table>
+    <tr><td>Ratón</td><td>mirar</td></tr>
+    <tr><td>W A S D · flechas</td><td>moverse (Mayúsculas: más rápido)</td></tr>
+    <tr><td>C · Control</td><td>agacharse / levantarse</td></tr>
+    <tr><td>Clic o E</td><td>decidir · inspeccionar lo que miras</td></tr>
+    <tr><td>T</td><td>tu terminal: el objetivo y lo que llevas</td></tr>
+    <tr><td>Esc</td><td>pausa (soltar el ratón)</td></tr>
+  </table>
+  <div class="opc">Calidad <button data-q="alta" class="on">alta</button><button data-q="baja">baja</button> · Sonido <button data-s="1" class="on">sí</button><button data-s="0">no</button></div>
+  <p>Si te pierdes: el objetivo está marcado en verde, y el plano de evacuación de la pared te dice por dónde se sale.</p>
+</div>
+<div id="term" role="dialog" aria-modal="true" aria-label="Terminal">
+  <div class="disp">
+    <div class="barra-sup"><span class="led"></span><span id="ttitol">TERMINAL PERSONAL · PLAN DE EMERGENCIA · NUBESUR</span><span class="esp"></span><span class="prog" id="tprog"></span></div>
+    <div class="pant"><div id="tx"></div><div class="peu-term"><span id="tpeu"></span><span>[Esc] cerrar</span></div></div>
+  </div>
+</div>
+<div id="plano"><canvas id="planoc" width="1400" height="760"></canvas><p>Plano de evacuación · clic o Esc para volver</p></div>
+<div id="negre"><p id="negretxt"></p></div>
+<div id="final"><div class="fin" id="fin"></div></div>
+
+<div class="full" id="full"></div>
+
+<script>/* so.js — motor de so de la simulació 3D de la U4 (sala de servidors, SAI que fa fum, evacuació).
+   Tot és sintetitzat amb Web Audio: cap fitxer, cap xarxa, cap llibreria. Defineix window.SO.
+   Totes les funcions són segures abans d'inicia() o sense Web Audio: no fan res i no peten. */
+(function () {
+  'use strict';
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var ctx = null, master = null, busAmb = null, busFx = null, soroll = null;
+  var vol = 0.8, mutat = false, errs = [], nNodes = 0;
+  var pendent = {};                 // estat continu demanat abans d'inicia()
+  var beds = {}, ambLloc = null, salaFactor = 1;
+  var sai = null, alarmaN = null, cor = null, resp = null, rellotge = null;
+  var darrer = {};                  // marques de temps per limitar repeticions
+
+  // ---------- utilitats ----------
+  function num(v, d) { v = Number(v); return isFinite(v) ? v : d; }
+  function cl(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function ara() { return ctx.currentTime; }
+  function limit(clau, ms) {
+    var t = Date.now();
+    if (darrer[clau] && t - darrer[clau] < ms) return true;
+    darrer[clau] = t; return false;
+  }
+  function compta(n) { nNodes++; return n; }
+  function guany(v, dest) { var g = compta(ctx.createGain()); g.gain.value = v; if (dest) g.connect(dest); return g; }
+  function filtre(tipus, f, q, dest) {
+    var b = compta(ctx.createBiquadFilter()); b.type = tipus; b.frequency.value = f;
+    if (q != null) b.Q.value = q; if (dest) b.connect(dest); return b;
+  }
+  function osc(tipus, f, dest) { var o = compta(ctx.createOscillator()); o.type = tipus; o.frequency.value = f; if (dest) o.connect(dest); return o; }
+  function renou(dest) { var s = compta(ctx.createBufferSource()); s.buffer = soroll; s.loop = true; if (dest) s.connect(dest); return s; }
+  // canvi suau d'un paràmetre (sense clics)
+  function rampa(p, v, dt) {
+    var t = ara(); p.cancelScheduledValues(t); p.setValueAtTime(p.value, t);
+    p.linearRampToValueAtTime(v, t + Math.max(0.01, dt));
+  }
+  // envolupant: atac lineal i caiguda exponencial
+  function env(p, t, a, pic, d) {
+    p.setValueAtTime(0.0001, t); p.linearRampToValueAtTime(pic, t + a);
+    p.exponentialRampToValueAtTime(0.0001, t + a + d);
+  }
+  // ràfega de renou filtrat
+  function rafega(t, dur, tipus, f, q, pic, a, dest) {
+    a = a || 0.004;
+    var g = guany(0, dest || busFx), b = filtre(tipus, f, q, g), s = renou(b);
+    env(g.gain, t, a, pic, dur); s.start(t, rnd(0, 1.5)); s.stop(t + a + dur + 0.05);
+    return b;
+  }
+  // to amb envolupant (i caiguda de freqüència opcional)
+  function to(t, tipus, f, pic, a, d, f2, dest) {
+    var g = guany(0, dest || busFx), o = osc(tipus, f, g);
+    o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + a + d);
+    env(g.gain, t, a, pic, d); o.start(t); o.stop(t + a + d + 0.05);
+    return o;
+  }
+  function aturaFonts(llista, t) { llista.forEach(function (f) { try { f.stop(t); } catch (e) { /* ja aturada */ } }); }
+
+  // ---------- inici i volum ----------
+  function inicia() {
+    if (!AC) return false;
+    if (ctx) { repren(); return true; }
+    var c = new AC();
+    ctx = c;
+    soroll = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 2), ctx.sampleRate);
+    var d = soroll.getChannelData(0);
+    for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    var comp = compta(ctx.createDynamicsCompressor());
+    comp.threshold.value = -18; comp.knee.value = 12; comp.ratio.value = 4;
+    comp.attack.value = 0.004; comp.release.value = 0.25;
+    comp.connect(ctx.destination);
+    master = guany(mutat ? 0 : vol, comp);
+    busAmb = guany(1, master); busFx = guany(1, master);
+    repren();
+    // aplica el que s'havia demanat abans del primer gest
+    if (pendent.amb) ambient(pendent.amb);
+    if (pendent.sai) sai_.apply(null, pendent.sai);
+    if (pendent.alarma) alarma(true);
+    if (pendent.cor && pendent.cor[0]) cor_(true, pendent.cor[1]);
+    if (pendent.resp) respira(true);
+    return true;
+  }
+  function repren() {
+    if (ctx.state === 'suspended' && ctx.resume) { var p = ctx.resume(); if (p && p.catch) p.catch(function () {}); }
+  }
+  function aplicaVol() {
+    if (!ctx) return;
+    var p = master.gain, t = ara();
+    p.cancelScheduledValues(t); p.setTargetAtTime(mutat ? 0 : vol, t, 0.04);
+  }
+  function volum(v) { vol = cl(num(v, vol), 0, 1); aplicaVol(); }
+  function mut(b) { mutat = !!b; aplicaVol(); }
+
+  // ---------- oient ----------
+  function oient(x, y, z, fx, fy, fz) {
+    if (!ctx) return;
+    var L = ctx.listener;
+    x = num(x, 0); y = num(y, 0); z = num(z, 0);
+    fx = num(fx, 0); fy = num(fy, 0); fz = num(fz, -1);
+    var n = Math.sqrt(fx * fx + fy * fy + fz * fz);
+    if (!n) { fx = 0; fy = 0; fz = -1; n = 1; }
+    fx /= n; fy /= n; fz /= n;
+    if (L.positionX) {
+      L.positionX.value = x; L.positionY.value = y; L.positionZ.value = z;
+      L.forwardX.value = fx; L.forwardY.value = fy; L.forwardZ.value = fz;
+      L.upX.value = 0; L.upY.value = 1; L.upZ.value = 0;
+    } else if (L.setPosition) {
+      L.setPosition(x, y, z); L.setOrientation(fx, fy, fz, 0, 1, 0);
+    }
+  }
+
+  // ---------- ambients (llits en bucle) ----------
+  var LLOCS = { sala: 1, passadis: 1, fora: 1 };
+  function fesBed(lloc) {
+    var g = guany(0, busAmb), fonts = [], b = { g: g, fonts: fonts, base: 0.2 };
+    function lfo(f, amp, param) { var o = osc('sine', f), k = guany(amp); o.connect(k); k.connect(param); fonts.push(o); }
+    function capa(tipus, f, q, nivell) { var k = guany(nivell, g), fl = filtre(tipus, f, q, k); fonts.push(renou(fl)); return { f: fl, g: k }; }
+    if (lloc === 'sala') {          // ventiladors i aire condicionat
+      b.base = 0.14;
+      var aire = capa('bandpass', 420, 0.6, 2.4);
+      b.lp = filtre('lowpass', 1400, 0.5, aire.f);
+      fonts[fonts.length - 1].disconnect(); fonts[fonts.length - 1].connect(b.lp);
+      lfo(0.07, 80, aire.f.frequency);
+      capa('lowpass', 110, 0.7, 3);
+      b.tonG = guany(0.03, g);
+      var t1 = osc('sine', 118, b.tonG), t2 = osc('sine', 236), k2 = guany(0.35, b.tonG);
+      t2.connect(k2); fonts.push(t1, t2);
+      lfo(0.9, 0.008, b.tonG.gain);
+      if (salaFactor < 1) { b.lp.frequency.value = 320; b.tonG.gain.value = 0; }
+    } else if (lloc === 'passadis') { // remor molt baixa i fluorescents
+      b.base = 0.13;
+      capa('lowpass', 90, 0.7, 4);
+      capa('bandpass', 2500, 0.5, 0.05);
+      var h = guany(0.012, g), h1 = osc('sine', 50, h), h2 = osc('sine', 100); var kh = guany(0.5, h);
+      h2.connect(kh); fonts.push(h1, h2);
+    } else {                          // fora: vent suau i trànsit llunyà
+      b.base = 0.16;
+      var vent = capa('bandpass', 450, 0.8, 1.5);
+      lfo(0.09, 250, vent.f.frequency); lfo(0.13, 0.7, vent.g.gain); lfo(0.031, 0.4, vent.g.gain);
+      var tr = capa('lowpass', 160, 0.7, 3);
+      lfo(0.05, 1.4, tr.g.gain);
+      capa('highpass', 3200, 0.5, 0.04);
+    }
+    var t = ara();
+    fonts.forEach(function (f) { if (f.buffer) f.start(t, rnd(0, 1.9)); else f.start(t); });
+    return b;
+  }
+  function ambient(lloc) {
+    if (lloc == null || lloc === false) lloc = null;
+    else if (!LLOCS[lloc]) return;    // lloc desconegut: no es toca res
+    pendent.amb = lloc;
+    if (!ctx || lloc === ambLloc) return;
+    var t = ara();
+    if (ambLloc && beds[ambLloc]) {
+      var vell = beds[ambLloc]; delete beds[ambLloc];
+      rampa(vell.g.gain, 0, 1.5); aturaFonts(vell.fonts, t + 1.6);
+    }
+    ambLloc = lloc;
+    if (lloc) {
+      var b = fesBed(lloc); beds[lloc] = b;
+      rampa(b.g.gain, b.base * (lloc === 'sala' ? salaFactor : 1), 1.5);
+    }
+  }
+
+  // ---------- el SAI: brunzit i espurnes espacialitzats ----------
+  function sai_(x, y, z, nivell) {
+    x = num(x, 0); y = num(y, 0); z = num(z, 0); nivell = cl(num(nivell, 0), 0, 1);
+    pendent.sai = [x, y, z, nivell];
+    if (!ctx) return;
+    if (!sai) {
+      var p = compta(ctx.createPanner());
+      p.panningModel = 'HRTF'; p.distanceModel = 'inverse';
+      p.refDistance = 1.5; p.rolloffFactor = 1.2; p.maxDistance = 60;
+      p.connect(busFx);
+      var g = guany(0, p), trem = guany(1, g);
+      var o1 = osc('sawtooth', 100), lp = filtre('lowpass', 380, 0.9, trem); o1.connect(lp);
+      var o2 = osc('sine', 100, trem), o3 = osc('sine', 300), g3 = guany(0.12, trem); o3.connect(g3);
+      var l1 = osc('sine', 0.37), k1 = guany(6); l1.connect(k1);          // deriva lenta (cents)
+      [o1, o2, o3].forEach(function (o) { k1.connect(o.detune); });
+      var l2 = osc('sine', 4.3), k2 = guany(0.18); l2.connect(k2); k2.connect(trem.gain); // tremolor
+      var t = ara(), fonts = [o1, o2, o3, l1, l2];
+      fonts.forEach(function (o) { o.start(t); });
+      sai = { p: p, g: g, lp: lp, fonts: fonts, niv: 0, tick: setInterval(espurnes, 40) };
+    }
+    var P = sai.p;
+    if (P.positionX) {
+      var t0 = ara();
+      P.positionX.setTargetAtTime(x, t0, 0.05); P.positionY.setTargetAtTime(y, t0, 0.05); P.positionZ.setTargetAtTime(z, t0, 0.05);
+    } else if (P.setPosition) P.setPosition(x, y, z);
+    if (nivell !== sai.niv) {
+      rampa(sai.g.gain, nivell * 0.3, 0.5);
+      rampa(sai.lp.frequency, 300 + nivell * 500, 0.5);
+      sai.niv = nivell;
+    }
+  }
+  function espurnes() {
+    if (!ctx || !sai || sai.niv <= 0) return;
+    var n = sai.niv, t = ara();
+    if (Math.random() < 0.03 + n * n * 0.45) {              // espurna
+      rafega(t + rnd(0, 0.03), rnd(0.003, 0.02), 'highpass', rnd(1500, 4000), 0.7,
+        (0.05 + 0.5 * n) * rnd(0.3, 1), 0.001, sai.p);
+    }
+    if (Math.random() < 0.012 * n + (n > 0.6 ? 0.02 : 0)) {  // esclafit amb ràfega
+      rafega(t, 0.05, 'bandpass', rnd(600, 900), 1, 0.6 * n, 0.002, sai.p);
+      for (var i = 0, k = 3 + Math.floor(Math.random() * 4); i < k; i++)
+        rafega(t + rnd(0.02, 0.2), rnd(0.003, 0.012), 'highpass', rnd(2000, 5000), 0.7, 0.3 * n, 0.001, sai.p);
+    }
+    if (Math.random() < 0.05) {                               // el brunzit vacil·la una mica
+      sai.fonts[0].detune.setTargetAtTime(rnd(-12, 12) * n, t, 0.1);
+    }
+  }
+
+  // ---------- alarma d'incendi ----------
+  function alarma(on) {
+    on = !!on; pendent.alarma = on;
+    if (!ctx) return;
+    var t = ara();
+    if (on && !alarmaN) {
+      var g = guany(0, busFx), lp = filtre('lowpass', 2200, 0.7, g);
+      var o1 = osc('triangle', 800, lp), o2 = osc('square', 800), g2 = guany(0.18, lp); o2.connect(g2); o2.detune.value = 7;
+      var l = osc('sawtooth', 0.9), k = guany(220); l.connect(k); k.connect(o1.frequency); k.connect(o2.frequency); // escombrat ascendent
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.14, t + 0.15);
+      g.gain.setValueAtTime(0.14, t + 4); g.gain.linearRampToValueAtTime(0.085, t + 5);       // més suau després de 4 s
+      [o1, o2, l].forEach(function (o) { o.start(t); });
+      alarmaN = { g: g, fonts: [o1, o2, l] };
+    } else if (!on && alarmaN) {
+      rampa(alarmaN.g.gain, 0, 0.3); aturaFonts(alarmaN.fonts, t + 0.35); alarmaN = null;
+    }
+  }
+
+  // ---------- apagada ----------
+  function apagada() {
+    if (!ctx || limit('apagada', 1000)) return;
+    var t = ara();
+    to(t, 'sine', 90, 0.55, 0.004, 0.35, 38);                      // cop del contactor
+    rafega(t, 0.06, 'lowpass', 900, 0.7, 0.35, 0.002);
+    rafega(t, 0.02, 'highpass', 2500, 0.7, 0.2, 0.001);
+    var g = guany(0, busFx), lp = filtre('lowpass', 900, 1.2, g), o = osc('sawtooth', 240, lp);  // ventiladors que s'aturen
+    o.frequency.setValueAtTime(240, t + 0.05); o.frequency.exponentialRampToValueAtTime(35, t + 2.6);
+    lp.frequency.setValueAtTime(900, t); lp.frequency.exponentialRampToValueAtTime(150, t + 2.6);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.07, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.7);
+    o.start(t); o.stop(t + 2.8);
+    var g2 = guany(0, busFx), bp = filtre('bandpass', 1400, 0.8, g2), s = renou(bp);              // l'aire s'esvaeix
+    bp.frequency.setValueAtTime(1400, t); bp.frequency.exponentialRampToValueAtTime(160, t + 2.5);
+    g2.gain.setValueAtTime(0.0001, t); g2.gain.linearRampToValueAtTime(0.3, t + 0.05); g2.gain.exponentialRampToValueAtTime(0.0001, t + 2.6);
+    s.start(t, rnd(0, 1)); s.stop(t + 2.7);
+    salaFactor = 0.3;
+    var b = beds.sala;
+    if (b) { rampa(b.g.gain, b.base * salaFactor, 2.5); rampa(b.lp.frequency, 320, 2.5); rampa(b.tonG.gain, 0, 2); }
+  }
+
+  // ---------- extintor de CO2 ----------
+  function extintor() {
+    if (!ctx || limit('extintor', 1500)) return;
+    var t = ara();
+    rafega(t, 0.012, 'highpass', 2500, 0.7, 0.25, 0.001);         // clac de la palanca
+    var g = guany(0, busFx), pk = filtre('peaking', 3200, 0.8, g), hp = filtre('highpass', 500, 0.6, pk), s = renou(hp);
+    pk.gain.value = 5;
+    var p = g.gain, t0 = t + 0.03;
+    p.setValueAtTime(0.0001, t0); p.linearRampToValueAtTime(0.38, t0 + 0.06); p.linearRampToValueAtTime(0.32, t0 + 0.5);
+    p.linearRampToValueAtTime(0.3, t0 + 2.6);
+    for (var tt = t0 + 2.6; tt < t0 + 3.35; tt += rnd(0.04, 0.09))  // cua que escup
+      p.linearRampToValueAtTime(rnd(0.02, 0.28) * (1 - (tt - t0 - 2.6) / 0.85), tt + 0.02);
+    p.linearRampToValueAtTime(0.0001, t0 + 3.5);
+    s.start(t0, rnd(0, 1)); s.stop(t0 + 3.6);
+    var gl = guany(0, busFx), lp = filtre('lowpass', 260, 0.7, gl), s2 = renou(lp);   // cos greu
+    gl.gain.setValueAtTime(0.0001, t0); gl.gain.linearRampToValueAtTime(0.9, t0 + 0.05);
+    gl.gain.exponentialRampToValueAtTime(0.25, t0 + 0.6); gl.gain.linearRampToValueAtTime(0.2, t0 + 2.6);
+    gl.gain.exponentialRampToValueAtTime(0.0001, t0 + 3.4);
+    s2.start(t0, rnd(0, 1)); s2.stop(t0 + 3.5);
+  }
+
+  // ---------- sons curts ----------
+  function pas() {
+    if (!ctx || limit('pas', 120)) return;
+    var t = ara(), v = rnd(0.7, 1);
+    rafega(t, rnd(0.06, 0.1), 'lowpass', rnd(450, 900), 0.8, 0.5 * v, 0.004);
+    to(t, 'sine', rnd(90, 120), 0.12 * v, 0.003, 0.07, 55);
+    if (Math.random() < 0.5) rafega(t + rnd(0.03, 0.06), 0.03, 'bandpass', rnd(1800, 3000), 1.5, 0.05 * v, 0.002);
+  }
+  function tossida(t, v) {
+    var g = guany(0, busFx), f1 = filtre('bandpass', rnd(380, 520), 1.4, g), k = guany(0.6, g), f2 = filtre('bandpass', rnd(1100, 1500), 2, k);
+    var s = renou(); s.connect(f1); s.connect(f2);                // dos formants
+    var p = g.gain;
+    p.setValueAtTime(0.0001, t); p.linearRampToValueAtTime(1.6 * v, t + 0.012);
+    p.exponentialRampToValueAtTime(0.5 * v, t + 0.07); p.linearRampToValueAtTime(0.6 * v, t + 0.1);
+    p.exponentialRampToValueAtTime(0.0001, t + 0.3);
+    s.start(t, rnd(0, 1.5)); s.stop(t + 0.35);
+    var gv = guany(0, busFx), lp = filtre('lowpass', 700, 1, gv);  // una mica de veu
+    to(t, 'sawtooth', rnd(120, 160), 0.05 * v, 0.01, 0.18, 90, lp);
+  }
+  function tos() {
+    if (!ctx || limit('tos', 2500)) return;
+    var t = ara() + 0.02, n = Math.random() < 0.5 ? 2 : 3;
+    for (var i = 0; i < n; i++) { tossida(t, i === 0 ? 1 : rnd(0.6, 0.85)); t += rnd(0.3, 0.45); }
+  }
+  function porta() {
+    if (!ctx || limit('porta', 300)) return;
+    var t = ara();
+    rafega(t, 0.025, 'highpass', 2200, 0.7, 0.35, 0.001);           // barra antipànic
+    to(t + 0.005, 'triangle', 1150, 0.08, 0.002, 0.12); to(t + 0.005, 'sine', 1870, 0.05, 0.002, 0.09);
+    var t2 = t + rnd(0.32, 0.4);                                     // la porta pesada tanca
+    to(t2, 'sine', 75, 0.7, 0.005, 0.45, 42); to(t2, 'triangle', 140, 0.15, 0.004, 0.2, 90);
+    rafega(t2, 0.18, 'lowpass', 320, 0.8, 0.9, 0.003);
+    rafega(t2, 0.05, 'bandpass', 1200, 1, 0.15, 0.002);
+    var t3 = t2 + 0.22;                                              // pestell
+    rafega(t3, 0.015, 'highpass', 3000, 0.7, 0.25, 0.001); to(t3, 'sine', 2300, 0.04, 0.001, 0.05);
+    rafega(t3 + 0.05, 0.012, 'highpass', 2600, 0.7, 0.15, 0.001);
+  }
+  function radio(inici) {
+    if (!ctx || limit('radio', 150)) return;
+    var t = ara(), ini = inici !== false;
+    var bus = guany(1, busFx), bp = filtre('bandpass', 1800, 0.6, bus);   // banda estreta de walkie
+    rafega(t, ini ? 0.09 : 0.22, 'bandpass', 2400, 0.7, 0.14, 0.003, bp);  // squelch
+    if (ini) to(t + 0.03, 'sine', 1250, 0.08, 0.004, 0.07, 1650, bp);
+    else { to(t + 0.02, 'sine', 1600, 0.08, 0.003, 0.06, null, bp); to(t + 0.1, 'sine', 1050, 0.08, 0.003, 0.08, null, bp); }
+  }
+  function nota(t, f, v, d, dest) { to(t, 'sine', f, v, 0.008, d, null, dest); to(t, 'triangle', f * 2, v * 0.18, 0.008, d * 0.6, null, dest); }
+  function ok() { if (!ctx || limit('ok', 80)) return; var t = ara(); nota(t, 659.3, 0.1, 0.25); nota(t + 0.09, 987.8, 0.09, 0.4); }
+  function ko() {
+    if (!ctx || limit('ko', 80)) return;
+    var t = ara(), lp = filtre('lowpass', 900, 0.7, busFx);
+    nota(t, 311.1, 0.13, 0.18, lp); nota(t + 0.11, 233.1, 0.13, 0.35, lp);
+  }
+  function tecla() {
+    if (!ctx || limit('tecla', 25)) return;
+    rafega(ara(), rnd(0.004, 0.009), 'highpass', rnd(2500, 4500), 0.7, rnd(0.015, 0.025), 0.0008);
+  }
+  function ascensor() {
+    if (!ctx || limit('ascensor', 300)) return;
+    var t = ara();
+    to(t, 'sine', 880, 0.16, 0.003, 1.6); to(t, 'sine', 1768.8, 0.04, 0.002, 0.6); to(t, 'sine', 2640, 0.015, 0.002, 0.3);
+  }
+  function objectiu() {
+    if (!ctx || limit('objectiu', 300)) return;
+    var t = ara(), lp = filtre('lowpass', 3000, 0.7, busFx);
+    [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
+      to(t + i * 0.07, 'sine', f, 0.06, 0.01, 1.1, null, lp); to(t + i * 0.07, 'sine', f * 1.003, 0.03, 0.01, 0.9, null, lp);
+    });
+  }
+  function bombers() {
+    if (!ctx || limit('bombers', 6000)) return;
+    var t = ara(), D = 8, g = guany(0, busFx), lp = filtre('lowpass', 500, 0.7, g);
+    var o1 = osc('sawtooth', 435), go1 = guany(0.35, lp), o2 = osc('triangle', 435, lp); o1.connect(go1);
+    var dl = compta(ctx.createDelay(1)), fb = guany(0.28), ge = guany(0.35, g);   // eco de carrer
+    dl.delayTime.value = 0.13; lp.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(ge);
+    for (var tt = t, i = 0; tt < t + D; tt += 0.55, i++) {           // dos tons, una mica més aguts en acostar-se
+      var f = (i % 2 ? 580 : 435) * (0.97 + 0.03 * (tt - t) / D);
+      o1.frequency.setValueAtTime(f, tt); o2.frequency.setValueAtTime(f, tt);
+    }
+    lp.frequency.setValueAtTime(500, t); lp.frequency.exponentialRampToValueAtTime(2600, t + D - 0.5);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + D - 0.8);
+    g.gain.linearRampToValueAtTime(0.16, t + D - 0.6); g.gain.linearRampToValueAtTime(0.0001, t + D);
+    o1.start(t); o2.start(t); o1.stop(t + D + 0.05); o2.stop(t + D + 0.05);
+  }
+  function cop() {
+    if (!ctx || limit('cop', 120)) return;
+    var t = ara();
+    to(t, 'sine', 95, 0.6, 0.003, 0.28, 48);
+    rafega(t, 0.09, 'lowpass', 450, 0.8, 0.7, 0.002);
+    rafega(t + 0.01, 0.06, 'bandpass', 900, 1.2, 0.18, 0.002);       // cartró
+    rafega(t + 0.12, 0.04, 'bandpass', 1400, 2, 0.05, 0.002);
+  }
+
+  // ---------- bucles amb rellotge: cor i respiració ----------
+  function batega(t) {
+    var b = cor.bus, d = Math.min(0.3, 0.36 * 60 / cor.act);
+    [[t, 1], [t + d, 0.6]].forEach(function (x) {                   // lub-dub
+      to(x[0], 'sine', 62, 0.9 * x[1], 0.01, 0.2, 40, b);
+      to(x[0], 'sine', 125, 0.3 * x[1], 0.006, 0.09, 80, b);
+      rafega(x[0], 0.05, 'lowpass', 160, 0.7, 0.5 * x[1], 0.006, b);
+    });
+  }
+  function alena(t) {
+    var b = resp.bus, ins = rnd(0.8, 1.0), ex = rnd(1.0, 1.25), t2 = t + ins + 0.15;
+    var g = guany(0, b), f = filtre('bandpass', 900, 0.8, g), s = renou(f);         // inspiració
+    f.frequency.setValueAtTime(900, t); f.frequency.linearRampToValueAtTime(1500, t + ins);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.5, t + ins * 0.8); g.gain.linearRampToValueAtTime(0.0001, t + ins);
+    s.start(t, rnd(0, 1)); s.stop(t + ins + 0.05);
+    var g2 = guany(0, b), f2 = filtre('bandpass', 650, 0.6, g2), s2 = renou(f2);    // expiració
+    f2.frequency.setValueAtTime(650, t2); f2.frequency.linearRampToValueAtTime(450, t2 + ex);
+    g2.gain.setValueAtTime(0.0001, t2); g2.gain.linearRampToValueAtTime(0.6, t2 + 0.12); g2.gain.exponentialRampToValueAtTime(0.0001, t2 + ex);
+    s2.start(t2, rnd(0, 1)); s2.stop(t2 + ex + 0.05);
+    return ins + 0.15 + ex + rnd(0.15, 0.35);                       // ≈ 2,5 s per cicle (0,4 Hz)
+  }
+  function programa() {
+    if (!ctx) return;
+    var t = ara(), fi = t + 0.2;
+    if (cor && cor.on) while (cor.prox < fi) {
+      if (cor.prox < t) cor.prox = t + 0.02;                          // pestanya adormida: no acumula
+      batega(cor.prox); cor.act += (cor.obj - cor.act) * 0.25; cor.prox += 60 / cor.act;
+    }
+    if (resp && resp.on) while (resp.prox < fi) {
+      if (resp.prox < t) resp.prox = t + 0.02;
+      resp.prox += alena(resp.prox);
+    }
+    if (!(cor && cor.on) && !(resp && resp.on)) { clearInterval(rellotge); rellotge = null; }
+  }
+  function engegaRellotge() { if (!rellotge) rellotge = setInterval(programa, 25); }
+  function cor_(on, bpm) {
+    on = !!on; var obj = cl(num(bpm, 80), 40, 200);
+    pendent.cor = [on, obj];
+    if (!ctx) return;
+    if (!cor) cor = { bus: guany(0, busFx), on: false, act: obj, obj: obj, prox: 0 };
+    cor.obj = obj;
+    if (on && !cor.on) { cor.on = true; cor.act = obj; cor.prox = ara() + 0.05; rampa(cor.bus.gain, 0.55, 0.3); engegaRellotge(); }
+    else if (!on && cor.on) { cor.on = false; rampa(cor.bus.gain, 0, 0.3); }
+  }
+  function respira(on) {
+    on = !!on; pendent.resp = on;
+    if (!ctx) return;
+    if (!resp) resp = { bus: guany(0, busFx), on: false, prox: 0 };
+    if (on && !resp.on) { resp.on = true; resp.prox = ara() + 0.05; rampa(resp.bus.gain, 0.35, 0.5); engegaRellotge(); }
+    else if (!on && resp.on) { resp.on = false; rampa(resp.bus.gain, 0, 0.4); }
+  }
+
+  // ---------- reinici (tornar a jugar) i estat per depurar ----------
+  function reinicia() {
+    ambient(null); alarma(false); cor_(false); respira(false);
+    if (sai) { rampa(sai.g.gain, 0, 0.3); sai.niv = 0; }
+    salaFactor = 1; pendent = {};
+  }
+  function estat() {
+    return { actiu: !!ctx, estat: ctx ? ctx.state : 'sense-audio', nodes: nNodes, errors: errs.slice(),
+      ambient: ambLloc, sai: sai ? sai.niv : 0, alarma: !!alarmaN, cor: !!(cor && cor.on),
+      respira: !!(resp && resp.on), salaFactor: salaFactor, volum: vol, mut: mutat };
+  }
+
+  // cada funció pública: mai no llança cap error cap a fora
+  function api(fn) {
+    return function () {
+      try { return fn.apply(null, arguments); }
+      catch (e) { if (errs.length < 50) errs.push(String((e && e.message) || e)); }
+    };
+  }
+  window.SO = {
+    inicia: api(inicia), volum: api(volum), mut: api(mut), oient: api(oient), ambient: api(ambient),
+    sai: api(sai_), alarma: api(alarma), apagada: api(apagada), extintor: api(extintor),
+    pas: api(pas), tos: api(tos), porta: api(porta), radio: api(radio), ok: api(ok), ko: api(ko),
+    tecla: api(tecla), ascensor: api(ascensor), objectiu: api(objectiu), bombers: api(bombers),
+    cop: api(cop), cor: api(cor_), respira: api(respira), reinicia: api(reinicia), _estat: api(estat)
+  };
+})();
+</script>
+<script>// El monitor de la sala (paret del fons, a la dreta del SAI). Una sola funció per a les dues bandes:
+// el visor la crida cada fracció de segon (CanvasTexture) i pantalla_png.py en fa la imatge fixa per a la foto 360 de Blender.
+// t: segons des que comença; evac: true quan ja s'ha ordenat evacuar.
+function dibuixaPantalla(x, W, H, t, evac) {
+  const verd = '#3ddc84', ambre = '#ffb020', verm = '#ff4040', gris = '#6b7785', blanc = '#e8eef2';
+  const parpa = Math.floor(t * 2) % 2 === 0;
+  x.fillStyle = '#05080b'; x.fillRect(0, 0, W, H);
+  x.font = 'bold 22px Menlo, Consolas, monospace'; x.textBaseline = 'middle';
+  // capçalera
+  x.fillStyle = '#0d141b'; x.fillRect(0, 0, W, 46);
+  x.fillStyle = blanc; x.fillText('CPD-1 · MONITORIZACIÓN', 18, 24);
+  const s = 9 * 3600 + 14 * 60 + Math.floor(t), hh = String(Math.floor(s / 3600)).padStart(2, '0'),
+        mm = String(Math.floor(s / 60) % 60).padStart(2, '0'), ss = String(s % 60).padStart(2, '0');
+  x.textAlign = 'right'; x.fillStyle = gris; x.fillText(`LUN ${hh}:${mm}:${ss}`, W - 18, 24); x.textAlign = 'left';
+  // banda d'alarma
+  x.fillStyle = parpa ? '#7a0d0d' : '#3a0707'; x.fillRect(0, 46, W, 52);
+  x.fillStyle = '#fff'; x.font = 'bold 26px Menlo, Consolas, monospace';
+  x.fillText(evac ? '▲ EVACUACIÓN GENERAL · SALIR POR LA PUERTA' : '▲ ALARMA · HUMO EN LA SALA · SAI-01', 18, 72);
+  // gràfic de temperatura de la bateria del SAI
+  const gx = 18, gy = 118, gw = W * 0.62, gh = H - gy - 20;
+  x.strokeStyle = '#1b2631'; x.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) { x.beginPath(); x.moveTo(gx, gy + gh * i / 4); x.lineTo(gx + gw, gy + gh * i / 4); x.stroke(); }
+  x.font = '16px Menlo, Consolas, monospace'; x.fillStyle = gris;
+  x.fillText('SAI-01 · TEMPERATURA BATERÍA (°C) · 15 min', gx + 4, gy + 14);
+  const tmin = 20, tmax = 100, y = v => gy + gh - (v - tmin) / (tmax - tmin) * gh;
+  x.setLineDash([8, 6]); x.strokeStyle = ambre; x.beginPath(); x.moveTo(gx, y(45)); x.lineTo(gx + gw, y(45)); x.stroke(); x.setLineDash([]);
+  x.fillStyle = ambre; x.fillText('UMBRAL 45', gx + gw - 110, y(45) - 12);
+  const N = 120, temp = i => {             // estable a 31 °C, i de cop puja (i segueix pujant amb el temps)
+    const u = i / N, k = Math.max(0, u - 0.55) / 0.45;
+    return 31 + Math.sin(i * 1.7) * 0.6 + k * k * (56 + Math.min(14, t * 0.08)) + Math.sin(i * 0.9 + t * 3) * k * 1.5;
+  };
+  x.lineWidth = 3; x.beginPath();
+  for (let i = 0; i <= N; i++) { const px = gx + gw * i / N, py = y(temp(i)); i ? x.lineTo(px, py) : x.moveTo(px, py); }
+  x.strokeStyle = verm; x.stroke();
+  const ara = temp(N);
+  x.fillStyle = verm; x.beginPath(); x.arc(gx + gw, y(ara), 7, 0, 7); x.fill();
+  x.font = 'bold 54px Menlo, Consolas, monospace'; x.fillStyle = parpa ? verm : '#ff8080';
+  x.fillText(`${Math.round(ara)} °C`, gx + 14, gy + 62);
+  // columna dreta: estat
+  const cx = gx + gw + 26, cw = W - cx - 18;
+  x.font = 'bold 18px Menlo, Consolas, monospace';
+  const files = [['SAI-01', 'FALLO BATERÍA', verm], ['CARGA SAI', '64 %', ambre], ['AUTONOMÍA', '12 min', ambre],
+                 ['DETECTOR TECHO', 'HUMO', verm], ['CLIMA CRAC-1', 'OK', verd], ['EXTINCIÓN', evac ? 'BOMBEROS AVISADOS' : 'MANUAL', evac ? ambre : gris]];
+  files.forEach(([a, b, c], i) => {
+    const yy = gy + 6 + i * 40;
+    x.fillStyle = '#0d141b'; x.fillRect(cx, yy, cw, 34);
+    x.fillStyle = c; x.fillRect(cx, yy, 5, 34);
+    x.fillStyle = gris; x.fillText(a, cx + 14, yy + 17);
+    x.textAlign = 'right'; x.fillStyle = (c === verm && !parpa) ? '#ff9090' : c; x.fillText(b, cx + cw - 10, yy + 17); x.textAlign = 'left';
+  });
+  // els racks: dotze quadrets
+  const ry = gy + 6 + 6 * 40 + 8, rw = (cw - 5 * 6) / 6;
+  for (let i = 0; i < 12; i++) {
+    const rx = cx + (i % 6) * (rw + 6), r2 = ry + Math.floor(i / 6) * 34;
+    const calent = i === 5 || i === 11;
+    x.fillStyle = calent ? (parpa ? '#5a1010' : '#2a0808') : '#0f2a1a'; x.fillRect(rx, r2, rw, 28);
+    x.fillStyle = calent ? verm : verd; x.font = 'bold 14px Menlo, Consolas, monospace';
+    x.textAlign = 'center'; x.fillText('R' + String(i + 1).padStart(2, '0'), rx + rw / 2, r2 + 14); x.textAlign = 'left';
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'gltf';
+
+const B2T = (x, y, z) => new THREE.Vector3(x, z, -y);       // Blender (z amunt) → three (y amunt)
+const $ = id => document.getElementById(id);
+const ULL_DRET = 1.62, ULL_AJUP = 0.95;
+const SO = window.SO || new Proxy({}, { get: () => () => {} });
+
+// ======================================================================================================
+// LES PREGUNTES (contingut: libro, págs. 82-85; la mateixa redacció que la sessió 1 de la U4)
+// ======================================================================================================
+const Q = {
+  gravedad: { nom: 'La gravedad', codi: [['p', '> sensor SAI-01 --estado'], ['w', '  ALARMA · BAT 87 °C · humo en la sala de servidores'],
+      ['t', '  Solo humo, en un sitio. Hay extintores a mano y gente formada en esta planta.']],
+    vari: 'emergencia.gravedad', nota: '// ahora mismo, ¿qué gravedad tiene?',
+    ops: [
+      { t: 'conato', ok: true, per: 'Un sitio y un momento: se controla enseguida con lo que hay a mano, un extintor. Si no basta, la emergencia sube de nivel.' },
+      { t: 'emergencia_parcial', per: 'Aún no. Parcial es una zona entera que necesita a los equipos de emergencia; aquí todavía basta lo que hay a mano. El error: subir el nivel antes de tiempo.' },
+      { t: 'emergencia_general', per: 'Todavía no. General es todo el centro, con ayuda de fuera y evacuación. El error: alarmar a 120 personas por algo que se apaga con un extintor.' }],
+    ref: 'Libro, pág. 83, tabla 4.3', apres: 'La gravedad: conato (un sitio, con lo que hay a mano) · parcial (una zona, los equipos) · general (todo el centro, ayuda de fuera, evacuación).' },
+  primera: { nom: 'El extintor', radio: ['Toni · técnico de la sala', '«¡Jefe! El humo sale por la rejilla del SAI. Tengo un extintor de CO₂ aquí mismo. ¿Quién tiene que intentar apagarlo?»'],
+    codi: [['r', '📻 Toni: «Tengo un extintor de CO₂ aquí mismo.»']], vari: 'conato.lo_apaga', nota: '// ¿quién intenta controlarlo ahora?',
+    ops: [
+      { t: 'jefe_emergencia   // tú', per: 'No. Tú no apagas: decides y coordinas. Si te pones con el extintor, nadie decide si se evacua ni pide ayuda fuera. El error: creer que quien manda lo hace todo.' },
+      { t: 'esperar_a_los_bomberos()', per: 'No. Un conato se controla con lo que hay a mano: mientras esperas, crece. El error: no actuar en el momento en que todavía es fácil.' },
+      { t: 'primera_intervencion   // Toni y los de su zona', ok: true, per: 'Eso: los de esa zona, formados, llegan enseguida con los extintores portátiles. Tú, que eres el jefe o la jefa de emergencia, coordinas.' }],
+    ref: 'Libro, pág. 84, tabla 4.5', apres: 'La primera intervención (los de la zona) llega con los extintores; si no basta, la segunda.' },
+  segunda: { nom: 'Si no basta', radio: ['Toni · técnico de la sala', '«Lo he vaciado entero… y sigue saliendo humo. Ya no puedo con él.»'],
+    codi: [['r', '📻 Toni: «Lo he vaciado entero y sigue saliendo humo.»'], ['w', '  el conato no se ha controlado']], vari: 'entra_ahora', nota: '// ¿quién entra ahora?',
+    ops: [
+      { t: 'toni.coger_otro_extintor()', per: 'No. Si un extintor entero no ha bastado, insistir solo es perder tiempo y respirar humo. El error: no subir de nivel cuando toca.' },
+      { t: 'segunda_intervencion   // dirige: jefe_intervencion', ok: true, per: 'Si la primera no basta, entra la segunda intervención, con más medios, y apoya a los bomberos cuando llegan. En el sitio la dirige el jefe o la jefa de intervención.' },
+      { t: 'primeros_auxilios', per: 'No. Ese equipo atiende a los heridos; no apaga. El error: mezclar los papeles.' }],
+    ref: 'Libro, pág. 84, tabla 4.5', apres: 'Si la primera intervención no basta, entra la segunda, con los bomberos, dirigida por el jefe o la jefa de intervención.' },
+  jefe: { nom: 'El teléfono', codi: [['p', '> rol.actual'], ['t', '  "jefe_emergencia"'], ['c', '  // el extintor no ha bastado y el humo llena el techo']],
+    vari: 'jefe_emergencia.hace', nota: '// y tú, ¿qué haces ahora?',
+    ops: [
+      { t: 'dirigir_la_salida_en_la_puerta()', per: 'Eso es del equipo de alarma y evacuación. El error: ocupar un papel que ya tiene dueño y dejar el tuyo vacío.' },
+      { t: 'decidir_evacuar(); pedir_ayuda_fuera()', ok: true, per: 'Eso es lo tuyo: decides evacuar y pides ayuda fuera (los bomberos). Ahora ya es una emergencia general: todo el centro, ayuda de fuera, evacuación.' },
+      { t: 'ayudar_a_toni_con_otro_extintor()', per: 'No te toca. Si te pones a apagar, nadie decide si se evacua ni pide ayuda fuera. El error: hacer el trabajo del equipo en vez de mandar.' }],
+    ref: 'Libro, pág. 84, tabla 4.5 · pág. 83, tabla 4.3', apres: 'El jefe o la jefa de emergencia no apaga: decide evacuar y pide ayuda fuera.' },
+  discos: { nom: 'Los discos', codi: [['p', '> backup.discos --ubicacion cabina-02'], ['t', '  Las copias de seguridad de toda la empresa. Están aquí mismo.']],
+    vari: 'evacuacion.llevar_discos', nota: '// ¿te los llevas?',
+    ops: [
+      { t: 'true    // valen más que el edificio', per: 'No. Cada segundo recogiendo es un segundo más dentro, con humo. El error: poner las cosas por delante de las personas.' },
+      { t: 'tiempo > 30 ? true : false', per: 'No. En una emergencia no sabes cuánto tiempo queda: no se recoge nada, tampoco «si da tiempo». El error: calcular el riesgo a ojo.' },
+      { t: 'false   // se sale sin nada', ok: true, per: 'En una evacuación no se recoge nada ni se vuelve a buscar nada: ni discos, ni portátil, ni el abrigo. Las copias se recuperan; las personas, no.' }],
+    ref: 'Libro, pág. 85, figura 4.2', apres: 'Se sale cuando lo ordenan, sin recoger nada y sin volver a entrar.' },
+  humo: { nom: 'El humo', codi: [['p', '> sensor.techo --humo'], ['w', '  capa de humo a 1,9 m · bajando'], ['t', '  La salida está al otro lado de la sala.']],
+    vari: 'salir.como', nota: '// ¿cómo cruzas la sala?',
+    ops: [
+      { t: 'agachado(); sin_correr()', ok: true, per: 'El humo caliente sube: abajo queda el aire más limpio. Se cruza agachado, sin correr y sin abrir ventanas. Pulsa C para agacharte.' },
+      { t: 'de_pie(); correr()', per: 'No. Corriendo te caes, empujas a otros y respiras más humo. El error: el pánico; se sale sin correr.' },
+      { t: 'abrir_ventana(); esperar()', per: 'No. El aire que entra aviva el fuego: las ventanas, cerradas. El error: creer que ventilar ayuda.' }],
+    ref: 'Libro, pág. 85, figura 4.2', apres: 'Con humo, agachado; sin correr y con las ventanas cerradas.' },
+  puerta: { nom: 'La puerta', codi: [['p', '> puerta.emergencia --revisar'], ['t', '  barra antipánico · señal SALIDA con luz de emergencia']],
+    vari: 'puerta.apertura', nota: '// ¿cómo tiene que abrir una puerta de emergencia?',
+    ops: [
+      { t: 'corredera_automatica', per: 'No. Nunca corredera ni giratoria: si falla la luz o la gente empuja, no se abre. El error: elegir la más cómoda para un día normal.' },
+      { t: 'hacia_dentro, con_llave', per: 'No. Con la gente empujando, una puerta hacia dentro no se abre; y con llave, depende de que alguien la tenga. El error: cerrarla para que no entre nadie.' },
+      { t: 'hacia_fuera, sin_llave', ok: true, per: 'Hacia fuera y sin llave, con la barra antipánico, señalizada y con luz de emergencia. Empújala.' }],
+    ref: 'Libro, pág. 85, figura 4.3 · RD 486/1997, anexo I.A.10', apres: 'Puertas de emergencia: hacia fuera y sin llave, nunca correderas ni giratorias, señalizadas y con luz de emergencia.' },
+  herido: { nom: 'Un herido', radio: ['Laura · equipo de alarma y evacuación', '«Jefe, en la escalera hay un técnico que se ha quemado la mano con el SAI. ¿Quién se ocupa de él?»'],
+    codi: [['r', '📻 Laura: «Un técnico se ha quemado la mano.»']], vari: 'herido.lo_atiende', nota: '// ¿quién lo atiende?',
+    ops: [
+      { t: 'jefe_emergencia   // tú, que estás cerca', per: 'No. Tú sigues mandando: si te quedas curando, nadie coordina la evacuación. El error: dejar tu papel vacío.' },
+      { t: 'primeros_auxilios', ok: true, per: 'El equipo de primeros auxilios lo atiende hasta que llega la ambulancia. Qué se hace con un herido, lo verás en la sesión siguiente (proteger, avisar, socorrer).' },
+      { t: 'segunda_intervencion', per: 'No. Están con el fuego, con los bomberos. El error: sacar a un equipo de su sitio.' }],
+    ref: 'Libro, pág. 84, tabla 4.5', apres: 'Los heridos, al equipo de primeros auxilios, hasta que llega la ambulancia.' },
+  recuento: { nom: 'El recuento', radio: ['Laura · equipo de alarma y evacuación', '«Ya estamos todos en el punto de reunión, en el aparcamiento. Bueno… ¿estamos todos?»'],
+    codi: [['p', '> punto_de_reunion --estado'], ['t', '  aparcamiento delantero · 118 personas… ¿o 120?']], vari: 'recuento.lo_hace', nota: '// ¿quién comprueba que no falta nadie?',
+    ops: [
+      { t: 'los_bomberos', per: 'No. Los bomberos vienen a apagar y a rescatar; contar a la plantilla es cosa de la empresa. El error: creer que la emergencia es solo de los de fuera.' },
+      { t: 'cada_uno_se_va_a_casa()', per: 'No. Si alguien se va sin que lo cuenten, se le puede dar por desaparecido y buscarlo dentro. Nadie se va hasta que se ha contado.' },
+      { t: 'equipo_alarma_y_evacuacion', ok: true, per: 'Da la alarma, dirige la salida y cuenta a la gente en el punto de reunión, para saber enseguida si falta alguien.' }],
+    ref: 'Libro, pág. 84, tabla 4.5 · pág. 85', apres: 'En el punto de reunión, el equipo de alarma y evacuación cuenta que no falte nadie.' },
+};
+
+// les passes del joc, en ordre. on: punt on anar (Blender x, y); pos: l'objecte; r: radi per apuntar-hi
+const PASSES = [
+  { id: 'sai', q: 'gravedad', zona: 'sala', on: [0, 5.6], pos: [0, 6.0, 1.1], r: 0.9, obj: 'Ve al <em>SAI</em>, al fondo de la sala: de ahí sale el humo.' },
+  { id: 'primera', q: 'primera', radio: true, obj: 'Responde a Toni por radio.' },
+  { id: 'segunda', q: 'segunda', radio: true, espera: 6.5, obj: 'Toni lo intenta con el extintor…' },
+  { id: 'telefono', q: 'jefe', zona: 'sala', on: [3.4, 1.2], pos: [3.9, 1.15, 1.35], r: 0.5, obj: 'Ve al <em>teléfono de emergencias</em>: pared de la derecha, junto a la entrada.' },
+  { id: 'discos', q: 'discos', zona: 'sala', on: [1.15, 2.05], pos: [1.5, 2.05, 1.3], r: 0.5, obj: 'De camino, la <em>cabina de discos</em> de las copias: primera fila de la derecha.' },
+  { id: 'humo', q: 'humo', zona: 'sala', on: [0, 3.4], pos: [0, 3.6, 2.3], r: 1.3, obj: 'Ve al <em>centro de la sala</em> y mira el humo del techo.' },
+  { id: 'puerta', q: 'puerta', zona: 'sala', on: [0, 0.55], pos: [0, -0.05, 1.15], r: 0.75, obj: 'Ve a la <em>puerta de salida</em>, por donde has entrado. Agachado.' },
+  { id: 'herido', q: 'herido', radio: true, espera: 2.5, obj: 'Responde a Laura por radio.' },
+  { id: 'salir', zona: 'pas', obj: 'Sal del edificio. ¿Por dónde? <em>El plano de evacuación</em> te lo dice (E sobre el plano). Y anota los fallos que veas en el pasillo.' },
+  { id: 'recuento', q: 'recuento', radio: true, espera: 1.0, obj: 'Punto de reunión.' },
+];
+PASSES.forEach(p => { if (p.pos) p.c = B2T(...p.pos); });
+const NDEC = PASSES.filter(p => p.q).length;
+
+// el que es pot inspeccionar al passadís (E): tres errors, una trampa i coses ben fetes
+const INSP = [
+  { id: 'senyal', pos: [-1.45, -0.12, 2.35], r: 0.5, nom: 'la señal de SALIDA', fallo: true,
+    txt: 'Esta señal de SALIDA apunta al ascensor. Una señal lleva siempre a la salida de emergencia, nunca al ascensor: con humo y sin luz, la gente la sigue sin pensar.', ref: 'Libro, pág. 85 · RD 486/1997, anexo I.A.10' },
+  { id: 'cajas', pos: [5.8, -1.85, 0.6], r: 0.9, nom: 'las cajas', fallo: true,
+    txt: 'Cajas en medio del pasillo. Las vías de evacuación tienen que estar libres: en la huida, la gente tropieza y se forma un tapón.', ref: 'RD 486/1997, anexo I.A.10' },
+  { id: 'corredera', pos: [2.7, -2.42, 1.2], r: 0.9, nom: 'la puerta de cristal', fallo: true, decisio: true,
+    txt: 'Pone SALIDA, pero es una puerta corredera. Una salida de emergencia nunca puede ser corredera ni giratoria: si falla la luz o la gente empuja, no se abre.', ref: 'Libro, pág. 85, figura 4.3 · RD 486/1997, anexo I.A.10' },
+  { id: 'ascensor', pos: [-7.4, -2.42, 1.1], r: 0.8, nom: 'el ascensor', trampa: true,
+    txt: 'Nunca el ascensor en una emergencia: se puede quedar parado sin luz (y la luz acaba de irse) y el hueco se llena de humo. Siempre la escalera.', ref: 'Libro, pág. 85, figura 4.2' },
+  { id: 'extintor', pos: [3.9, -0.22, 0.75], r: 0.45, nom: 'el extintor', bo: true, txt: 'Bien: extintor señalizado, a la vista y a mano. No es cosa tuya ahora: tú sales.' },
+  { id: 'pulsador', pos: [-2.6, -0.13, 1.45], r: 0.35, nom: 'el pulsador de alarma', bo: true, txt: 'Bien: el pulsador de alarma, rojo y a la vista. La alarma ya suena.' },
+  { id: 'planop', pos: [0, -2.47, 1.55], r: 0.6, nom: 'el plano de evacuación', plano: 'pas' },
+  { id: 'salida', pos: [8.98, -1.3, 1.1], r: 0.7, nom: 'la salida de emergencia', sortida: true },
+  { id: 'oficina1', pos: [-4.6, -2.45, 1.05], r: 0.55, nom: 'la puerta de Desarrollo', bo: true, neutre: true, txt: 'Una oficina: ya está vacía, el equipo de alarma y evacuación ha pasado. No es una salida.' },
+  { id: 'oficina2', pos: [7.5, -2.45, 1.05], r: 0.55, nom: 'la puerta de Reuniones', bo: true, neutre: true, txt: 'Una sala de reuniones, vacía. No es una salida.' },
+];
+const INSP_SALA = [ { id: 'planos', pos: [-1.5, 7.17, 1.75], r: 0.65, nom: 'el plano de evacuación', plano: 'sala' } ];
+[...INSP, ...INSP_SALA].forEach(o => { o.c = B2T(...o.pos); });
+const NFALLOS = INSP.filter(o => o.fallo).length;
+
+// ======================================================================================================
+// RENDER
+// ======================================================================================================
+const canvas = $('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+let qualitat = localStorage.getItem('codigoHumo.q') || (matchMedia('(pointer: coarse)').matches ? 'baja' : 'alta');
+const camera = new THREE.PerspectiveCamera(72, 1, 0.04, 60);
+camera.rotation.order = 'YXZ';
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x020202);
+
+// uniformes compartits pels materials cuits (la llum, la rotativa, la brasa i el fum)
+const U = {
+  uLlum: { value: 1 }, uBPos: { value: B2T(2.0, 7.0, 2.62) }, uBDir: { value: new THREE.Vector3(1, 0, 0) }, uBOn: { value: 0 },
+  uFumH: { value: 3.2 }, uFumD: { value: 0 }, uFumC: { value: new THREE.Color(0x141312) }, uSai: { value: B2T(0.25, 6.35, 1.95) },
+  uBrasa: { value: 1 }, uT: { value: 0 }, uPasLlum: { value: 1 },
+};
+function pegat(m, zona) {
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = 'varying vec3 vW;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n  vW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = `varying vec3 vW;
+uniform float uLlum, uBOn, uFumH, uFumD, uBrasa, uT, uPasLlum; uniform vec3 uBPos, uBDir, uFumC, uSai;
+` + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+  {
+    vec3 alb = diffuseColor.rgb;
+    ${zona === 0 ? `
+    vec3 c = alb * uLlum;
+    vec3 L = vW - uBPos; float d = max(length(L), 0.05);
+    float con = smoothstep(0.78, 0.96, dot(L / d, uBDir));
+    c += uBOn * alb * vec3(1.7, 0.06, 0.03) * (con * 3.2 + 0.22) / (1.0 + 0.10 * d * d);
+    float db = length(vW - uSai);
+    c += alb * vec3(1.0, 0.36, 0.08) * uBrasa * (0.85 + 0.15 * sin(uT * 23.0) * sin(uT * 7.1)) * 0.9 / (1.0 + 1.6 * db * db);
+    float s = smoothstep(uFumH - 0.2, uFumH + 0.7, vW.y) * uFumD;
+    c = mix(c, uFumC, s * 0.9);` : `
+    vec3 c = alb * uPasLlum;`}
+    diffuseColor.rgb = c;
+  }`);
+  };
+  m.customProgramCacheKey = () => 'cuit' + zona;
+}
+
+// ---------- la sala i el passadís (Blender, llum cuita) ----------
+let salaCarregada = false;
+function carregaSala(url, fet) {
+  const ld = new GLTFLoader();
+  ld.register(parser => { parser.textureLoader = new THREE.TextureLoader(parser.options.manager); return { name: 'textures_img' }; });
+  if (!url.startsWith('data:')) { ld.load(url, fet, x => { if (x.total) $('carregant').textContent = `Cargando la sala… ${Math.round(x.loaded / x.total * 100)} %`; }, e => { $('carregant').textContent = 'No se ha podido cargar la sala: ' + e; }); return; }
+  const b = atob(url.slice(url.indexOf(',') + 1)), u = new Uint8Array(b.length);
+  for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+  ld.parse(u.buffer, '', fet, e => console.error(e));
+}
+carregaSala('sala.glb', g => {
+  g.scene.traverse(o => {
+    if (!o.isMesh) return;
+    const zona = o.name.startsWith('passadis') ? 1 : 0;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    const nous = mats.map(m => {
+      const nm = new THREE.MeshBasicMaterial({ map: m.map });
+      if (nm.map) { nm.map.colorSpace = THREE.SRGBColorSpace; nm.map.anisotropy = 8; }
+      pegat(nm, zona); return nm;
+    });
+    o.material = Array.isArray(o.material) ? nous : nous[0];
+  });
+  scene.add(g.scene); salaCarregada = true;
+  $('juga').disabled = false; $('juga').textContent = 'Empezar el simulacro ▸'; $('carregant').textContent = '';
+});
+
+// ---------- el monitor, les LED, la rotativa, les guspires ----------
+const pantCanvas = document.createElement('canvas'); pantCanvas.width = 1024; pantCanvas.height = 576;
+const pantTex = new THREE.CanvasTexture(pantCanvas); pantTex.colorSpace = THREE.SRGBColorSpace; pantTex.anisotropy = 8;
+{ const m = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.5625), new THREE.MeshBasicMaterial({ map: pantTex, toneMapped: false }));
+  m.position.copy(B2T(1.5, 7.2 - 0.06, 1.72)); scene.add(m); }
+let pantT = 0, pantAbans = -1;
+function animaPantalla(dt) {
+  pantT += dt; if (pantT - pantAbans < 0.12) return; pantAbans = pantT;
+  dibuixaPantalla(pantCanvas.getContext('2d'), 1024, 576, pantT, joc.evac); pantTex.needsUpdate = true;
+}
+const LEDS = [[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.2,0.5,1.0],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.004,0.008,0.006,0.1,1.0,0.3],[0.0,0.0,0.0,0.006,0.006,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.006,0.006,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.006,0.006,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.006,0.006,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.006,0.006,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.006,0.006,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.006,0.006,0.006,1.0,0.55,0.05],[0.0,0.0,0.0,0.006,0.006,0.006,1.0,0.55,0.05]];
+const ledMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ toneMapped: false }), LEDS.length);
+const ledBase = [], ledTipus = [];
+{ const mt = new THREE.Matrix4(), q = new THREE.Quaternion();
+  LEDS.forEach((l, i) => {
+    mt.compose(B2T(l[0], l[1], l[2]), q, new THREE.Vector3(l[3] * 1.6, l[5] * 1.6, l[4] * 1.6)); ledMesh.setMatrixAt(i, mt);
+    ledBase.push(new THREE.Color(l[6], l[7], l[8]).multiplyScalar(2.2)); ledMesh.setColorAt(i, ledBase[i]);
+    const r = Math.random(); ledTipus.push({ k: r < 0.45 ? 0 : r < 0.85 ? 1 : 2, f: 0.4 + Math.random() * 1.6, fase: Math.random() * 10, on: 1, prox: 0 });
+  });
+  scene.add(ledMesh); }
+const ledC = new THREE.Color();
+function animaLeds(t) {
+  for (let i = 0; i < LEDS.length; i++) {
+    const u = ledTipus[i]; let v = 1;
+    if (u.k === 1) { if (t > u.prox) { u.on = Math.random() < 0.6 ? 1 : 0.08; u.prox = t + 0.03 + Math.random() * 0.12; } v = u.on; }
+    else if (u.k === 2) v = Math.sin(t * u.f * 3 + u.fase) > 0 ? 1 : 0.1;
+    ledMesh.setColorAt(i, ledC.copy(ledBase[i]).multiplyScalar(v));
+  }
+  ledMesh.instanceColor.needsUpdate = true;
+}
+const glowTex = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
+  const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.25, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c);
+})();
+function brill(pos, color, mida, opac = 1) {
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, opacity: opac }));
+  s.position.copy(pos); s.scale.setScalar(mida); scene.add(s); return s;
+}
+const rotativa = brill(B2T(2.0, 7.2 - 0.14, 2.62), new THREE.Color(3, 0.15, 0.08), 0.5);
+// la rotativa també fa un feix (un con additiu) que gira
+const feix = new THREE.Mesh(new THREE.ConeGeometry(0.9, 4.5, 24, 1, true).translate(0, -2.25, 0).rotateX(Math.PI / 2),
+  new THREE.MeshBasicMaterial({ color: new THREE.Color(0.35, 0.02, 0.01), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
+feix.position.copy(rotativa.position); scene.add(feix);
+// el senyal de SALIDA de la sala i un llum d'emergència damunt la porta: quan se'n va la llum, només queden aquests
+const senyalGlow = brill(B2T(0, 0.04, 2.42), new THREE.Color(0.1, 1.6, 0.45), 1.1, 0.0);
+const emerGlow = brill(B2T(0, 0.06, 2.75), new THREE.Color(1.6, 1.7, 1.9), 0.7, 0.0);
+const brasaGlow = brill(B2T(0.25, 6.0, 1.95), new THREE.Color(2.0, 0.6, 0.12), 0.9, 0.7);
+const guspires = [];
+for (let i = 0; i < 46; i++) { const s = brill(new THREE.Vector3(), new THREE.Color(3, 1.3, 0.4), 0.035, 0); s.userData = { viu: 0, v: new THREE.Vector3() }; guspires.push(s); }
+let properaRafega = 1;
+function animaVida(dt, t) {
+  // la rotativa: abans de l'alarma general, parpelleja; després, gira i escombra la sala
+  const a = t * 3.6;
+  U.uBDir.value.set(Math.cos(a), -0.28, Math.sin(a)).normalize();
+  feix.lookAt(feix.position.clone().add(U.uBDir.value));
+  const r = 0.5 + 0.5 * Math.sin(t * 7.5);
+  rotativa.material.opacity = joc.evac ? 1 : 0.25 + 0.75 * r * r; rotativa.scale.setScalar(joc.evac ? 0.75 : 0.4 + 0.5 * r);
+  U.uBOn.value += ((joc.evac ? 1 : 0) - U.uBOn.value) * Math.min(1, dt * 2);
+  feix.material.opacity = U.uBOn.value * 0.55;
+  if (t > properaRafega && joc.zona === 'sala') {
+    properaRafega = t + 1.2 + Math.random() * 3.5;
+    for (const s of guspires) if (s.userData.viu <= 0 && Math.random() < 0.5) {
+      s.userData.viu = 0.5 + Math.random() * 0.7;
+      s.position.copy(B2T(0.25 + (Math.random() - 0.5) * 0.6, 6.35 + (Math.random() - 0.5) * 0.4, 1.93));
+      s.userData.v.set((Math.random() - 0.5) * 0.9, 0.6 + Math.random() * 1.4, (Math.random() - 0.5) * 0.9);
+    }
+  }
+  for (const s of guspires) {
+    const u = s.userData; if (u.viu <= 0) { s.material.opacity = 0; continue; }
+    u.viu -= dt; u.v.y -= 3.2 * dt; s.position.addScaledVector(u.v, dt); s.material.opacity = Math.min(1, u.viu * 2.5);
+  }
+  U.uBrasa.value = joc.fumBase > 0 ? 1.0 : 0.6;
+  brasaGlow.material.opacity = 0.45 + 0.25 * Math.sin(t * 13) * Math.sin(t * 5.3);
+  const parp = joc.evac ? 1 : 0;
+  senyalGlow.material.opacity += (parp - senyalGlow.material.opacity) * Math.min(1, dt * 1.5);
+  emerGlow.material.opacity = senyalGlow.material.opacity * 0.8;
+}
+
+// ---------- el fum: capes de soroll que es mouen sota el sostre i una columna que surt del SAI ----------
+const SOROLL = `
+float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float nz(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(h21(i), h21(i + vec2(1, 0)), u.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), u.x), u.y); }
+float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { v += a * nz(p); p = p * 2.03 + vec2(1.7, 9.2); a *= 0.5; } return v; }`;
+const fumMat = (columna) => new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, side: THREE.DoubleSide,
+  uniforms: { ...U, uDens: { value: 0 }, uCapa: { value: 0 } },
+  vertexShader: `varying vec3 vW; varying vec3 vN; varying vec2 vUv; void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz;
+    vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }`,
+  fragmentShader: `varying vec3 vW; varying vec3 vN; varying vec2 vUv; uniform float uDens, uT, uBOn, uCapa, uBrasa; uniform vec3 uFumC, uBPos, uBDir, uSai;
+  ${SOROLL}
+  void main(){
+    ${columna ? `
+    float ang = atan(vW.x - uSai.x, vW.z - uSai.z);
+    vec2 p = vec2(ang * 1.6, vW.y * 1.4 - uT * 0.55);
+    float n = fbm(p) * 0.65 + fbm(p * 2.2 + uT * 0.1) * 0.45;
+    vec3 V = normalize(cameraPosition - vW);
+    float borde = pow(abs(dot(V, vN)), 1.4);
+    float a = smoothstep(0.3, 0.85, n) * borde * smoothstep(0.0, 0.18, vUv.y) * smoothstep(1.0, 0.75, vUv.y);` : `
+    vec2 p = vW.xz * 0.42 + vec2(uT * 0.035 + uCapa * 3.1, -uT * 0.07);
+    float n = fbm(p) * 0.7 + fbm(p * 2.4 - vec2(uT * 0.05, 0.0)) * 0.45;
+    float aprop = clamp(1.0 - length(vW.xz - uSai.xz) / 9.0, 0.0, 1.0);
+    float a = smoothstep(0.32, 0.9, n) * (0.45 + 0.75 * aprop);`}
+    a *= uDens;
+    vec3 c = uFumC * (0.7 + 0.6 * n);
+    vec3 L = vW - uBPos; float d = max(length(L), 0.05);
+    c += uBOn * vec3(0.55, 0.02, 0.01) * (smoothstep(0.8, 0.97, dot(L / d, uBDir)) * 2.0 + 0.15) / (1.0 + 0.12 * d * d);
+    c += vec3(0.5, 0.17, 0.04) * uBrasa * 0.5 / (1.0 + 1.2 * dot(vW - uSai, vW - uSai));
+    gl_FragColor = vec4(c, clamp(a, 0.0, 0.97));
+  }`,
+});
+const capes = [];
+for (let i = 0; i < 7; i++) {
+  const m = fumMat(false); m.uniforms.uCapa.value = i;
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 7.2).rotateX(-Math.PI / 2), m);
+  p.position.set(0, 2.9, -3.6); p.renderOrder = 2; scene.add(p); capes.push(p);
+}
+const columna = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 0.3, 1.05, 32, 1, true), fumMat(true));
+columna.position.copy(B2T(0.25, 6.35, 2.45)); columna.renderOrder = 3; scene.add(columna);
+const columna2 = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.22, 1.0, 32, 1, true), fumMat(true));
+columna2.position.copy(B2T(0.2, 6.3, 2.45)); columna2.rotation.y = 1.3; columna2.renderOrder = 3; scene.add(columna2);
+// el passadís: una boira fina sota el sostre (el fum que ha passat per la porta)
+const boiraPas = new THREE.Mesh(new THREE.PlaneGeometry(18, 2.4).rotateX(-Math.PI / 2), fumMat(false));
+boiraPas.position.copy(B2T(0, -1.3, 2.62)); boiraPas.renderOrder = 2; scene.add(boiraPas);
+// la descàrrega de l'extintor: un núvol blanc que s'escampa davant del SAI
+const neu = [];
+const fumTex = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+  const gr = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(.45, 'rgba(255,255,255,.4)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = gr; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c);
+})();
+for (let i = 0; i < 70; i++) {
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: fumTex, color: 0xe9eef2, transparent: true, depthWrite: false, opacity: 0 }));
+  s.userData = { viu: 0, v: new THREE.Vector3() }; scene.add(s); neu.push(s);
+}
+let neuFins = 0;
+function animaFum(dt, t) {
+  const ff = joc.fumBase;             // alçada (three y) on comença la capa de fum
+  U.uFumH.value = ff; U.uFumD.value = joc.fumDens;
+  const n = capes.length;
+  capes.forEach((p, i) => {
+    const h = 2.93 - (2.93 - ff) * (i / (n - 1));
+    p.position.y = h; p.material.uniforms.uDens.value = joc.fumDens * (i === n - 1 ? 0.55 : 0.9) * (joc.zona === 'sala' ? 1 : 0);
+  });
+  const dc = joc.zona === 'sala' ? joc.colDens : 0;
+  columna.material.uniforms.uDens.value = dc; columna2.material.uniforms.uDens.value = dc * 0.8;
+  boiraPas.material.uniforms.uDens.value = joc.zona === 'pas' ? 0.42 : 0;
+  // la neu de CO₂
+  if (t < neuFins) for (const s of neu) if (s.userData.viu <= 0 && Math.random() < 0.25) {
+    s.userData.viu = 1.6 + Math.random();
+    s.position.copy(B2T(-0.5 + Math.random() * 0.3, 5.3 + Math.random() * 0.2, 1.1 + Math.random() * 0.3));
+    s.userData.v.set(0.8 + Math.random() * 0.8, (Math.random() - 0.3) * 0.5, -(Math.random()) * 0.9);
+  }
+  for (const s of neu) {
+    const u = s.userData; if (u.viu <= 0) { s.material.opacity = 0; continue; }
+    u.viu -= dt; s.position.addScaledVector(u.v, dt); u.v.multiplyScalar(1 - dt * 1.2);
+    s.scale.setScalar(0.3 + (2.6 - u.viu) * 0.7); s.material.opacity = Math.min(0.7, u.viu * 0.4);
+  }
+}
+
+// ---------- el plànol d'evacuació (el mateix a la paret de la sala i al passadís) ----------
+function dibuixaPlano(cv, on) {
+  const x = cv.getContext('2d'), W = cv.width, H = cv.height;
+  x.fillStyle = '#f3f1ea'; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#9b1c14'; x.fillRect(0, 0, W, 64);
+  x.fillStyle = '#fff'; x.font = 'bold 34px Helvetica, Arial, sans-serif'; x.textBaseline = 'middle';
+  x.fillText('PLAN DE EVACUACIÓN · NUBESUR · PLANTA 1', 28, 33);
+  // escala: Blender x -9..9 → 60..1120; y -2.5..7.2 → (y més gran, més amunt)
+  const sx = v => 70 + (v + 9.3) * 58, sy = v => 690 - (v + 2.7) * 60;
+  x.lineWidth = 6; x.strokeStyle = '#2b2b2b'; x.fillStyle = '#fff';
+  x.fillRect(sx(-4), sy(7.2), sx(4) - sx(-4), sy(0) - sy(7.2)); x.strokeRect(sx(-4), sy(7.2), sx(4) - sx(-4), sy(0) - sy(7.2));
+  x.fillRect(sx(-9), sy(-0.1), sx(9) - sx(-9), sy(-2.5) - sy(-0.1)); x.strokeRect(sx(-9), sy(-0.1), sx(9) - sx(-9), sy(-2.5) - sy(-0.1));
+  x.fillStyle = '#e4e2da'; for (const bx of [-2.1, 2.1]) x.fillRect(sx(bx - 0.65), sy(5.42), sx(bx + 0.65) - sx(bx - 0.65), sy(1.68) - sy(5.42));
+  x.fillStyle = '#555'; x.font = '22px Helvetica, Arial, sans-serif'; x.textAlign = 'center';
+  x.font = '18px Helvetica, Arial, sans-serif'; x.fillText('SALA DE SERVIDORES', sx(2.1), sy(5.85)); x.font = '22px Helvetica, Arial, sans-serif'; x.fillText('racks', sx(-2.1), sy(3.5)); x.fillText('racks', sx(2.1), sy(3.5));
+  x.fillStyle = '#333'; x.fillRect(sx(-0.6), sy(6.75), sx(0.6) - sx(-0.6), sy(6.0) - sy(6.75)); x.fillStyle = '#fff'; x.font = 'bold 18px Helvetica'; x.fillText('SAI', sx(0), sy(6.37));
+  x.fillStyle = '#555'; x.font = '22px Helvetica, Arial, sans-serif';
+  x.fillText('PASILLO', sx(-1.8), sy(-1.45)); x.fillText('Desarrollo', sx(-4.6), sy(-2.95)); x.fillText('Reuniones', sx(7.5), sy(-2.95));
+  // portes: la de la sala (s'obre cap al passadís) i la sortida (cap a l'escala)
+  x.fillStyle = '#f3f1ea'; x.fillRect(sx(-0.5), sy(0.06) - 4, sx(0.5) - sx(-0.5), 10);
+  // ascensor (ratllat)
+  x.fillStyle = '#cfcfcf'; x.fillRect(sx(-8.1), sy(-2.5), sx(-6.7) - sx(-8.1), 36); x.strokeStyle = '#333'; x.lineWidth = 3; x.strokeRect(sx(-8.1), sy(-2.5), sx(-6.7) - sx(-8.1), 36);
+  x.beginPath(); x.moveTo(sx(-8.1), sy(-2.5)); x.lineTo(sx(-6.7), sy(-2.5) + 36); x.moveTo(sx(-6.7), sy(-2.5)); x.lineTo(sx(-8.1), sy(-2.5) + 36); x.stroke();
+  x.fillStyle = '#9b1c14'; x.font = 'bold 18px Helvetica'; x.fillText('ASCENSOR', sx(-7.4), sy(-2.5) + 54); x.font = '15px Helvetica'; x.fillText('no usar en caso de incendio', sx(-6.5), sy(-2.5) - 16);
+  // escala i sortida (est)
+  x.fillStyle = '#e8f6ec'; x.fillRect(sx(9.05), sy(-0.1), 120, sy(-2.5) - sy(-0.1)); x.strokeStyle = '#2b2b2b'; x.lineWidth = 6; x.strokeRect(sx(9.05), sy(-0.1), 120, sy(-2.5) - sy(-0.1));
+  x.lineWidth = 2; for (let k = 0; k < 7; k++) { x.beginPath(); x.moveTo(sx(9.05) + 10 + k * 15, sy(-0.3)); x.lineTo(sx(9.05) + 10 + k * 15, sy(-2.3)); x.stroke(); }
+  x.fillStyle = '#167a3e'; x.font = 'bold 20px Helvetica'; x.fillText('ESCALERA', sx(9.05) + 60, sy(-0.1) - 22);
+  // la ruta, en verd: de la sala al passadís i cap a l'escala
+  x.strokeStyle = '#1f9d55'; x.fillStyle = '#1f9d55'; x.lineWidth = 9; x.setLineDash([22, 14]);
+  x.beginPath(); x.moveTo(sx(0), sy(4.5)); x.lineTo(sx(0), sy(-1.3)); x.lineTo(sx(9.6), sy(-1.3)); x.stroke(); x.setLineDash([]);
+  const fl = (px, py, ang) => { x.save(); x.translate(px, py); x.rotate(ang); x.beginPath(); x.moveTo(18, 0); x.lineTo(-12, -14); x.lineTo(-12, 14); x.closePath(); x.fill(); x.restore(); };
+  fl(sx(0), sy(1.5), Math.PI / 2); fl(sx(3.0), sy(-1.3), 0); fl(sx(6.6), sy(-1.3), 0); fl(sx(10.4), sy(-1.3), 0);
+  // sortida d'emergència
+  x.fillStyle = '#1f9d55'; x.fillRect(sx(9.05) - 12, sy(-0.85), 24, sy(-1.75) - sy(-0.85));
+  x.font = 'bold 18px Helvetica'; x.textAlign = 'left'; x.fillText('SALIDA DE', sx(9.05) + 4, sy(-2.5) + 22); x.fillText('EMERGENCIA', sx(9.05) + 4, sy(-2.5) + 42);
+  // extintors i polsador
+  const ext = (bx, by) => { x.fillStyle = '#c62116'; x.beginPath(); x.arc(sx(bx), sy(by), 11, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = 'bold 13px Helvetica'; x.textAlign = 'center'; x.fillText('E', sx(bx), sy(by) + 1); };
+  ext(-3.8, 1.25); ext(3.9, -0.3);
+  x.fillStyle = '#c62116'; x.fillRect(sx(-2.6) - 9, sy(-0.3) - 9, 18, 18);
+  // vostè és aquí
+  const [ax, ay] = on === 'sala' ? [-1.5, 6.9] : [0, -2.2];
+  x.fillStyle = '#d0021b'; x.beginPath(); x.arc(sx(ax), sy(ay), 16, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 4; x.stroke();
+  x.fillStyle = '#d0021b'; x.font = 'bold 22px Helvetica'; x.textAlign = on === 'sala' ? 'right' : 'left';
+  x.fillText('USTED ESTÁ AQUÍ', sx(ax) + (on === 'sala' ? -26 : 26), sy(ay) + (on === 'sala' ? 0 : -4));
+  // llegenda
+  x.textAlign = 'left'; x.font = '19px Helvetica, Arial, sans-serif'; x.fillStyle = '#222';
+  // la llegenda, a l'espai buit de dalt a la dreta
+  const lx = sx(4.9), ly = 130;
+  x.fillStyle = '#1f9d55'; x.fillRect(lx, ly - 4, 40, 8); x.fillStyle = '#222'; x.fillText('Recorrido de evacuación', lx + 54, ly);
+  x.fillStyle = '#c62116'; x.beginPath(); x.arc(lx + 20, ly + 44, 10, 0, 7); x.fill(); x.fillStyle = '#222'; x.fillText('Extintor', lx + 54, ly + 44);
+  x.fillStyle = '#c62116'; x.fillRect(lx + 11, ly + 79, 18, 18); x.fillStyle = '#222'; x.fillText('Pulsador de alarma', lx + 54, ly + 88);
+  x.font = 'bold 21px Helvetica'; x.fillText('Punto de reunión:', lx, ly + 150); x.fillText('aparcamiento delantero', lx, ly + 178);
+}
+function planoMesh(on, centre, w, h, rotY) {
+  const cv = document.createElement('canvas'); cv.width = 1400; cv.height = 760; dibuixaPlano(cv, on);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, color: on === 'sala' ? 0xcfcac2 : 0x9fa3a8 }));
+  m.position.copy(centre); m.rotation.y = rotY; scene.add(m); return m;
+}
+const planoSala = planoMesh('sala', B2T(-1.5, 7.2 - 0.028, 1.75), 1.0, 0.543, 0);
+const planoPas = planoMesh('pas', B2T(0, -2.5 + 0.032, 1.55), 0.9, 0.489, Math.PI);
+function obrePlano(on) { dibuixaPlano($('planoc'), on); $('plano').classList.add('obert'); sortirBloqueig(); joc.planoVist = true; SO.objectiu(); }
+function tancaPlano() { $('plano').classList.remove('obert'); demanaBloqueig(); }
+$('plano').onclick = tancaPlano;
+
+// ---------- postprocés: bloom, viñeta, gra, l'alarma i el fum als ulls ----------
+const FS = new THREE.Mesh(new THREE.PlaneGeometry(2, 2));
+const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), fsScene = new THREE.Scene(); fsScene.add(FS);
+const VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
+const matBrill = new THREE.ShaderMaterial({ uniforms: { tD: { value: null }, uTh: { value: 1.0 } }, vertexShader: VS,
+  fragmentShader: 'varying vec2 vUv; uniform sampler2D tD; uniform float uTh; void main(){ vec3 c = texture2D(tD, vUv).rgb; float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * smoothstep(uTh, uTh + 0.8, l), 1.0); }' });
+const matBlur = new THREE.ShaderMaterial({ uniforms: { tD: { value: null }, uDir: { value: new THREE.Vector2() } }, vertexShader: VS,
+  fragmentShader: `varying vec2 vUv; uniform sampler2D tD; uniform vec2 uDir;
+  void main(){ vec3 c = texture2D(tD, vUv).rgb * 0.227;
+    c += (texture2D(tD, vUv + uDir * 1.384).rgb + texture2D(tD, vUv - uDir * 1.384).rgb) * 0.316;
+    c += (texture2D(tD, vUv + uDir * 3.230).rgb + texture2D(tD, vUv - uDir * 3.230).rgb) * 0.070; gl_FragColor = vec4(c, 1.0); }` });
+const matComp = new THREE.ShaderMaterial({
+  uniforms: { tD: { value: null }, tB: { value: null }, uExpo: { value: 1.0 }, uBloom: { value: 0.9 }, uT: { value: 0 }, uRed: { value: 0 }, uFumUll: { value: 0 }, uAire: { value: 1 }, uFosc: { value: 0 } },
+  vertexShader: VS,
+  fragmentShader: `varying vec2 vUv; uniform sampler2D tD, tB; uniform float uExpo, uBloom, uT, uRed, uFumUll, uAire, uFosc;
+  vec3 aces(vec3 x){ return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
+  vec3 srgb(vec3 c){ return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
+  void main(){
+    vec3 c = texture2D(tD, vUv).rgb, b = texture2D(tB, vUv).rgb;
+    c = mix(c, b * 1.4, uFumUll * 0.55);
+    c += b * uBloom;
+    c = aces(c * uExpo);
+    float g = dot(c, vec3(0.3, 0.59, 0.11));
+    c = mix(c, vec3(g) * vec3(0.95, 0.9, 0.85), uFumUll * 0.45 + (1.0 - uAire) * 0.75);
+    vec2 q = vUv - 0.5; float r = length(q * vec2(1.25, 1.0));
+    c *= mix(1.0, smoothstep(0.82, 0.18, r), 0.55 + (1.0 - uAire) * 0.45 + uFumUll * 0.15);
+    c += vec3(0.75, 0.04, 0.02) * uRed * smoothstep(0.3, 0.8, r);
+    float n = fract(sin(dot(vUv * vec2(12.9898, 78.233) + fract(uT), vec2(1.0))) * 43758.5453);
+    c = srgb(c) + (n - 0.5) * 0.045;
+    gl_FragColor = vec4(c * (1.0 - uFosc), 1.0);
+  }` });
+let rtE, rtA, rtB;
+function mida() {
+  const pr = qualitat === 'alta' ? Math.min(devicePixelRatio, 1.75) : 1;
+  renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  const w = Math.floor(innerWidth * pr), h = Math.floor(innerHeight * pr);
+  [rtE, rtA, rtB].forEach(r => r && r.dispose());
+  rtE = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 });
+  rtA = new THREE.WebGLRenderTarget(w >> 2, h >> 2, { type: THREE.HalfFloatType });
+  rtB = new THREE.WebGLRenderTarget(w >> 2, h >> 2, { type: THREE.HalfFloatType });
+}
+addEventListener('resize', mida); mida();
+function pinta(t) {
+  if (qualitat === 'baja') {
+    renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = 0.75;
+    renderer.setRenderTarget(null); renderer.render(scene, camera); return;
+  }
+  renderer.toneMapping = THREE.NoToneMapping;
+  renderer.setRenderTarget(rtE); renderer.render(scene, camera);
+  FS.material = matBrill; matBrill.uniforms.tD.value = rtE.texture; renderer.setRenderTarget(rtA); renderer.render(fsScene, fsCam);
+  FS.material = matBlur;
+  for (let k = 0; k < 2; k++) {
+    matBlur.uniforms.tD.value = rtA.texture; matBlur.uniforms.uDir.value.set(1.6 / rtA.width, 0); renderer.setRenderTarget(rtB); renderer.render(fsScene, fsCam);
+    matBlur.uniforms.tD.value = rtB.texture; matBlur.uniforms.uDir.value.set(0, 1.6 / rtA.height); renderer.setRenderTarget(rtA); renderer.render(fsScene, fsCam);
+  }
+  FS.material = matComp; const u = matComp.uniforms;
+  u.tD.value = rtE.texture; u.tB.value = rtA.texture; u.uT.value = t;
+  u.uRed.value = joc.evac && joc.zona !== 'fora' ? (0.5 + 0.5 * Math.sin(t * 7.5)) ** 3 * 0.55 : 0;
+  u.uFumUll.value = joc.ullFum; u.uAire.value = Math.max(0.15, joc.aire / 100) ; u.uFosc.value = 0;
+  renderer.setRenderTarget(null); renderer.render(fsScene, fsCam);
+}
+
+// ======================================================================================================
+// EL JOC
+// ======================================================================================================
+const tactil = matchMedia('(pointer: coarse)').matches && !matchMedia('(pointer: fine)').matches;
+if (tactil) document.body.classList.add('tactil');
+const joc = {
+  iniciat: false, acabat: false, pas: 0, zona: 'sala', evac: false, encerts: 0, primer: true, resolta: false,
+  fumBase: 2.9, fumDens: 0.15, colDens: 0.55, fumObjectiu: 2.9, ullFum: 0, aire: 100, temps: 0, ajupit: false,
+  fallos: new Set(), errorsRuta: [], intents: {}, planoVist: false, desmais: 0, esperaFins: 0, radioPendent: null,
+};
+let bloquejat = false, apuntat = null;
+const ABAST = 3.0;
+
+// ---------- moure's i la col·lisió ----------
+const pos = B2T(0, 0.9, ULL_DRET);
+let yaw = 0, pitch = -0.03, ull = ULL_DRET, desti = null;
+function lliure(bx, by) {
+  if (joc.zona === 'sala') {
+    if (by < 0.35 || by > 5.75 || bx < -3.7 || bx > 3.7) return false;
+    if (by > 1.68 && by < 5.42 && Math.abs(bx) > 1.42 && Math.abs(bx) < 2.78) return false;
+    return true;
+  }
+  if (joc.zona === 'pas') {
+    if (by < -2.2 || by > -0.4 || bx < -8.7 || bx > 8.65) return false;
+    if (bx > 4.95 && bx < 6.75 && by < -1.15) return false;
+    return true;
+  }
+  return false;
+}
+const tecles = {};
+function mou(dt) {
+  if (bloquejatPerUI()) return;
+  const v = new THREE.Vector3();
+  const fw = new THREE.Vector3(Math.sin(yaw), 0, -Math.cos(yaw)), rt = new THREE.Vector3(Math.cos(yaw), 0, Math.sin(yaw));
+  if (tecles.f) v.add(fw); if (tecles.b) v.sub(fw); if (tecles.r) v.add(rt); if (tecles.l) v.sub(rt);
+  if (joy.id !== null) { v.addScaledVector(fw, -joy.y).addScaledVector(rt, joy.x); }
+  if (v.lengthSq() <= 0.02) v.set(0, 0, 0);
+  let vel = (tecles.corre && !joc.ajupit) ? 2.8 : 1.7; if (joc.ajupit) vel = 1.05;
+  let camina = false;
+  if (v.lengthSq() > 0) { desti = null; v.multiplyScalar(1 / Math.max(1, v.length())).multiplyScalar(vel * dt); camina = true; }
+  else if (desti) { const d = desti.clone().sub(pos); d.y = 0; if (d.length() < 0.05) desti = null; else { v.copy(d.normalize().multiplyScalar(Math.min(d.length(), vel * dt))); camina = true; } }
+  const nx = pos.x + v.x, nz = pos.z + v.z;
+  if (lliure(nx, -nz)) { pos.x = nx; pos.z = nz; }
+  else if (lliure(nx, -pos.z)) pos.x = nx;
+  else if (lliure(pos.x, -nz)) pos.z = nz;
+  else { desti = null; if (joc.zona === 'pas' && pos.x > 4.4 && pos.x < 7 && camina) { if (!joc._cop || performance.now() - joc._cop > 900) { SO.cop(); joc._cop = performance.now(); mostraAvis('Las cajas tapan el pasillo', 1500, true); } } }
+  joc._passos = (joc._passos || 0) + (camina ? dt * (tecles.corre ? 2.4 : 1.7) : 0);
+  if (joc._passos > 1) { joc._passos = 0; SO.pas(); }
+  return camina;
+}
+function ajup(v) {
+  joc.ajupit = v === undefined ? !joc.ajupit : v;
+  $('postura').textContent = joc.ajupit ? 'Agachado · [C] levantarse' : 'De pie · [C] agacharse';
+  $('postura').classList.toggle('baix', joc.ajupit); $('baixa').innerHTML = joc.ajupit ? '⬆ Levantarse<kbd>C</kbd>' : '⬇ Agacharse<kbd>C</kbd>';
+}
+// ---------- els botons de pantalla ----------
+const joy = { x: 0, y: 0, id: null }; let giraDir = 0, usaBotons = false;
+function botoPrem(el, baixa, puja) {        // tàctil i ratolí igual: pointerdown/up, sense arribar al canvas ni al bloqueig
+  el.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); usaBotons = true; actualitzaPausa(); el.setPointerCapture(e.pointerId); el.classList.add('on'); baixa(e); });
+  const fi = e => { el.classList.remove('on'); if (puja) puja(e); };
+  el.addEventListener('pointerup', fi); el.addEventListener('pointercancel', fi); el.addEventListener('lostpointercapture', fi);
+  el.addEventListener('click', e => e.stopPropagation());
+}
+{ const J = $('joy'), nus = J.querySelector('i');
+  const posa = e => { const r = J.getBoundingClientRect(), R = r.width / 2; let dx = e.clientX - r.left - R, dy = e.clientY - r.top - R;
+    const d = Math.hypot(dx, dy), m = R * 0.62; if (d > m) { dx *= m / d; dy *= m / d; }
+    joy.x = dx / m; joy.y = dy / m; nus.style.transform = `translate(${dx}px,${dy}px)`; };
+  botoPrem(J, e => { joy.id = e.pointerId; desti = null; posa(e); }, () => { joy.id = null; joy.x = joy.y = 0; nus.style.transform = ''; });
+  J.addEventListener('pointermove', e => { if (joy.id === e.pointerId) posa(e); }); }
+botoPrem($('gE'), () => { giraDir = -1; }, () => { giraDir = 0; });
+botoPrem($('gD'), () => { giraDir = 1; }, () => { giraDir = 0; });
+botoPrem($('baixa'), () => ajup());
+botoPrem($('bTerm'), () => { if (joc.iniciat && !joc.acabat && !bloquejatPerUI()) obreRegistre(); });
+botoPrem($('bAccio'), () => accio());
+// el botó d'acció: el que mires; si no mires res però ets a tocar de l'objectiu, l'objectiu (amb el dit costa apuntar)
+function accio() {
+  if (!joc.iniciat || joc.acabat || bloquejatPerUI()) return;
+  if (apuntat) { interactua(); return; }
+  const p = pasActual();
+  if (p.c && p.zona === joc.zona && aprop(p.c, 1.8)) { obrePregunta(p); return; }
+  interactua();
+}
+
+// ---------- l'aire i el fum ----------
+function respira(dt) {
+  if (!joc.iniciat || joc.acabat || joc.zona === 'fora') { joc.ullFum = Math.max(0, joc.ullFum - dt); return; }
+  // el fum baixa cap a l'objectiu
+  joc.fumBase += (joc.fumObjectiu - joc.fumBase) * Math.min(1, dt * 0.06);
+  const dins = joc.zona === 'sala' && ull > joc.fumBase + 0.05 && joc.fumDens > 0.5;
+  const pas = joc.zona === 'pas' && !joc.ajupit && joc.temps - (joc._entraPas || 0) > 25;
+  joc.ullFum += ((dins ? 1 : pas ? 0.25 : 0) - joc.ullFum) * Math.min(1, dt * 1.6);
+  if (bloquejatPerUI()) return;
+  if (dins) { joc.aire -= dt * 4.2; if (Math.random() < dt * 0.9) SO.tos(); }
+  else if (pas) { joc.aire -= dt * 0.6; }
+  else joc.aire = Math.min(100, joc.aire + dt * (joc.ajupit ? 3 : 1.5));
+  SO.cor(joc.aire < 40, 70 + (40 - Math.min(40, joc.aire)) * 2);
+  if (joc.aire <= 0) desmai();
+}
+function desmai() {
+  joc.desmais++; joc.aire = 100;
+  fosc(true, 'Te has quedado sin aire.<br>Por suerte, alguien te ve y te saca a rastras.<small>En un incendio, lo que más daño hace es el humo: se cruza agachado, que abajo queda el aire más limpio.</small>');
+  setTimeout(() => { ajup(true); pos.copy(B2T(0, 1.1, ULL_AJUP)); yaw = Math.PI; pitch = 0; fosc(false); }, 3800);
+}
+
+// ---------- el bucle del cap: pas actual, objectiu i radio ----------
+function pasActual() { return PASSES[joc.pas]; }
+function iniciaPas() {
+  const p = pasActual(); actualitzaHUD(true);
+  if (p.radio) { joc.esperaFins = joc.temps + (p.espera || 0.6); joc.radioPendent = p; }
+  else { SO.objectiu(); mostraAvis('Nuevo objetivo: ' + (p.q ? Q[p.q].nom : 'salir del edificio'), 2200); }
+}
+function radioEntra(p) {
+  const q = Q[p.q]; joc.radioPendent = null;
+  $('rqui').textContent = q.radio[0]; $('rdiu').textContent = q.radio[1]; $('radio').classList.add('obert'); SO.radio(true);
+  setTimeout(() => { $('radio').classList.remove('obert'); SO.radio(false); obrePregunta(p); }, 3400);
+}
+
+// ---------- la mira: decisions i coses per inspeccionar ----------
+const rc = new THREE.Raycaster();
+function toca(ray, c, r) { const v = c.clone().sub(ray.origin); return v.dot(ray.direction) > 0 && ray.distanceSqToPoint(c) < r * r; }
+function aprop(c, d = ABAST) { return Math.hypot(pos.x - c.x, pos.z - c.z) < d; }
+let avisFins = 0;
+function mostraAvis(t, ms, ambre) { $('avis').textContent = t; $('avis').classList.toggle('ambre', !!ambre); $('avis').style.display = 'block'; avisFins = performance.now() + ms; }
+function actualitzaMira(ara) {
+  apuntat = null;
+  const ob = $('objectiu');
+  if (!joc.iniciat || joc.acabat || bloquejatPerUI()) { $('mira').className = ''; ob.style.display = 'none'; if (ara > avisFins) $('avis').style.display = 'none'; return; }
+  rc.setFromCamera(new THREE.Vector2(0, 0), camera);
+  const p = pasActual();
+  if (p.c && p.zona === joc.zona && toca(rc.ray, p.c, p.r) && aprop(p.c)) apuntat = { tipus: 'pas' };
+  if (!apuntat) {
+    const llista = joc.zona === 'pas' ? INSP : joc.zona === 'sala' ? INSP_SALA : [];
+    for (const o of llista) if (toca(rc.ray, o.c, o.r) && aprop(o.c, 3.6)) { apuntat = { tipus: 'insp', o }; break; }
+  }
+  $('mira').className = apuntat ? (apuntat.tipus === 'pas' ? 'actiu' : 'insp') : '';
+  { const pp = pasActual(); $('bAccio').classList.toggle('llest', !!apuntat || !!(pp.c && pp.zona === joc.zona && aprop(pp.c, 1.8))); }
+  if (apuntat) {
+    const t = apuntat.tipus === 'pas' ? `${tactil ? 'Acción' : 'E'} · decidir: ${Q[p.q].nom}` :
+      `${tactil ? 'Acción' : 'E'} · ${apuntat.o.plano ? 'mirar' : apuntat.o.sortida ? 'empujar' : 'inspeccionar'}: ${apuntat.o.nom}` + (joc.fallos.has(apuntat.o.id) ? ' ✓ anotado' : '');
+    $('avis').textContent = t; $('avis').classList.toggle('ambre', apuntat.tipus !== 'pas'); $('avis').style.display = 'block';
+  } else if (ara > avisFins) $('avis').style.display = 'none';
+  // l'objectiu verd (no n'hi ha al passadís: allà s'ha de trobar la sortida)
+  if (!p.c || p.zona !== joc.zona || (apuntat && apuntat.tipus === 'pas')) { ob.style.display = 'none'; return; }
+  const dist = Math.hypot(pos.x - p.c.x, pos.z - p.c.z);
+  ob.querySelector('span').textContent = `${Q[p.q].nom} · ${dist.toFixed(1).replace('.', ',')} m`;
+  const vc = p.c.clone().applyMatrix4(camera.matrixWorldInverse); const pr = p.c.clone().project(camera);
+  const dins = vc.z < 0 && Math.abs(pr.x) < 0.92 && Math.abs(pr.y) < 0.88;
+  ob.style.display = 'flex';
+  if (dins) { ob.classList.remove('vora'); ob.style.left = ((pr.x + 1) / 2 * innerWidth) + 'px'; ob.style.top = ((1 - pr.y) / 2 * innerHeight) + 'px'; }
+  else {
+    ob.classList.add('vora'); const dreta = vc.x >= 0;
+    ob.style.left = (dreta ? innerWidth - 160 : 160) + 'px'; ob.style.top = (innerHeight / 2) + 'px';
+    ob.querySelector('span').textContent = (dreta ? '' : '◀ ') + ob.querySelector('span').textContent + (dreta ? ' ▶' : '');
+  }
+}
+function interactua() {
+  if (!joc.iniciat || joc.acabat || bloquejatPerUI()) return;
+  if (!apuntat) { const p = pasActual(); if (p.c && p.zona === joc.zona) mostraAvis(aprop(p.c) ? 'Apunta al objetivo con la mira' : 'Acércate al objetivo marcado en verde', 1400); return; }
+  if (apuntat.tipus === 'pas') { obrePregunta(pasActual()); return; }
+  inspecciona(apuntat.o);
+}
+
+// ======================================================================================================
+// EL TERMINAL
+// ======================================================================================================
+const TX = $('tx');
+let cua = [], escrivint = false, quanAcabi = null, actual = null;
+function termObert() { return $('term').classList.contains('obert'); }
+function bloquejatPerUI() { return termObert() || $('plano').classList.contains('obert') || $('negre').classList.contains('on') || ($('final').classList.contains('obert') && joc.zona !== 'fora'); }
+function obreTerm(titol) {
+  sortirBloqueig(); for (const k in tecles) tecles[k] = false; desti = null;
+  $('ttitol').textContent = titol || 'TERMINAL PERSONAL · PLAN DE EMERGENCIA · NUBESUR';
+  $('term').classList.add('obert'); actualitzaPausa(); actualitzaHUD();
+}
+function tancaTerm(jugar) { cua = []; escrivint = false; quanAcabi = null; $('term').classList.remove('obert'); actualitzaPausa(); if (jugar) demanaBloqueig(); }
+function net() { TX.innerHTML = ''; }
+function cursor() { TX.querySelectorAll('.cur').forEach(c => c.remove()); const c = document.createElement('span'); c.className = 'cur'; (TX.lastElementChild || TX).appendChild(c); }
+function escriu(linies, fet) {
+  for (const [cls, text] of linies) { const d = document.createElement('div'); d.className = 'l ' + cls; d.style.display = 'none'; TX.appendChild(d); cua.push({ d, text, i: 0 }); }
+  quanAcabi = fet || null; escrivint = true;
+}
+function salta() { for (const it of cua) { it.d.style.display = ''; it.d.textContent = it.text; } cua = []; acabaEscriure(); }
+function acabaEscriure() { escrivint = false; cursor(); const f = quanAcabi; quanAcabi = null; if (f) f(); TX.scrollTop = TX.scrollHeight; }
+function pasTerm(dt) {
+  if (!escrivint) return;
+  let n = Math.max(1, Math.round(dt * 280));
+  while (n > 0 && cua.length) {
+    const it = cua[0]; it.d.style.display = '';
+    const k = Math.min(n, it.text.length - it.i); it.i += k; n -= k; it.d.textContent = it.text.slice(0, it.i);
+    if (it.i >= it.text.length) { cua.shift(); n -= 3; }
+  }
+  if (Math.random() < 0.5) SO.tecla();
+  const c = TX.querySelector('.cur'); if (c) c.remove();
+  if (cua.length) { const cc = document.createElement('span'); cc.className = 'cur'; cua[0].d.appendChild(cc); TX.scrollTop = TX.scrollHeight; } else acabaEscriure();
+}
+function boto(text, fn, sec) { const b = document.createElement('button'); b.className = 'seg' + (sec ? ' sec' : ''); b.textContent = text; b.onclick = fn; TX.appendChild(b); TX.scrollTop = TX.scrollHeight; return b; }
+function opcions(llista, fn) {
+  const ops = document.createElement('div'); ops.className = 'ops';
+  llista.forEach((t, k) => { const b = document.createElement('button'); b.className = 'op'; b.dataset.k = k; b.innerHTML = `<b>[${'ABC'[k]}]</b><span></span>`; b.querySelector('span').textContent = t; b.onclick = () => fn(k); ops.appendChild(b); });
+  TX.appendChild(ops); cursor(); TX.scrollTop = TX.scrollHeight;
+}
+function nDec(p) { return PASSES.filter(x => x.q).indexOf(p) + 1; }
+function obrePregunta(p) {
+  const q = Q[p.q]; actual = { p, q, primer: true, resolta: false, tipus: 'dec' };
+  obreTerm(q.radio ? 'RADIO · CANAL 1 · ' + q.radio[0].toUpperCase() : null); net();
+  $('tpeu').textContent = '[A] [B] [C] o clic para responder';
+  escriu([['c', `// decisión ${nDec(p)} de ${NDEC} · ${q.nom.toLowerCase()}`], ...q.codi, ['', ''], ['c', q.nota], ['p', `> ${q.vari} = ?`]], () => opcions(q.ops.map(o => o.t), tria));
+}
+function tria(k) {
+  if (!actual || escrivint || actual.resolta) return;
+  if (actual.tipus === 'mini') return triaMini(k);
+  const { p, q } = actual, o = q.ops[k]; if (!o) return;
+  const b = TX.querySelector(`.op[data-k="${k}"]`); if (!b || b.disabled) return;
+  b.disabled = true;
+  const ops = TX.querySelector('.ops'); while (ops && ops.nextSibling) ops.nextSibling.remove();
+  joc.intents[p.q] = (joc.intents[p.q] || 0) + 1;
+  if (o.ok) {
+    actual.resolta = true; if (actual.primer) joc.encerts++; SO.ok();
+    b.classList.add('bo'); TX.querySelectorAll('.op').forEach(x => x.disabled = true);
+    $('tpeu').textContent = '[Enter] continuar';
+    escriu([['p', `> evaluar(${'ABC'[k]})`], ['ok', `✓ CORRECTO · ${o.t.split('//')[0].trim()}`], ['t', o.per], ['ref', `ref → ${q.ref}`]], () => boto('[Enter] Continuar ▸', () => continua(p)));
+  } else {
+    actual.primer = false; b.classList.add('ko'); SO.ko();
+    if (joc.evac) joc.fumObjectiu = Math.max(1.05, joc.fumObjectiu - 0.06);       // equivocar-se costa temps: el fum baixa
+    escriu([['p', `> evaluar(${'ABC'[k]})`], ['e', `✗ NO · ${o.t.split('//')[0].trim()}`], ['t', o.per], ['c', joc.evac ? '// el humo sigue bajando · prueba otra opción' : '// prueba otra opción']]);
+  }
+}
+function continua(p) {
+  tancaTerm(true); actual = null;
+  const efectes = { primera: extintor, jefe: alarmaGeneral, humo: () => { joc.fumObjectiu = 1.25; mostraAvis('[C] agacharse: el humo baja', 3500, true); }, puerta: creuaPorta, recuento: acaba };
+  if (efectes[p.id === 'telefono' ? 'jefe' : p.id]) efectes[p.id === 'telefono' ? 'jefe' : p.id]();
+  if (p.id === 'recuento') return;
+  joc.pas++; if (joc.pas < PASSES.length) iniciaPas();
+}
+
+// ---------- coses per inspeccionar al passadís ----------
+function inspecciona(o) {
+  if (o.plano) { obrePlano(o.plano); return; }
+  if (o.sortida) { surt(); return; }
+  if (o.trampa || o.decisio) { mini(o); return; }
+  actual = { tipus: 'insp', o }; obreTerm('INFORME DEL SIMULACRO · FALLOS DEL PASILLO'); net();
+  $('tpeu').textContent = '[Enter] volver';
+  if (o.fallo) {
+    const nou = !joc.fallos.has(o.id); joc.fallos.add(o.id); if (nou) SO.ok();
+    escriu([['p', `> inspeccionar ${o.nom}`], ['w', '[!] FALLO · anotado en el informe del simulacro'], ['t', o.txt], ['ref', `ref → ${o.ref}`], ['', ''],
+      ['c', `// fallos anotados: ${joc.fallos.size} de ${NFALLOS}`]], () => boto('[Enter] Volver ▸', () => tancaTerm(true)));
+  } else {
+    joc._falsos = (joc._falsos || 0) + (o.neutre ? 0 : 1);
+    escriu([['p', `> inspeccionar ${o.nom}`], ['ok', o.neutre ? '· nada que anotar' : '✓ Esto está bien'], ['t', o.txt]], () => boto('[Enter] Volver ▸', () => tancaTerm(true)));
+  }
+  actualitzaHUD();
+}
+function mini(o) {
+  const ops = o.trampa ? ['llamar_al_ascensor()   // es más rápido', 'no, por la escalera'] : ['salir_por_aqui()   // pone SALIDA', 'no: es corredera'];
+  actual = { tipus: 'mini', o, resolta: false }; obreTerm('DECISIÓN RÁPIDA'); net(); $('tpeu').textContent = '[A] [B] o clic';
+  escriu([['p', `> ${o.nom}`], ['t', o.trampa ? 'Las puertas del ascensor están ahí mismo. La escalera, al otro lado.' : 'Una puerta de cristal con una señal verde de SALIDA encima.'], ['', ''], ['c', '// ¿qué haces?']], () => opcions(ops, triaMini));
+}
+function triaMini(k) {
+  const o = actual.o; if (actual.resolta || escrivint) return; actual.resolta = true;
+  TX.querySelectorAll('.op').forEach(x => x.disabled = true);
+  const mal = k === 0;
+  TX.querySelector(`.op[data-k="${k}"]`).classList.add(mal ? 'ko' : 'bo');
+  if (mal) { joc.errorsRuta.push(o.id); SO.ko(); joc.aire = Math.max(10, joc.aire - 25); if (o.trampa) SO.ascensor(); }
+  else SO.ok();
+  if (o.decisio) { const nou = !joc.fallos.has(o.id); joc.fallos.add(o.id); }
+  escriu([['p', `> evaluar(${'AB'[k]})`], mal ? ['e', '✗ NO'] : ['ok', '✓ BIEN VISTO'], ['t', o.txt], ['ref', `ref → ${o.ref}`],
+    ...(o.decisio ? [['w', '[!] FALLO · anotado en el informe del simulacro'], ['c', `// fallos anotados: ${joc.fallos.size} de ${NFALLOS}`]] : []),
+    ...(mal ? [['c', '// has perdido tiempo y has respirado humo']] : [])], () => boto('[Enter] Volver ▸', () => tancaTerm(true)));
+  actualitzaHUD();
+}
+
+// ---------- els esdeveniments ----------
+function extintor() {
+  neuFins = joc.temps + 4.5; SO.extintor(); joc.fumDens = 0.25; joc.colDens = 0.35;
+  setTimeout(() => { joc.fumDens = 0.7; joc.colDens = 0.85; joc.fumObjectiu = 2.35; }, 6500);
+}
+function alarmaGeneral() {
+  joc.evac = true; SO.alarma(true); SO.apagada();
+  let k = 0; const parpa = setInterval(() => { U.uLlum.value = [0.3, 1, 0.2, 0.8, 0.25][k] ?? 0.24; if (++k > 5) clearInterval(parpa); }, 140);
+  joc.fumDens = 0.95; joc.colDens = 1.0; joc.fumObjectiu = 1.9;
+  mostraAvis('[!] EVACUACIÓN GENERAL · se ha ido la luz', 3200, true);
+}
+function creuaPorta() {
+  fosc(true, 'Empujas la barra. La puerta se abre hacia fuera.<small>Detrás de ti, la puerta cortafuegos se cierra sola.</small>');
+  SO.porta();
+  setTimeout(() => {
+    joc.zona = 'pas'; joc._entraPas = joc.temps; SO.ambient('passadis'); SO.sai(0, 0, 0, 0);
+    pos.copy(B2T(0, -0.75, joc.ajupit ? ULL_AJUP : ULL_DRET)); yaw = Math.PI; pitch = -0.05;
+    fosc(false); mostraAvis('Delante, el plano de evacuación', 3000, true);
+  }, 2600);
+}
+function surt() {
+  if (pasActual().id !== 'salir') { mostraAvis('Antes, responde a la radio', 1500, true); return; }
+  fosc(true, 'Empujas la barra y bajas por la escalera, sin correr, cogido a la barandilla.<small>Planta 1 → planta baja → la calle.</small>');
+  SO.porta();
+  setTimeout(() => { SO.alarma(false); SO.ambient('fora'); joc.zona = 'fora'; joc.pas++; obreFinal(true); fosc(false); setTimeout(() => iniciaPas(), 900); setTimeout(() => SO.bombers(), 2500); }, 3200);
+}
+function fosc(on, html) { if (html) $('negretxt').innerHTML = html; $('negre').classList.toggle('on', on); if (on) sortirBloqueig(); }
+
+// ---------- el final ----------
+function obreFinal(nomesFons) {
+  const f = $('final'); f.style.backgroundImage = `url('fons-final.jpg')`; f.classList.add('obert');
+  if (nomesFons) { $('fin').innerHTML = `<small>Punto de reunión · aparcamiento delantero</small><h1>Fuera.</h1><p style="color:#cfd6da;font-size:17px;max-width:560px">Respiras. Detrás de ti, el edificio; a lo lejos, una sirena. Laura, del equipo de alarma y evacuación, se te acerca con la radio.</p>`; }
+}
+function acaba() {
+  joc.acabat = true; SO.alarma(false); sortirBloqueig();
+  const t = Math.round(joc.temps), mm = Math.floor(t / 60), ss = String(t % 60).padStart(2, '0');
+  const ascensor = joc.errorsRuta.includes('ascensor');
+  let est = 1;
+  if (joc.encerts >= NDEC - 2 && !ascensor && joc.desmais === 0) est = 2;
+  if (joc.encerts >= NDEC - 1 && joc.errorsRuta.length === 0 && joc.desmais === 0 && joc.fallos.size === NFALLOS) est = 3;
+  const codi = `U4-${'★'.repeat(est)}-${joc.encerts}${joc.fallos.size}-${mm}${ss}`;
+  const fets = PASSES.filter(p => p.q).map(p => { const q = Q[p.q], mal = (joc.intents[p.q] || 1) > 1; return `<li class="${mal ? 'mal' : ''}">${mal ? '✗ ' : ''}<b>${q.nom}.</b> ${q.apres}</li>`; }).join('');
+  const fallos = INSP.filter(o => o.fallo).map(o => `<li class="${joc.fallos.has(o.id) ? '' : 'mal'}">${joc.fallos.has(o.id) ? '✓' : '✗ no lo viste:'} <b>${o.nom[0].toUpperCase() + o.nom.slice(1)}.</b> ${o.txt}</li>`).join('');
+  $('fin').innerHTML = `<small>Informe del simulacro · NubeSur · planta 1</small>
+    <h1>${est === 3 ? 'Simulacro perfecto' : est === 2 ? 'Buen simulacro' : 'Simulacro completado'}</h1>
+    <div class="estrelles">${'★'.repeat(est)}<span class="no">${'★'.repeat(3 - est)}</span></div>
+    <div class="xifres">
+      <div><b>${mm}:${ss}</b><span>tiempo</span></div>
+      <div><b>${joc.encerts}/${NDEC}</b><span>decisiones a la primera</span></div>
+      <div><b>${joc.fallos.size}/${NFALLOS}</b><span>fallos del pasillo anotados</span></div>
+      <div><b>${joc.errorsRuta.length ? joc.errorsRuta.length : '0'}</b><span>errores de ruta${ascensor ? ' (¡ascensor!)' : ''}</span></div>
+      <div><b>${joc.desmais}</b><span>veces sin aire</span></div>
+    </div>
+    <p style="color:#cfd6da">Tu código: <span class="codi">${codi}</span></p>
+    <p style="color:#9aa6ad;font-size:13px;margin-top:6px">★ terminado · ★★ casi todo a la primera, sin ascensor y sin quedarte sin aire · ★★★ todo eso, sin errores de ruta y con los tres fallos del pasillo anotados.</p>
+    <h2>Lo que tienes que saber (entra en el examen de la unidad 4)</h2><ol>${fets}</ol>
+    <h2>Los fallos del pasillo (para que los arreglen)</h2><ol>${fallos}</ol>
+    <p class="ref">Por qué se ensaya: en una emergencia de verdad no hay tiempo de pensar; se hace lo que se ha practicado. Donde hay plan de autoprotección, simulacro al menos una vez al año. · Libro, págs. 82-85 (tablas 4.3 y 4.5, figuras 4.2 y 4.3) · RD 486/1997, anexo I.A.10 · Caso inventado.</p>
+    <div class="botons"><button id="repeteix">Repetir el simulacro</button><button class="sec" onclick="window.print()">Imprimir / guardar en PDF</button></div>`;
+  $('repeteix').onclick = () => location.reload();
+  document.body.classList.remove('joc'); actualitzaHUD();
+}
+
+// ---------- HUD ----------
+function actualitzaHUD(flash) {
+  const p = pasActual(); if (!p) return;
+  const passos = PASSES.filter(x => x.q), n = p.q ? nDec(p) - 1 : passos.indexOf(PASSES.slice(joc.pas).find(x => x.q) || passos[passos.length - 1]);
+  const barra = passos.map((x, i) => `<b class="${i < n || joc.acabat ? 'fet' : i === n ? 'ara' : ''}"></b>`).join('');
+  $('mis').innerHTML = `<div class="k"><span>${joc.zona === 'pas' ? 'PASILLO · PLANTA 1' : joc.zona === 'fora' ? 'PUNTO DE REUNIÓN' : 'SALA DE SERVIDORES · CPD-1'}</span><span>✓ ${joc.encerts}</span></div><div class="barra">${barra}</div><div>${p.obj}</div>`;
+  $('tprog').innerHTML = barra;
+  $('fallostxt').textContent = joc.zona === 'pas' || joc.fallos.size ? `Fallos anotados: ${joc.fallos.size}/${NFALLOS}` : '';
+  if (flash) { const m = $('mis'); m.classList.remove('flash'); void m.offsetWidth; m.classList.add('flash'); }
+}
+function actualitzaEstat() {
+  const t = Math.floor(joc.temps); $('temps').textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+  $('aire').firstElementChild.style.width = Math.max(0, joc.aire) + '%';
+  const alt = (joc.fumBase).toFixed(1).replace('.', ',');
+  $('fumtxt').textContent = joc.zona === 'sala' && joc.fumDens > 0.5 ? `Humo a ${alt} m del suelo${ull > joc.fumBase ? ' · ¡estás dentro!' : ''}` : '';
+}
+
+// ---------- el registre (T) ----------
+function obreRegistre() {
+  actual = { tipus: 'reg' }; obreTerm(); net(); $('tpeu').textContent = '[T] o [Esc] cerrar';
+  const passos = PASSES.filter(x => x.q), fet = passos.filter(x => PASSES.indexOf(x) < joc.pas);
+  escriu([['h', 'REGISTRO · SIMULACRO'], ['sep', '────────────────────────────────────────────'],
+    ...fet.map((x, i) => ['ok', `[✓] ${i + 1}. ${Q[x.q].nom}`]),
+    ['w', `[ ] ahora: ${pasActual().obj.replace(/<[^>]+>/g, '')}`], ['', ''],
+    ['c', `// aire: ${Math.round(joc.aire)} % · fallos del pasillo anotados: ${joc.fallos.size} de ${NFALLOS}`],
+    ['c', '// el plano de evacuación (en la pared) te dice por dónde se sale']], () => boto('[T] Volver', () => tancaTerm(true)));
+}
+
+// ======================================================================================================
+// CONTROLS
+// ======================================================================================================
+const potBloquejar = 'requestPointerLock' in canvas && !tactil;
+let fingit = false;   // les proves automàtiques: el navegador invisible no pot bloquejar el ratolí
+function demanaBloqueig() { if (fingit && joc.iniciat && !joc.acabat && !bloquejatPerUI()) { bloquejat = true; actualitzaPausa(); return; } if (!potBloquejar || !joc.iniciat || joc.acabat || bloquejatPerUI()) return; try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+function sortirBloqueig() { if (document.pointerLockElement === canvas) document.exitPointerLock(); }
+document.addEventListener('pointerlockchange', () => { bloquejat = document.pointerLockElement === canvas; if (!bloquejat) for (const k in tecles) tecles[k] = false; actualitzaPausa(); });
+document.addEventListener('pointerlockerror', () => { bloquejat = false; actualitzaPausa(); });
+function actualitzaPausa() { $('pausa').style.display = potBloquejar && !usaBotons && joc.iniciat && !joc.acabat && !bloquejat && !bloquejatPerUI() ? 'block' : 'none'; }
+$('pausa').onclick = e => { if (e.target.closest('button')) return; demanaBloqueig(); };
+let arrossega = null, mogut = 0;
+canvas.addEventListener('pointerdown', e => { if (bloquejat) return; arrossega = { x: e.clientX, y: e.clientY }; mogut = 0; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', e => {
+  if (bloquejat || !arrossega) return;
+  const dx = e.clientX - arrossega.x, dy = e.clientY - arrossega.y; mogut += Math.abs(dx) + Math.abs(dy);
+  yaw -= dx * 0.0045; pitch = Math.max(-1.35, Math.min(1.35, pitch - dy * 0.0045)); arrossega = { x: e.clientX, y: e.clientY };
+});
+canvas.addEventListener('pointerup', e => {
+  if (bloquejat) return; const clic = mogut < 6; arrossega = null;
+  if (!clic || !joc.iniciat) return;
+  if (potBloquejar && !usaBotons) { demanaBloqueig(); return; }
+  if (apuntat) { interactua(); return; }
+  const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1), camera);
+  const p = pasActual();
+  if (p.c && p.zona === joc.zona && toca(ray.ray, p.c, p.r)) { if (aprop(p.c)) obrePregunta(p); else { desti = B2T(p.on[0], p.on[1], 0); desti.y = pos.y; } return; }
+  const t = -(ray.ray.origin.y) / ray.ray.direction.y;
+  if (t > 0 && t < 14) { const q = ray.ray.at(t, new THREE.Vector3()); desti = new THREE.Vector3(q.x, pos.y, q.z); }
+});
+$('objectiu').onclick = () => { const p = pasActual(); if (tactil && p.c) { if (aprop(p.c)) obrePregunta(p); else { desti = B2T(p.on[0], p.on[1], 0); desti.y = pos.y; } } };
+document.addEventListener('mousemove', e => { if (!bloquejat) return; yaw += e.movementX * 0.0022; pitch = Math.max(-1.45, Math.min(1.45, pitch + e.movementY * 0.0022)); });
+document.addEventListener('mousedown', e => { if (bloquejat && e.button === 0) interactua(); });
+const MOU = { KeyW: 'f', ArrowUp: 'f', KeyS: 'b', ArrowDown: 'b', KeyA: 'l', ArrowLeft: 'l', KeyD: 'r', ArrowRight: 'r' };
+addEventListener('keydown', e => {
+  if ($('plano').classList.contains('obert')) { if (['Escape', 'KeyE', 'Enter', 'Space'].includes(e.code)) { e.preventDefault(); tancaPlano(); } return; }
+  if (termObert()) { teclaTerminal(e); return; }
+  if (MOU[e.code]) { tecles[MOU[e.code]] = true; e.preventDefault(); }
+  if (e.key === 'Shift') tecles.corre = true;
+  if (!joc.iniciat || joc.acabat || e.repeat) return;
+  if (e.code === 'KeyE' || e.code === 'Enter') interactua();
+  if (e.code === 'KeyT') obreRegistre();
+  if (e.code === 'KeyC' || e.code === 'ControlLeft' || e.code === 'ControlRight') { e.preventDefault(); ajup(); }
+});
+addEventListener('keyup', e => { if (MOU[e.code]) tecles[MOU[e.code]] = false; if (e.key === 'Shift') tecles.corre = false; });
+addEventListener('blur', () => { for (const k in tecles) tecles[k] = false; });
+function teclaTerminal(e) {
+  const k = e.key.toLowerCase();
+  if (e.key === 'Escape') { e.preventDefault(); if (actual && (actual.tipus === 'dec' || actual.tipus === 'mini') && !actual.resolta) { tancaTerm(false); return; } tancaTerm(false); return; }
+  if (escrivint) { if (k === 'enter' || k === ' ') { e.preventDefault(); salta(); } return; }
+  if (k === 'a' || k === '1') tria(0); else if (k === 'b' || k === '2') tria(1); else if (k === 'c' || k === '3') tria(2);
+  else if (k === 'enter' || k === ' ') { e.preventDefault(); const b = TX.querySelector('.seg:not(.sec)'); if (b) b.click(); }
+  else if (k === 't' && actual && actual.tipus === 'reg') tancaTerm(true);
+}
+$('term').addEventListener('pointerdown', e => { if (e.target === $('term')) return; if (escrivint && !e.target.closest('button')) salta(); });
+// opcions de qualitat i so (portada i pausa)
+function pintaOpc() {
+  document.querySelectorAll('[data-q]').forEach(b => b.classList.toggle('on', b.dataset.q === qualitat));
+  document.querySelectorAll('[data-s]').forEach(b => b.classList.toggle('on', b.dataset.s === (somMut ? '0' : '1')));
+}
+let somMut = localStorage.getItem('codigoHumo.so') === '0';
+document.querySelectorAll('[data-q]').forEach(b => b.onclick = e => { e.stopPropagation(); qualitat = b.dataset.q; localStorage.setItem('codigoHumo.q', qualitat); mida(); pintaOpc(); });
+document.querySelectorAll('[data-s]').forEach(b => b.onclick = e => { e.stopPropagation(); somMut = b.dataset.s === '0'; localStorage.setItem('codigoHumo.so', somMut ? '0' : '1'); SO.mut(somMut); pintaOpc(); });
+pintaOpc();
+
+// ---------- començar ----------
+$('juga').onclick = () => {
+  if (!salaCarregada) return;
+  SO.inicia(); SO.mut(somMut); SO.volum(0.9); SO.ambient('sala'); SO.sai(0.25, 1.95, -6.35, 0.4);
+  $('portada').classList.add('amaga'); $('vid').pause();
+  document.body.classList.add('joc'); joc.iniciat = true; joc.temps = 0;
+  obreTerm(); net(); $('tpeu').textContent = '[Enter] empezar'; actual = { tipus: 'inici' };
+  escriu([['h', 'SISTEMA DE EMERGENCIAS · NUBESUR · v4.1'], ['sep', '────────────────────────────────────────────'],
+    ['p', '> login jefe_emergencia ............ OK'], ['p', '> cargar plan_autoproteccion ........ OK'],
+    ['w', '[!] ALARMA · SAI-01 · sala de servidores · humo'], ['', ''],
+    ['t', 'Eres el jefe o la jefa de emergencia. Tu trabajo no es apagar: es decidir.'],
+    ['t', 'Nueve decisiones. Unas, en un objetivo de la sala (marcado en verde); otras, por radio.'],
+    ['t', 'Si el humo baja, agáchate (C): arriba no hay aire.'],
+    ['c', '// cada respuesta te dice por qué y en qué página del libro está']], () => boto('[Enter] Empezar ▸', () => { tancaTerm(true); iniciaPas(); }));
+};
+
+// ======================================================================================================
+// EL BUCLE
+// ======================================================================================================
+let abans = performance.now();
+function bucle(ara) {
+  const dt = Math.min(0.05, (ara - abans) / 1000); abans = ara; const t = ara / 1000;
+  U.uT.value = t;
+  if (joc.iniciat && !joc.acabat && !bloquejatPerUI()) joc.temps += dt;
+  // la radio arriba quan toca
+  if (joc.radioPendent && joc.temps >= joc.esperaFins && !bloquejatPerUI()) radioEntra(joc.radioPendent);
+  if (giraDir && joc.iniciat && !bloquejatPerUI()) yaw += giraDir * dt * 1.9;
+  const camina = joc.iniciat ? mou(dt) : false;
+  respira(dt);
+  ull += ((joc.ajupit ? ULL_AJUP : ULL_DRET) - ull) * Math.min(1, dt * 7);
+  camera.rotation.set(-pitch, -yaw, 0);
+  if (!joc.iniciat) { yaw = Math.sin(t * 0.15) * 0.35; pitch = 0.02; }
+  camera.position.set(pos.x, ull + (camina ? Math.sin(t * 9.5) * 0.02 : Math.sin(t * 1.1) * 0.005), pos.z);
+  animaFum(dt, t); animaLeds(t); animaVida(dt, t);
+  if (joc.zona === 'sala') animaPantalla(dt);
+  camera.updateMatrixWorld();
+  SO.oient(camera.position.x, camera.position.y, camera.position.z, Math.sin(yaw), 0, -Math.cos(yaw));
+  if (joc.zona === 'sala') SO.sai(0.25, 1.95, -6.35, joc.evac ? 0.9 : 0.45);
+  pinta(t);
+  actualitzaMira(ara); pasTerm(dt); actualitzaEstat();
+  requestAnimationFrame(bucle);
+}
+requestAnimationFrame(bucle);
+
+// el full imprès: les nou decisions i els tres errors
+$('full').innerHTML = `<h1>Código Humo · simulacro de emergencia (caso inventado)</h1>
+  <p>NubeSur, una empresa de software de 120 personas, en tres plantas. Un lunes sale humo de un SAI en la sala de servidores. Tú eres el jefe o la jefa de emergencia.</p>
+  <h2>Las nueve decisiones</h2><ol>${PASSES.filter(p => p.q).map(p => { const q = Q[p.q], bo = q.ops.find(o => o.ok); return `<li><b>${q.nom}</b> · ${q.nota.replace('// ', '')} → <b>${bo.t.split('//')[0].trim()}</b>. ${bo.per} <i>(${q.ref})</i></li>`; }).join('')}</ol>
+  <h2>Los fallos del pasillo</h2><ol>${INSP.filter(o => o.fallo).map(o => `<li><b>${o.nom}</b>: ${o.txt} <i>(${o.ref})</i></li>`).join('')}<li><b>El ascensor</b>: ${INSP.find(o => o.trampa).txt}</li></ol>
+  <p>Libro, págs. 82-85: tablas 4.3 y 4.5, figuras 4.2 y 4.3 · RD 486/1997, anexo I.A.10.</p>`;
+
+// per a la prova automàtica (prova_escapa.py)
+window.__sim = {
+  get joc() { return { ...joc, fallos: [...joc.fallos] }; }, get apuntat() { return apuntat && (apuntat.tipus === 'pas' ? 'pas' : apuntat.o.id); },
+  get term() { return termObert(); }, get escrivint() { return escrivint; }, get pos() { return [pos.x, -pos.z]; },
+  posa(bx, by) { pos.x = bx; pos.z = -by; desti = null; },
+  mira(c) { const dx = c.x - pos.x, dz = c.z - pos.z; yaw = Math.atan2(dx, -dz); pitch = -Math.atan2(c.y - ull, Math.hypot(dx, dz)); },
+  miraPas() { this.mira(pasActual().c); }, miraInsp(id) { this.mira([...INSP, ...INSP_SALA].find(o => o.id === id).c); },
+  gira(y, p) { yaw = y; pitch = p; }, get yaw() { return yaw; }, bloqueja(v) { fingit = v; bloquejat = v; actualitzaPausa(); }, ajup, salta, tria, interactua,
+  get pas() { return pasActual().id; }, temps(v) { joc.temps = v; }, fumRapid() { joc.fumBase = joc.fumObjectiu; },
+  get bona() { return !actual ? -1 : actual.tipus === 'mini' ? 1 : actual.q ? actual.q.ops.findIndex(o => o.ok) : -1; }, aire(v) { joc.aire = v; }, qualitat(q) { qualitat = q; mida(); },
+};
+</script>
+</body>
+</html>
