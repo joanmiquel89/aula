@@ -179,6 +179,13 @@ body.tactil .bt kbd,body.tactil #joy span{display:none}
 .fin .botons button.sec{background:rgba(255,255,255,.12);color:#fff}
 .full{display:none}
 @media (max-width:640px){#tx{font-size:13px;padding:16px 16px 70px} .disp{padding:8px} #hud{max-width:calc(100vw - 170px)} #estat .caixa{min-width:120px}}
+@media (max-width:540px) and (orientation:portrait){
+  #hud{left:10px;top:10px;max-width:calc(100vw - 148px)} #estat .caixa{margin-left:auto} #ajup{font-size:10px!important;padding:4px 7px!important} #hud .mis{font-size:11.5px;padding:7px 9px} #hud .mis .k{font-size:9.5px}
+  #estat{right:10px;top:10px;font-size:10.5px} #estat .caixa{min-width:0;width:112px;padding:7px 9px} #estat .t{font-size:18px}
+  #joy{width:116px;height:116px;left:12px;bottom:18px} #gE{left:12px;bottom:146px} #gD{left:76px;bottom:146px}
+  #bts{right:12px;bottom:18px;grid-template-columns:auto;gap:8px} #bTerm{order:1} #baixa{order:2} #bAccio{order:3;grid-row:auto;width:86px;height:86px}
+  .bt{padding:9px 12px;font-size:13px}
+}
 @media (max-height:500px){#joy{width:110px;height:110px;bottom:14px;left:14px} #gE{left:134px;bottom:44px} #gD{left:192px;bottom:44px} #bts{bottom:14px;gap:8px} .bt{padding:9px 12px;font-size:13px} #bAccio{width:82px;height:82px} #hud .mis{font-size:12px;padding:7px 9px}}
 @media print{
   body{background:#fff;color:#000;overflow:visible}
@@ -889,7 +896,7 @@ scene.background = new THREE.Color(0x020202);
 // uniformes compartits pels materials cuits (la llum, la rotativa, la brasa i el fum)
 const U = {
   uLlum: { value: 1 }, uBPos: { value: B2T(2.0, 7.0, 2.62) }, uBDir: { value: new THREE.Vector3(1, 0, 0) }, uBOn: { value: 0 },
-  uFumH: { value: 3.2 }, uFumD: { value: 0 }, uFumC: { value: new THREE.Color(0x141312) }, uSai: { value: B2T(0.25, 6.35, 1.95) },
+  uFumH: { value: 3.2 }, uFumD: { value: 0 }, uFumC: { value: new THREE.Color(0x24211e) }, uSai: { value: B2T(0.25, 6.35, 1.95) },
   uBrasa: { value: 1 }, uT: { value: 0 }, uPasLlum: { value: 1 },
 };
 function pegat(m, zona) {
@@ -1063,9 +1070,9 @@ for (let i = 0; i < 7; i++) {
   p.position.set(0, 2.9, -3.6); p.renderOrder = 2; scene.add(p); capes.push(p);
 }
 const columna = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 0.3, 1.05, 32, 1, true), fumMat(true));
-columna.position.copy(B2T(0.25, 6.35, 2.45)); columna.renderOrder = 3; scene.add(columna);
+columna.position.copy(B2T(0.25, 6.35, 2.45)); columna.renderOrder = 3;
 const columna2 = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.22, 1.0, 32, 1, true), fumMat(true));
-columna2.position.copy(B2T(0.2, 6.3, 2.45)); columna2.rotation.y = 1.3; columna2.renderOrder = 3; scene.add(columna2);
+columna2.position.copy(B2T(0.2, 6.3, 2.45)); columna2.rotation.y = 1.3; columna2.renderOrder = 3;
 // el passadís: una boira fina sota el sostre (el fum que ha passat per la porta)
 const boiraPas = new THREE.Mesh(new THREE.PlaneGeometry(18, 2.4).rotateX(-Math.PI / 2), fumMat(false));
 boiraPas.position.copy(B2T(0, -1.3, 2.62)); boiraPas.renderOrder = 2; scene.add(boiraPas);
@@ -1082,7 +1089,52 @@ for (let i = 0; i < 70; i++) {
   s.userData = { viu: 0, v: new THREE.Vector3() }; scene.add(s); neu.push(s);
 }
 let neuFins = 0;
+const bufTex = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+  for (let k = 0; k < 26; k++) {
+    const a = Math.random() * 6.283, r = Math.random() * 62, px = 128 + Math.cos(a) * r, py = 128 + Math.sin(a) * r, R = 38 + Math.random() * 52;
+    const g = x.createRadialGradient(px, py, 0, px, py, R);
+    g.addColorStop(0, 'rgba(255,255,255,.34)'); g.addColorStop(.6, 'rgba(255,255,255,.13)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
+const bufades = [], NBUF = qualitat === 'alta' ? 90 : 55;
+for (let i = 0; i < NBUF; i++) {
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: bufTex, transparent: true, depthWrite: false, opacity: 0, color: 0x2a2725 }));
+  sp.renderOrder = 3; sp.userData = { viu: 0, vida: 1, v: new THREE.Vector3(), gir: 0, mida: 1 }; scene.add(sp); bufades.push(sp);
+}
+const SAI_T = B2T(0.25, 6.35, 1.95), cBrasa = new THREE.Color(0xb8743c), cFum = new THREE.Color(0x6a655e), cTmp = new THREE.Color();
+let bufAcum = 0;
+function animaBufades(dt) {
+  const dens = joc.zona === 'sala' ? joc.colDens : 0;
+  bufAcum += dt * dens * NBUF / 6.5;
+  for (const sp of bufades) {
+    const u = sp.userData;
+    if (u.viu <= 0) {
+      if (bufAcum < 1) { sp.material.opacity = 0; continue; }
+      bufAcum -= 1; u.vida = u.viu = 5.5 + Math.random() * 3;
+      sp.position.set(SAI_T.x + (Math.random() - 0.5) * 0.7, SAI_T.y + Math.random() * 0.15, SAI_T.z + (Math.random() - 0.5) * 0.4);
+      u.v.set((Math.random() - 0.5) * 0.25, 0.55 + Math.random() * 0.45, (Math.random() - 0.3) * 0.25);
+      u.gir = (Math.random() - 0.5) * 0.6; u.mida = 0.55 + Math.random() * 0.4; sp.material.rotation = Math.random() * 6.28;
+    }
+    u.viu -= dt; const e = 1 - u.viu / u.vida;               // edat 0 → 1
+    const sostre = Math.max(2.45, 2.85 - sp.scale.x * 0.15);
+    if (sp.position.y > sostre - 0.15) {                     // al sostre: deixa de pujar i s'escampa cap a la porta
+      u.v.y *= 1 - dt * 3; u.v.z += dt * 0.18; u.v.x += (Math.random() - 0.5) * dt * 0.5;
+      sp.position.y = Math.min(sp.position.y, sostre);
+    }
+    sp.position.addScaledVector(u.v, dt); sp.material.rotation += u.gir * dt;
+    sp.scale.setScalar(u.mida * (0.6 + e * 2.0));
+    const a = Math.min(1, e * 5) * Math.min(1, u.viu / 1.8);
+    sp.material.opacity = a * 0.8 * dens * Math.min(1, Math.max(0, (sp.position.distanceTo(camera.position) - 0.8) / 2.2));
+    cTmp.copy(cBrasa).lerp(cFum, Math.min(1, e * 3.5)).multiplyScalar(0.55 + 0.45 * U.uLlum.value);
+    if (U.uBOn.value > 0) cTmp.r += 0.08 * U.uBOn.value;
+    sp.material.color.copy(cTmp);
+  }
+}
 function animaFum(dt, t) {
+  animaBufades(dt);
   const ff = joc.fumBase;             // alçada (three y) on comença la capa de fum
   U.uFumH.value = ff; U.uFumD.value = joc.fumDens;
   const n = capes.length;
