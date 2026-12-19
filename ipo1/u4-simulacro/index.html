@@ -1508,6 +1508,8 @@ function opcions(llista, fn) {
 }
 function nDec(p) { return PASSES.filter(x => x.q).indexOf(p) + 1; }
 function obrePregunta(p) {
+  const ea = ESC_ABANS[p.id];
+  if (ea && !escVistes.has(p.id)) { escVistes.add(p.id); escena(ea[0], ea[1], () => obrePregunta(p)); return; }
   const q = Q[p.q]; actual = { p, q, primer: true, resolta: false, tipus: 'dec' };
   obreTerm(q.radio ? 'RADIO · CANAL 1 · ' + q.radio[0].toUpperCase() : null); net();
   $('tpeu').textContent = '[A] [B] [C] o clic para responder';
@@ -1534,7 +1536,7 @@ function tria(k) {
 }
 function continua(p) {
   tancaTerm(true); actual = null;
-  const efectes = { primera: extintor, jefe: alarmaGeneral, humo: () => { joc.fumObjectiu = 1.25; mostraAvis('[C] agacharse: el humo baja', 3500, true); }, puerta: creuaPorta, recuento: acaba };
+  const efectes = { primera: extintor, jefe: alarmaGeneral, humo: () => { escena('agachate', 'El humo baja: agáchate, abajo queda el aire', () => { joc.fumObjectiu = 1.25; mostraAvis('[C] agacharse: el humo baja', 3500, true); }); }, puerta: creuaPorta, recuento: acaba };
   if (efectes[p.id === 'telefono' ? 'jefe' : p.id]) efectes[p.id === 'telefono' ? 'jefe' : p.id]();
   if (p.id === 'recuento') return;
   joc.pas++; if (joc.pas < PASSES.length) iniciaPas();
@@ -1602,12 +1604,15 @@ function creuaPorta2() {
 }
 function surt() {
   if (pasActual().id !== 'salir') { mostraAvis('Antes, responde a la radio', 1500, true); return; }
-  fosc(true, 'Empujas la barra y bajas por la escalera, sin correr, cogido a la barandilla.<small>Planta 1 → planta baja → la calle.</small>');
+  if (joc._surt) return; joc._surt = true;
   SO.porta();
-  setTimeout(() => { SO.alarma(false); SO.ambient('fora'); joc.zona = 'fora'; joc.pas++; obreFinal(true); fosc(false); setTimeout(() => iniciaPas(), 900); setTimeout(() => SO.bombers(), 2500); }, 3200);
+  escena('escalera', 'Por la escalera, sin correr, cogido a la barandilla · planta 1 → la calle', () => setTimeout(() => { SO.alarma(false); SO.ambient('fora'); joc.zona = 'fora'; joc.pas++; obreFinal(true); fosc(false); setTimeout(() => iniciaPas(), 900); setTimeout(() => SO.bombers(), 2500); }, 200));
 }
 // les escenes de l'Unreal: es reprodueixen en els moments clau; si no es poden reproduir, el joc segueix igual
-const ESC = { humo: 'esc-humo.mp4', apagon: 'esc-apagon.mp4', salida: 'esc-salida.mp4' };
+const ESC = { humo: 'esc-humo.mp4', apagon: 'esc-apagon.mp4', salida: 'esc-salida.mp4', sai: 'esc-sai.mp4', agachate: 'esc-agachate.mp4', escalera: 'esc-escalera.mp4' };
+// abans de cada decisió que es pren davant d'un objecte, una escena (només la primera vegada)
+const ESC_ABANS = { sai: ['sai', 'El SAI: humo negro por arriba y la pantalla en alarma'] };
+const escVistes = new Set();
 const escPre = {};
 function preparaEscenes() { for (const k in ESC) { const v = document.createElement('video'); v.muted = true; v.preload = 'auto'; v.playsInline = true; v.src = ESC[k]; escPre[k] = v; } }
 function escena(k, text, fet) {
@@ -1618,6 +1623,7 @@ function escena(k, text, fet) {
   c.classList.add('obert'); requestAnimationFrame(() => c.classList.add('vist'));
   v.onended = tanca; v.onerror = tanca; $('csalta').onclick = tanca;
   const p = v.play(); if (p && p.catch) p.catch(tanca);
+  setTimeout(() => { if (v.currentTime < 0.05) tanca(); }, 3000);   // si no arrenca (navegador sense H.264, xarxa lenta), es continua
   setTimeout(tanca, 12000);   // per si de cas
 }
 addEventListener('keydown', e => { if ($('cine').classList.contains('vist') && (e.code === 'Escape' || e.code === 'Space' || e.code === 'Enter')) { e.preventDefault(); e.stopImmediatePropagation(); $('csalta').click(); } }, true);
@@ -1810,7 +1816,7 @@ window.__sim = {
   mira(c) { const dx = c.x - pos.x, dz = c.z - pos.z; yaw = Math.atan2(dx, -dz); pitch = -Math.atan2(c.y - ull, Math.hypot(dx, dz)); },
   miraPas() { this.mira(pasActual().c); }, miraInsp(id) { this.mira([...INSP, ...INSP_SALA].find(o => o.id === id).c); },
   gira(y, p) { yaw = y; pitch = p; }, get yaw() { return yaw; }, bloqueja(v) { fingit = v; bloquejat = v; actualitzaPausa(); }, ajup, salta, tria, interactua,
-  get pas() { return pasActual().id; }, get cine() { return $('cine').classList.contains('obert') ? $('cvid').currentSrc.slice(-30) : null; }, get cineTemps() { return $("cvid").currentTime; }, escena, temps(v) { joc.temps = v; }, fumRapid() { joc.fumBase = joc.fumObjectiu; },
+  get pas() { return pasActual().id; }, get cine() { return $('cine').classList.contains('obert') ? ($('cvid').getAttribute('src') || 'cine').slice(-30) : null; }, get cineTemps() { return $("cvid").currentTime; }, escena, temps(v) { joc.temps = v; }, fumRapid() { joc.fumBase = joc.fumObjectiu; },
   get bona() { return !actual ? -1 : actual.tipus === 'mini' ? 1 : actual.q ? actual.q.ops.findIndex(o => o.ok) : -1; }, aire(v) { joc.aire = v; }, qualitat(q) { qualitat = q; mida(); },
 };
 </script>
