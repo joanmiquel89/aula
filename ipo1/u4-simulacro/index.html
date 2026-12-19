@@ -90,6 +90,13 @@ body.tactil #objectiu{pointer-events:auto;cursor:pointer}
 #negre.on{opacity:1;pointer-events:auto}
 #negre p{font-size:clamp(18px,2.4vw,28px);color:#e8ecef;max-width:720px;text-align:center;line-height:1.45;padding:20px;opacity:0;transition:opacity .8s .3s}
 #negre.on p{opacity:1}
+#cine{position:fixed;inset:0;z-index:30;background:#000;display:none;opacity:0;transition:opacity .45s}
+#cine.obert{display:block} #cine.vist{opacity:1}
+#cine video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cine::before,#cine::after{content:"";position:absolute;left:0;right:0;height:9vh;background:#000;z-index:1}
+#cine::before{top:0} #cine::after{bottom:0}
+#cine p{position:absolute;left:0;right:0;bottom:calc(9vh + 18px);z-index:2;margin:0;text-align:center;font-family:var(--mono);font-size:clamp(14px,2vw,20px);color:#f2f4f5;text-shadow:0 2px 10px #000;letter-spacing:.04em}
+#cine button{position:absolute;right:18px;bottom:calc(9vh + 14px);z-index:3;font:inherit;font-size:14px;color:#fff;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 14px;cursor:pointer}
 #negre p small{display:block;font-family:var(--mono);font-size:13px;color:#8a949b;margin-top:12px}
 /* ---------- els botons de pantalla (tàctil i ratolí): joystick, girar, acció, agacharse, terminal ---------- */
 #ctl{display:none} body.joc #ctl{display:block}
@@ -256,6 +263,7 @@ body.tactil .bt kbd,body.tactil #joy span{display:none}
 </div>
 <div id="plano"><canvas id="planoc" width="1400" height="760"></canvas><p>Plano de evacuación · clic o Esc para volver</p></div>
 <div id="negre"><p id="negretxt"></p></div>
+<div id="cine"><video id="cvid" muted playsinline preload="auto"></video><p id="ctxt"></p><button id="csalta">Saltar ▸</button></div>
 <div id="final"><div class="fin" id="fin"></div></div>
 
 <div class="full" id="full"></div>
@@ -1465,7 +1473,7 @@ function interactua() {
 const TX = $('tx');
 let cua = [], escrivint = false, quanAcabi = null, actual = null;
 function termObert() { return $('term').classList.contains('obert'); }
-function bloquejatPerUI() { return termObert() || $('plano').classList.contains('obert') || $('negre').classList.contains('on') || ($('final').classList.contains('obert') && joc.zona !== 'fora'); }
+function bloquejatPerUI() { return $('cine').classList.contains('obert') || termObert() || $('plano').classList.contains('obert') || $('negre').classList.contains('on') || ($('final').classList.contains('obert') && joc.zona !== 'fora'); }
 function obreTerm(titol) {
   sortirBloqueig(); for (const k in tecles) tecles[k] = false; desti = null;
   $('ttitol').textContent = titol || 'TERMINAL PERSONAL · PLAN DE EMERGENCIA · NUBESUR';
@@ -1571,15 +1579,19 @@ function triaMini(k) {
 // ---------- els esdeveniments ----------
 function extintor() {
   neuFins = joc.temps + 4.5; SO.extintor(); joc.fumDens = 0.4; joc.colDens = 0.5;
-  setTimeout(() => { joc.fumDens = 0.8; joc.colDens = 1.0; joc.fumObjectiu = 2.35; }, 6500);
+  setTimeout(() => { escena('humo', 'El extintor no basta: el humo empieza a bajar del techo', () => { joc.fumDens = 0.8; joc.colDens = 1.0; joc.fumObjectiu = 2.35; joc.fumBase = 2.5; }); }, 4500);
 }
 function alarmaGeneral() {
   joc.evac = true; SO.alarma(true); SO.apagada();
+  escena('apagon', 'Alarma general. Se va la luz: solo quedan la rotativa y la señal de salida');
   let k = 0; const parpa = setInterval(() => { U.uLlum.value = [0.3, 1, 0.2, 0.8, 0.25][k] ?? 0.24; if (++k > 5) clearInterval(parpa); }, 140);
   joc.fumDens = 0.95; joc.colDens = 1.0; joc.fumObjectiu = 1.9;
   mostraAvis('[!] EVACUACIÓN GENERAL · se ha ido la luz', 3200, true);
 }
 function creuaPorta() {
+  escena('salida', 'Agachado, por debajo del humo, hasta la puerta', creuaPorta2);
+}
+function creuaPorta2() {
   fosc(true, 'Empujas la barra. La puerta se abre hacia fuera.<small>Detrás de ti, la puerta cortafuegos se cierra sola.</small>');
   SO.porta();
   setTimeout(() => {
@@ -1594,6 +1606,21 @@ function surt() {
   SO.porta();
   setTimeout(() => { SO.alarma(false); SO.ambient('fora'); joc.zona = 'fora'; joc.pas++; obreFinal(true); fosc(false); setTimeout(() => iniciaPas(), 900); setTimeout(() => SO.bombers(), 2500); }, 3200);
 }
+// les escenes de l'Unreal: es reprodueixen en els moments clau; si no es poden reproduir, el joc segueix igual
+const ESC = { humo: 'esc-humo.mp4', apagon: 'esc-apagon.mp4', salida: 'esc-salida.mp4' };
+const escPre = {};
+function preparaEscenes() { for (const k in ESC) { const v = document.createElement('video'); v.muted = true; v.preload = 'auto'; v.playsInline = true; v.src = ESC[k]; escPre[k] = v; } }
+function escena(k, text, fet) {
+  const c = $('cine'), v = $('cvid'); let acabat = false;
+  const tanca = () => { if (acabat) return; acabat = true; c.classList.remove('vist'); setTimeout(() => { c.classList.remove('obert'); v.pause(); fet && fet(); }, 450); };
+  sortirBloqueig(); for (const t in tecles) tecles[t] = false;
+  $('ctxt').textContent = text || ''; v.src = ESC[k]; v.currentTime = 0;
+  c.classList.add('obert'); requestAnimationFrame(() => c.classList.add('vist'));
+  v.onended = tanca; v.onerror = tanca; $('csalta').onclick = tanca;
+  const p = v.play(); if (p && p.catch) p.catch(tanca);
+  setTimeout(tanca, 12000);   // per si de cas
+}
+addEventListener('keydown', e => { if ($('cine').classList.contains('vist') && (e.code === 'Escape' || e.code === 'Space' || e.code === 'Enter')) { e.preventDefault(); e.stopImmediatePropagation(); $('csalta').click(); } }, true);
 function fosc(on, html) { if (html) $('negretxt').innerHTML = html; $('negre').classList.toggle('on', on); if (on) sortirBloqueig(); }
 
 // ---------- el final ----------
@@ -1726,6 +1753,7 @@ pintaOpc();
 // ---------- començar ----------
 $('juga').onclick = () => {
   if (!salaCarregada) return;
+  preparaEscenes();
   SO.inicia(); SO.mut(somMut); SO.volum(0.9); SO.ambient('sala'); SO.sai(0.25, 1.95, -6.35, 0.4);
   $('portada').classList.add('amaga'); $('vid').pause();
   document.body.classList.add('joc'); joc.iniciat = true; joc.temps = 0;
@@ -1782,7 +1810,7 @@ window.__sim = {
   mira(c) { const dx = c.x - pos.x, dz = c.z - pos.z; yaw = Math.atan2(dx, -dz); pitch = -Math.atan2(c.y - ull, Math.hypot(dx, dz)); },
   miraPas() { this.mira(pasActual().c); }, miraInsp(id) { this.mira([...INSP, ...INSP_SALA].find(o => o.id === id).c); },
   gira(y, p) { yaw = y; pitch = p; }, get yaw() { return yaw; }, bloqueja(v) { fingit = v; bloquejat = v; actualitzaPausa(); }, ajup, salta, tria, interactua,
-  get pas() { return pasActual().id; }, temps(v) { joc.temps = v; }, fumRapid() { joc.fumBase = joc.fumObjectiu; },
+  get pas() { return pasActual().id; }, get cine() { return $('cine').classList.contains('obert') ? $('cvid').currentSrc.slice(-30) : null; }, get cineTemps() { return $("cvid").currentTime; }, escena, temps(v) { joc.temps = v; }, fumRapid() { joc.fumBase = joc.fumObjectiu; },
   get bona() { return !actual ? -1 : actual.tipus === 'mini' ? 1 : actual.q ? actual.q.ops.findIndex(o => o.ok) : -1; }, aire(v) { joc.aire = v; }, qualitat(q) { qualitat = q; mida(); },
 };
 </script>
