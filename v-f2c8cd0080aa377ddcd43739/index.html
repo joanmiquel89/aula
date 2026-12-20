@@ -23,8 +23,8 @@ h1{font-weight:600;font-size:26px;margin:0 0 18px}.b{width:220px;height:3px;back
     try {
       const k = location.hash.slice(1); if (k.length < 40) throw 0;
       const clau = await crypto.subtle.importKey("raw", d(k), "AES-GCM", false, ["decrypt"]);
-      const r = await fetch("d.bin?v=2f44b69e"); if (!r.ok) throw 1;
-      const tot = +r.headers.get("content-length") || 1200119, parts = []; let n = 0;
+      const r = await fetch("d.bin?v=adec129e"); if (!r.ok) throw 1;
+      const tot = +r.headers.get("content-length") || 1200404, parts = []; let n = 0;
       const lector = r.body.getReader();
       for (;;) { const { done, value } = await lector.read(); if (done) break; parts.push(value); n += value.length;
         b.style.width = Math.min(100, n / tot * 100).toFixed(1) + "%"; }
