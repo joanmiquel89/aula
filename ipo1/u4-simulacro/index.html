@@ -253,7 +253,8 @@ body.tactil .bt kbd,body.tactil #joy span{display:none}
     <tr><td>Esc</td><td>pausa (soltar el ratón)</td></tr>
   </table>
   <div class="opc">Calidad <button data-q="alta" class="on">alta</button><button data-q="baja">baja</button> · Sonido <button data-s="1" class="on">sí</button><button data-s="0">no</button></div>
-  <p>Si te pierdes: el objetivo está marcado en verde, y el plano de evacuación de la pared te dice por dónde se sale.</p>
+  <p id="ppend" style="display:none;color:var(--ambre);font-size:14px">Tienes una pregunta sin responder: al seguir, pulsa <b>E</b> y vuelve a salir.</p>
+  <p>En pausa no pierdes ni tiempo ni aire. Si te pierdes: el objetivo está marcado en verde, y el plano de evacuación de la pared te dice por dónde se sale.</p>
 </div>
 <div id="term" role="dialog" aria-modal="true" aria-label="Terminal">
   <div class="disp">
@@ -1303,7 +1304,7 @@ if (tactil) document.body.classList.add('tactil');
 const joc = {
   iniciat: false, acabat: false, pas: 0, zona: 'sala', evac: false, encerts: 0, primer: true, resolta: false,
   fumBase: 2.75, fumDens: 0.5, colDens: 1.0, fumObjectiu: 2.75, ullFum: 0, aire: 100, temps: 0, ajupit: false,
-  fallos: new Set(), errorsRuta: [], intents: {}, planoVist: false, desmais: 0, esperaFins: 0, radioPendent: null,
+  fallos: new Set(), errorsRuta: [], intents: {}, planoVist: false, desmais: 0, esperaFins: 0, radioPendent: null, pendent: null, reobre: 0,
 };
 let bloquejat = false, apuntat = null;
 const ABAST = 3.0;
@@ -1372,6 +1373,7 @@ botoPrem($('bAccio'), () => accio());
 // el botó d'acció: el que mires; si no mires res però ets a tocar de l'objectiu, l'objectiu (amb el dit costa apuntar)
 function accio() {
   if (!joc.iniciat || joc.acabat || bloquejatPerUI()) return;
+  if (joc.pendent) { obrePregunta(joc.pendent); return; }      // la pregunta que espera passa davant de tot (també del plànol)
   if (apuntat) { interactua(); return; }
   const p = pasActual();
   if (davantPas()) { obrePregunta(p); return; }
@@ -1388,6 +1390,7 @@ function davantPas() {
 
 // ---------- l'aire i el fum ----------
 function respira(dt) {
+  if (enPausa()) return;
   if (!joc.iniciat || joc.acabat || joc.zona === 'fora') { joc.ullFum = Math.max(0, joc.ullFum - dt); return; }
   // el fum baixa cap a l'objectiu
   joc.fumBase += (joc.fumObjectiu - joc.fumBase) * Math.min(1, dt * 0.06);
@@ -1404,7 +1407,7 @@ function respira(dt) {
 function desmai() {
   joc.desmais++; joc.aire = 100;
   fosc(true, 'Te has quedado sin aire.<br>Por suerte, alguien te ve y te saca a rastras.<small>En un incendio, lo que más daño hace es el humo: se cruza agachado, que abajo queda el aire más limpio.</small>');
-  setTimeout(() => { ajup(true); pos.copy(B2T(0, 1.1, ULL_AJUP)); yaw = Math.PI; pitch = 0; fosc(false); }, 3800);
+  setTimeout(() => { ajup(true); pos.copy(B2T(0, joc.zona === 'pas' ? -0.75 : 1.1, ULL_AJUP)); yaw = Math.PI; pitch = 0; fosc(false); }, 3800);
 }
 
 // ---------- el bucle del cap: pas actual, objectiu i radio ----------
@@ -1417,7 +1420,8 @@ function iniciaPas() {
 function radioEntra(p) {
   const q = Q[p.q]; joc.radioPendent = null;
   $('rqui').textContent = q.radio[0]; $('rdiu').textContent = q.radio[1]; $('radio').classList.add('obert'); SO.radio(true);
-  setTimeout(() => { $('radio').classList.remove('obert'); SO.radio(false); obrePregunta(p); }, 3400);
+  const obre = () => { if (bloquejatPerUI() || enPausa()) { setTimeout(obre, 250); return; } $('radio').classList.remove('obert'); SO.radio(false); obrePregunta(p); };
+  setTimeout(obre, 3400);
 }
 
 // ---------- la mira: decisions i coses per inspeccionar ----------
@@ -1438,8 +1442,10 @@ function actualitzaMira(ara) {
     for (const o of llista) if (toca(rc.ray, o.c, o.r) && aprop(o.c, 3.6)) { apuntat = { tipus: 'insp', o }; break; }
   }
   $('mira').className = apuntat ? (apuntat.tipus === 'pas' ? 'actiu' : 'insp') : '';
-  { const pp = pasActual(); $('bAccio').classList.toggle('llest', !!apuntat || davantPas()); }
-  if (apuntat) {
+  { const pp = pasActual(); $('bAccio').classList.toggle('llest', !!apuntat || davantPas() || !!joc.pendent); }
+  if (joc.pendent) {
+    $('avis').textContent = `${tactil ? 'Acción' : 'E'} · responder por radio: ${Q[joc.pendent.q].nom}`; $('avis').classList.remove('ambre'); $('avis').style.display = 'block';
+  } else if (apuntat) {
     const t = apuntat.tipus === 'pas' ? `${tactil ? 'Acción' : 'E'} · decidir: ${Q[p.q].nom}` :
       `${tactil ? 'Acción' : 'E'} · ${apuntat.o.plano ? 'mirar' : apuntat.o.sortida ? 'empujar' : 'inspeccionar'}: ${apuntat.o.nom}` + (joc.fallos.has(apuntat.o.id) ? ' ✓ anotado' : '');
     $('avis').textContent = t; $('avis').classList.toggle('ambre', apuntat.tipus !== 'pas'); $('avis').style.display = 'block';
@@ -1500,6 +1506,19 @@ function pasTerm(dt) {
   const c = TX.querySelector('.cur'); if (c) c.remove();
   if (cua.length) { const cc = document.createElement('span'); cc.className = 'cur'; cua[0].d.appendChild(cc); TX.scrollTop = TX.scrollHeight; } else acabaEscriure();
 }
+// Esc no fa perdre mai res: sense contestar, la pregunta queda pendent (E, Acción, clic, T o sola al cap de 8 s);
+// si ja està contestada, primer es veu tota l'explicació i després fa el mateix que «Continuar»
+function escTerm() {
+  const a = actual;
+  if (a && (a.tipus === 'inici' || a.resolta)) { if (escrivint) { salta(); return; } const b = TX.querySelector('.seg:not(.sec)'); if (b) { b.click(); return; } }
+  tancaTerm(false);
+  if (a && a.tipus === 'dec') {
+    joc.reobre = 8;
+    if (!a.p.radio) mostraAvis(`Pregunta sin responder: ${a.q.nom}. Acércate y pulsa ${tactil ? 'Acción' : 'E'}`, 5000, true);
+    if (joc.zona === 'fora' && !$('responde')) { const b = document.createElement('button'); b.id = 'responde'; b.textContent = 'Responder a Laura ▸'; b.onclick = () => { if (joc.pendent && !bloquejatPerUI()) obrePregunta(joc.pendent); }; const d = document.createElement('div'); d.className = 'botons'; d.appendChild(b); $('fin').appendChild(d); }
+  }
+  actualitzaHUD(); actualitzaPausa();
+}
 function boto(text, fn, sec) { const b = document.createElement('button'); b.className = 'seg' + (sec ? ' sec' : ''); b.textContent = text; b.onclick = fn; TX.appendChild(b); TX.scrollTop = TX.scrollHeight; return b; }
 function opcions(llista, fn) {
   const ops = document.createElement('div'); ops.className = 'ops';
@@ -1510,9 +1529,10 @@ function nDec(p) { return PASSES.filter(x => x.q).indexOf(p) + 1; }
 function obrePregunta(p) {
   const ea = ESC_ABANS[p.id];
   if (ea && !escVistes.has(p.id)) { escVistes.add(p.id); escena(ea[0], ea[1], () => obrePregunta(p)); return; }
-  const q = Q[p.q]; actual = { p, q, primer: true, resolta: false, tipus: 'dec' };
+  const q = Q[p.q]; actual = { p, q, primer: !joc.intents[p.q], resolta: false, tipus: 'dec' };
+  joc.pendent = p.radio ? p : null;
   obreTerm(q.radio ? 'RADIO · CANAL 1 · ' + q.radio[0].toUpperCase() : null); net();
-  $('tpeu').textContent = '[A] [B] [C] o clic para responder';
+  $('tpeu').textContent = '[A] [B] [C] o clic para responder · si cierras, la pregunta te espera';
   escriu([['c', `// decisión ${nDec(p)} de ${NDEC} · ${q.nom.toLowerCase()}`], ...q.codi, ['', ''], ['c', q.nota], ['p', `> ${q.vari} = ?`]], () => opcions(q.ops.map(o => o.t), tria));
 }
 function tria(k) {
@@ -1535,7 +1555,7 @@ function tria(k) {
   }
 }
 function continua(p) {
-  tancaTerm(true); actual = null;
+  joc.pendent = null; tancaTerm(true); actual = null;
   const efectes = { primera: extintor, jefe: alarmaGeneral, humo: () => { escena('agachate', 'El humo baja: agáchate, abajo queda el aire', () => { joc.fumObjectiu = 1.25; mostraAvis('[C] agacharse: el humo baja', 3500, true); }); }, puerta: creuaPorta, recuento: acaba };
   if (efectes[p.id === 'telefono' ? 'jefe' : p.id]) efectes[p.id === 'telefono' ? 'jefe' : p.id]();
   if (p.id === 'recuento') return;
@@ -1603,6 +1623,7 @@ function creuaPorta2() {
   }, 2600);
 }
 function surt() {
+  if (joc.pendent) { obrePregunta(joc.pendent); return; }
   if (pasActual().id !== 'salir') { mostraAvis('Antes, responde a la radio', 1500, true); return; }
   if (joc._surt) return; joc._surt = true;
   SO.porta();
@@ -1669,7 +1690,7 @@ function actualitzaHUD(flash) {
   const p = pasActual(); if (!p) return;
   const passos = PASSES.filter(x => x.q), n = p.q ? nDec(p) - 1 : passos.indexOf(PASSES.slice(joc.pas).find(x => x.q) || passos[passos.length - 1]);
   const barra = passos.map((x, i) => `<b class="${i < n || joc.acabat ? 'fet' : i === n ? 'ara' : ''}"></b>`).join('');
-  $('mis').innerHTML = `<div class="k"><span>${joc.zona === 'pas' ? 'PASILLO · PLANTA 1' : joc.zona === 'fora' ? 'PUNTO DE REUNIÓN' : 'SALA DE SERVIDORES · CPD-1'}</span><span>✓ ${joc.encerts}</span></div><div class="barra">${barra}</div><div>${p.obj}</div>`;
+  $('mis').innerHTML = `<div class="k"><span>${joc.zona === 'pas' ? 'PASILLO · PLANTA 1' : joc.zona === 'fora' ? 'PUNTO DE REUNIÓN' : 'SALA DE SERVIDORES · CPD-1'}</span><span>✓ ${joc.encerts}</span></div><div class="barra">${barra}</div><div>${p.obj}${joc.pendent && !termObert() ? ` <em>Pulsa ${tactil ? 'Acción' : 'E'}: la pregunta te espera.</em>` : ''}</div>`;
   $('tprog').innerHTML = barra;
   $('fallostxt').textContent = joc.zona === 'pas' || joc.fallos.size ? `Fallos anotados: ${joc.fallos.size}/${NFALLOS}` : '';
   if (flash) { const m = $('mis'); m.classList.remove('flash'); void m.offsetWidth; m.classList.add('flash'); }
@@ -1689,7 +1710,7 @@ function obreRegistre() {
     ...fet.map((x, i) => ['ok', `[✓] ${i + 1}. ${Q[x.q].nom}`]),
     ['w', `[ ] ahora: ${pasActual().obj.replace(/<[^>]+>/g, '')}`], ['', ''],
     ['c', `// aire: ${Math.round(joc.aire)} % · fallos del pasillo anotados: ${joc.fallos.size} de ${NFALLOS}`],
-    ['c', '// el plano de evacuación (en la pared) te dice por dónde se sale']], () => boto('[T] Volver', () => tancaTerm(true)));
+    ['c', '// el plano de evacuación (en la pared) te dice por dónde se sale']], () => { if (joc.pendent) boto('[Enter] Responder por radio ▸', () => obrePregunta(joc.pendent)); boto('[T] Volver', () => tancaTerm(true), !!joc.pendent); });
 }
 
 // ======================================================================================================
@@ -1697,11 +1718,14 @@ function obreRegistre() {
 // ======================================================================================================
 const potBloquejar = 'requestPointerLock' in canvas && !tactil;
 let fingit = false;   // les proves automàtiques: el navegador invisible no pot bloquejar el ratolí
-function demanaBloqueig() { if (fingit && joc.iniciat && !joc.acabat && !bloquejatPerUI()) { bloquejat = true; actualitzaPausa(); return; } if (!potBloquejar || !joc.iniciat || joc.acabat || bloquejatPerUI()) return; try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+function demanaBloqueig() { if (fingit && joc.iniciat && !joc.acabat && !bloquejatPerUI()) { bloquejat = true; actualitzaPausa(); return; } if (!potBloquejar || !joc.iniciat || joc.acabat || bloquejatPerUI()) return; try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(segueixSense); } catch (e) { segueixSense(); } }
 function sortirBloqueig() { if (document.pointerLockElement === canvas) document.exitPointerLock(); }
-document.addEventListener('pointerlockchange', () => { bloquejat = document.pointerLockElement === canvas; if (!bloquejat) for (const k in tecles) tecles[k] = false; actualitzaPausa(); });
-document.addEventListener('pointerlockerror', () => { bloquejat = false; actualitzaPausa(); });
-function actualitzaPausa() { $('pausa').style.display = potBloquejar && !usaBotons && joc.iniciat && !joc.acabat && !bloquejat && !bloquejatPerUI() ? 'block' : 'none'; }
+document.addEventListener('pointerlockchange', () => { bloquejat = document.pointerLockElement === canvas; senseRatoli = false; if (!bloquejat) for (const k in tecles) tecles[k] = false; actualitzaPausa(); });
+document.addEventListener('pointerlockerror', segueixSense);
+let senseRatoli = false;   // si el navegador no deixa capturar el ratolí, o segueix amb el teclat, el joc continua (arrossegant per mirar)
+function enPausa() { return $('pausa').style.display === 'block'; }
+function segueixSense() { bloquejat = false; if (joc.iniciat && !bloquejatPerUI()) { senseRatoli = true; } actualitzaPausa(); }
+function actualitzaPausa() { $('ppend').style.display = joc.pendent ? 'block' : 'none'; $('pausa').style.display = potBloquejar && !usaBotons && !senseRatoli && joc.zona !== 'fora' && joc.iniciat && !joc.acabat && !bloquejat && !bloquejatPerUI() ? 'block' : 'none'; }
 $('pausa').onclick = e => { if (e.target.closest('button')) return; demanaBloqueig(); };
 let arrossega = null, mogut = 0;
 canvas.addEventListener('pointerdown', e => { if (bloquejat) return; arrossega = { x: e.clientX, y: e.clientY }; mogut = 0; canvas.setPointerCapture(e.pointerId); });
@@ -1728,6 +1752,7 @@ const MOU = { KeyW: 'f', ArrowUp: 'f', KeyS: 'b', ArrowDown: 'b', KeyA: 'l', Arr
 addEventListener('keydown', e => {
   if ($('plano').classList.contains('obert')) { if (['Escape', 'KeyE', 'Enter', 'Space'].includes(e.code)) { e.preventDefault(); tancaPlano(); } return; }
   if (termObert()) { teclaTerminal(e); return; }
+  if (enPausa() && (MOU[e.code] || ['KeyE', 'Enter', 'Space', 'KeyC'].includes(e.code))) segueixSense();
   if (MOU[e.code]) { tecles[MOU[e.code]] = true; e.preventDefault(); }
   if (e.key === 'Shift') tecles.corre = true;
   if (!joc.iniciat || joc.acabat || e.repeat) return;
@@ -1739,7 +1764,7 @@ addEventListener('keyup', e => { if (MOU[e.code]) tecles[MOU[e.code]] = false; i
 addEventListener('blur', () => { for (const k in tecles) tecles[k] = false; });
 function teclaTerminal(e) {
   const k = e.key.toLowerCase();
-  if (e.key === 'Escape') { e.preventDefault(); if (actual && (actual.tipus === 'dec' || actual.tipus === 'mini') && !actual.resolta) { tancaTerm(false); return; } tancaTerm(false); return; }
+  if (e.key === 'Escape') { e.preventDefault(); if (!e.repeat) escTerm(); return; }
   if (escrivint) { if (k === 'enter' || k === ' ') { e.preventDefault(); salta(); } return; }
   if (k === 'a' || k === '1') tria(0); else if (k === 'b' || k === '2') tria(1); else if (k === 'c' || k === '3') tria(2);
   else if (k === 'enter' || k === ' ') { e.preventDefault(); const b = TX.querySelector('.seg:not(.sec)'); if (b) b.click(); }
@@ -1780,7 +1805,9 @@ let abans = performance.now();
 function bucle(ara) {
   const dt = Math.min(0.05, (ara - abans) / 1000); abans = ara; const t = ara / 1000;
   U.uT.value = t;
-  if (joc.iniciat && !joc.acabat && !bloquejatPerUI()) joc.temps += dt;
+  if (joc.iniciat && !joc.acabat && !bloquejatPerUI() && !enPausa() && !(joc.pendent && joc.zona === 'fora')) joc.temps += dt;
+  // una pregunta de ràdio tancada sense contestar torna a sortir sola al cap d'una estona de joc
+  if (joc.pendent && !joc.acabat && !bloquejatPerUI() && !enPausa() && (joc.reobre -= dt) <= 0) obrePregunta(joc.pendent);
   // la radio arriba quan toca
   if (joc.radioPendent && joc.temps >= joc.esperaFins && !bloquejatPerUI()) radioEntra(joc.radioPendent);
   if (giraDir && joc.iniciat && !bloquejatPerUI()) yaw += giraDir * dt * 1.9;
@@ -1811,7 +1838,7 @@ $('full').innerHTML = `<h1>Código Humo · simulacro de emergencia (caso inventa
 // per a la prova automàtica (prova_escapa.py)
 window.__sim = {
   get joc() { return { ...joc, fallos: [...joc.fallos] }; }, get apuntat() { return apuntat && (apuntat.tipus === 'pas' ? 'pas' : apuntat.o.id); },
-  get term() { return termObert(); }, get escrivint() { return escrivint; }, get pos() { return [pos.x, -pos.z]; },
+  get term() { return termObert(); }, get pausa() { return enPausa(); }, get pendent() { return joc.pendent && joc.pendent.id; }, get lliure() { return lliure(pos.x, -pos.z); }, salva(id) { joc.pas = PASSES.findIndex(p => p.id === id); joc.radioPendent = null; joc.pendent = null; joc.zona = id === 'herido' || id === 'salir' ? 'pas' : joc.zona; iniciaPas(); }, get escrivint() { return escrivint; }, get pos() { return [pos.x, -pos.z]; },
   posa(bx, by) { pos.x = bx; pos.z = -by; desti = null; },
   mira(c) { const dx = c.x - pos.x, dz = c.z - pos.z; yaw = Math.atan2(dx, -dz); pitch = -Math.atan2(c.y - ull, Math.hypot(dx, dz)); },
   miraPas() { this.mira(pasActual().c); }, miraInsp(id) { this.mira([...INSP, ...INSP_SALA].find(o => o.id === id).c); },
